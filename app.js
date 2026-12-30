@@ -20,28 +20,38 @@ function stats(){
 function reward(n){
  if(s.day!==today()){s.streak=s.day===today()-1?s.streak+1:1;s.day=today()}
  s.xp+=n;save()
+ if(!reduced.matches)$('.xp').animate?.([{scale:1},{scale:1.16,color:'#ffcf56'},{scale:1}],280)
 }
 function sheet(title,body){
- dialog.innerHTML=`<div class="between"><h2>${title}</h2><button aria-label="Close" onclick="dialog.close()">${icon('x')}</button></div>`+body
- dialog.showModal()
+ dialog.innerHTML=`<div class="handle"></div><div class="between"><h2>${title}</h2><button aria-label="Close" onclick="dialog.close()">${icon('x')}</button></div>`+body
+ dialog.showModal();dialog.scrollTop=0
 }
 function settings(){
- sheet('Settings',`<h3>Install OKRA</h3><p>Open the browser menu and choose Install app, or use Share → Add to Home Screen on iPhone. Open once online to cache all lessons.</p><h3>On this device</h3><p>${persistent?'Only progress is saved here. Anyone using this browser can see it.':'Storage unavailable. Progress may disappear when you leave.'} Live Help text stays in memory until you clear it or leave the tab in OKRA.</p>${btn('Clear progress','resetPrompt()','secondary')}<details><summary>Reading & credits</summary><p>Original practice inspired by Robert Glover’s No More Mr. Nice Guy, Manuel J. Smith’s When I Say No, I Feel Guilty, Robert Greene’s The 48 Laws of Power and Athol Kay’s The Married Man Sex Life Primer. These are selected ideas, not clinical advice.</p><p><a href="https://www.cci.health.wa.gov.au/Resources/Looking-After-Yourself/Assertiveness">CCI · Assert Yourself!</a><br><a href="https://www.nhs.uk/live-well/getting-help-for-domestic-violence/">NHS · Getting help</a><br><a href="LICENSES.txt">Fonts & icons</a></p></details>`)
+ sheet('Settings',`<div class="tools">
+ ${btn(icon('download',18)+' Back up to JSON','backup()','secondary')}${restoreControl()}
+ ${btn(icon('rotate-ccw',18)+' Update app','updateApp(this)','secondary')}</div>
+ <p id="updateStatus" role="status">Updates reload the app. Saved progress stays on this device. Backups contain progress only.</p><h3>Install OKRA</h3><p>Open the browser menu and choose Install app, or use Share → Add to Home Screen on iPhone. Open once online to cache all lessons.</p><h3>On this device</h3><p>${persistent?'Only progress is saved here. Anyone using this browser can see it.':'Storage unavailable. Progress may disappear when you leave.'} Live Help text stays in memory until you clear it or leave the tab in OKRA.</p>${btn('Clear progress','resetPrompt()','secondary')}<details><summary>Reading & credits</summary><p>Original practice inspired by Robert Glover’s No More Mr. Nice Guy, Manuel J. Smith’s When I Say No, I Feel Guilty, Robert Greene’s The 48 Laws of Power and Athol Kay’s The Married Man Sex Life Primer. These are selected ideas, not clinical advice.</p><p><a href="https://www.cci.health.wa.gov.au/Resources/Looking-After-Yourself/Assertiveness">CCI · Assert Yourself!</a><br><a href="https://www.nhs.uk/live-well/getting-help-for-domestic-violence/">NHS · Getting help</a><br><a href="LICENSES.txt">Fonts & icons</a></p></details>`)
 }
 function resetPrompt(){sheet('Erase all progress?',`<p>This permanently removes your scores, streak, XP and completed lessons on this device.</p>${btn('Erase everything','s=fresh();save();go(0)')}`)}
 function go(n){
+ const direction=n<tab||game?-1:1
  dialog.close();game=null;tab=n;level=Math.min(2,Math.floor(s.done/5))
- $('nav').innerHTML=labels.map((t,i)=>btn(icon(['book-open','dumbbell','messages-square','library-big','chart-no-axes-column-increasing'][i])+t,`go(${i})`,i===n?'active':'')).join('')
- stats();[learn,practice,live,library,progress][n]();window.scrollTo(0,0)
+ if(!$('nav').children.length)$('nav').innerHTML=labels.map((t,i)=>btn(icon(['book-open','dumbbell','messages-square','library-big','chart-no-axes-column-increasing'][i])+t,`go(${i})`,i===n?'active':'')).join('')
+ $('nav').style.setProperty('--tab',n)
+ document.querySelectorAll('nav button').forEach((b,i)=>{
+  b.classList.toggle('active',i===n)
+  b.setAttribute('aria-current',i===n?'page':'false')
+ })
+ stats();[learn,practice,live,library,progress][n]();window.scrollTo(0,0);enter(direction)
 }
-function chooseLevel(){sheet('Choose level',levels.map((l,i)=>btn(`Level ${i+1} · ${l} ${icon(i*5>s.done?'lock-keyhole':'chevron-right')}`,`level=${i};dialog.close();learn()`,'choice')).join(''))}
+function chooseLevel(){sheet('Choose level',levels.map((l,i)=>btn(`Level ${i+1} · ${l} ${icon(i*5>s.done?'lock-keyhole':'chevron-right')}`,`level=${i};dialog.close();learn();enter()`,'choice')).join(''))}
 function learn(){
  let count=Math.min(5,Math.max(0,s.done-level*5)),baseline=s.base.length<15
  main.innerHTML=`<section class="hero"><div>${btn('Level '+(level+1)+' '+icon('chevron-down',16),'chooseLevel()','pill')}<h1>${levels[level]}</h1>
  ${baseline?`<p>Get your starting score in 15 quick questions.</p>${btn((s.base.length?'Resume':'Start')+' assessment '+icon('arrow-right',18),'assess()')}`:`<p>${count} of 5 lessons complete</p>${bar(count*20)}`}</div>${wizard}</section>
  <div class="between section"><h2>Lesson path</h2><span>${count} / 5 completed</span></div>
  <div class="path">${lessons.map(([t,d],i)=>Math.floor(i/5)===level?`<button onclick="intro(${i})" class="row ${i===s.done?'current':''}">${tile(i)}<div><small>LESSON ${i+1}</small><strong>${t}</strong><span class="desc">${d}</span></div>${i===s.done?'<b class="primary">'+icon('play',15)+' Start</b>':i<s.done?icon('circle-check',24):icon('lock-keyhole',20)}</button>`:'').join('')}</div>
- ${level<2?btn('Level '+(level+2)+' · '+levels[level+1]+icon('chevron-right'), 'level++;learn();window.scrollTo(0,0)','nextLevel'):''}`
+ ${level<2?btn('Level '+(level+2)+' · '+levels[level+1]+icon('chevron-right'), 'level++;learn();enter();window.scrollTo(0,0)','nextLevel'):''}`
 }
 function intro(i){
  if(i>s.done)return sheet('Lesson locked',`<p>Finish ${lessons[s.done][0]} to move forward. Every skill is also available in the library.</p>${btn('Go to next lesson',`intro(${s.done})`)}`)
@@ -102,7 +112,7 @@ function question(){
  ${k?`<div class="history">“${prev[1]}”<br>You · ${prev[2]}</div>`:''}
  <p>${q[0]}</p><h2 class="bubble">“${q[1]}”</h2><h3>Pick your move</h3>
  ${options.map(x=>btn(q[x+2],`answer(${x},this)`,'choice o'+x)).join('')}<div id="feedback" aria-live="polite"></div></article>`
- window.scrollTo(0,0)
+ window.scrollTo(0,0);enter()
 }
 function answer(x,el){
  let {mode,i,j,k}=game,base=mode==='assessment',q=data(i,j)[k]
@@ -118,7 +128,7 @@ function answer(x,el){
  if(x)el.classList.add('bad')
  $('.o0').classList.add('good')
  $('#feedback').innerHTML=guide(`<b>${x?'Try the highlighted move.':'Solid move.'} ${xp?'+'+xp+' XP':''}</b><p>${q[5+x]||lessons[i][2]}</p>${btn(k?'Finish':'Continue','advance()')}`)
- $('#feedback').scrollIntoView({block:'nearest'})
+ $('#feedback').scrollIntoView({block:'nearest',behavior:reduced.matches?'auto':'smooth'})
 }
 function advance(){
  let {i,j,mode,points}=game
@@ -127,7 +137,7 @@ function advance(){
  if(mode==='review')return go(4)
  s.seen[i+'-'+j]=Date.now();save()
  main.innerHTML=`<article class="finish">${wizard}<h1>${mode==='lesson'?'Lesson':'Practice'} complete</h1><h2 class="mint">+${points} XP</h2><p>${lessons[i][0]} · ${pct(results(i))} first-try accuracy</p>${btn(mode==='lesson'?'Back to path':'Next conversation',mode==='lesson'?'go(0)':'train('+i+')')}${btn('View progress','go(4)','secondary')}</article>`
- window.scrollTo(0,0)
+ window.scrollTo(0,0);enter()
 }
-go(0)
+launch()
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js')
