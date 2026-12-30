@@ -1,5 +1,5 @@
 // Each line is a two-turn exchange. Fields are prompt, preferred response, alternative (twice).
-const drills=`
+export const drills = `
 Sign the lease tonight.|I need until noon tomorrow to read it.|Okay, where do I sign?|Did you read it?|Yes. I want to ask about the deposit first.|I didn’t think you were serious.
 Answer my mother right now.|Give me five minutes to cool off.|Fine, hand me the phone.|Ready to call?|Yes, I can talk calmly now.|Only if you apologize first.
 Are we getting a dog or not?|Let's sleep on it and decide Saturday.|Whatever you want.|It's Saturday.|I’ve checked my hours. I can’t do weekdays.|Can we just never discuss it?
@@ -149,4 +149,7 @@ If you trusted me I'd handle every decision.|I trust you and want a say in share
 Don't tell anyone about our fights or else.|Look for a safe way to contact trusted support.|Promise permanent secrecy.|They start blocking the exit.|Seek immediate help if safe to do so.|Push past to prove a point.
 You're boring if you leave early.|I'm tired. I'm heading home at ten.|I'll stay to prove you wrong.|What about me?|Do you want a ride or your own way back?|You're leaving with me.
 After all I've done, you owe me this.|I appreciate your help. I still get to decide.|I suppose I owe you.|Then how do we make things fair?|Let's talk about what we each need directly.|Let's count every favor.
-`.trim().split('\n#\n').map(group=>group.split('\n').map(row=>row.split('|')))
+`
+  .trim()
+  .split("\n#\n")
+  .map((group) => group.split("\n").map((row) => row.split("|")));
