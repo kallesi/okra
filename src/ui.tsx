@@ -242,8 +242,8 @@ export function Welcome() {
             <small>MEET PIP, YOUR GUIDE</small>
             <h1>Find your footing.</h1>
             <p>
-              Practice what to say when a conversation gets tough. Try a reply,
-              see how it lands, and build your skills one turn at a time.
+              Practice tough conversations. Pick a reply and get instant
+              feedback.
             </p>
             <button class="primary" onClick={() => begin(true)}>
               Start assessment <Icon name="arrow-right" size={18} />
@@ -263,7 +263,7 @@ export function Settings() {
   const { s, persistent, save, show, go } = useApp();
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState(
-    "Updates reload the app. Saved progress stays on this device. Backups contain progress only.",
+    "Updates keep your progress. Backups save progress only.",
   );
   function reset() {
     show(
@@ -309,16 +309,15 @@ export function Settings() {
       </p>
       <h3>Install OKRA</h3>
       <p>
-        Open the browser menu and choose Install app, or use Share → Add to Home
-        Screen on iPhone. Open once online to cache all lessons.
+        Browser menu → Install app. On iPhone, Share → Add to Home Screen. Open
+        once online for offline use.
       </p>
       <h3>On this device</h3>
       <p>
         {persistent
-          ? "Only progress is saved here. Anyone using this browser can see it."
+          ? "Anyone using this browser can see your progress."
           : "Storage unavailable. Progress may disappear when you leave."}{" "}
-        Live Help text stays in memory until you clear it or leave the tab in
-        OKRA.
+        Live Help clears when you leave its tab.
       </p>
       <button class="secondary" onClick={reset}>
         Clear progress

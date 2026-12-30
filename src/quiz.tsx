@@ -1,6 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
 import {
   type Game,
+  assessmentRound,
   recordAnswer,
   complete,
   rounds,
@@ -30,9 +31,12 @@ export function Quiz({ game, tab }: { game: Game; tab: number }) {
   const [first, setFirst] = useState(0);
   const feedback = useRef<HTMLDivElement>(null);
   const pair = rounds(i, j),
-    q = pair[k],
+    q = base ? assessmentRound(i) : pair[k],
     prev = pair[0];
-  const options = useMemo(() => shuffle(q?.replies.length ?? 0), [i, j, k]);
+  const options = useMemo(
+    () => shuffle(q?.replies.length ?? 0),
+    [base, i, j, k],
+  );
   useLayoutEffect(() => {
     if (choice !== null)
       feedback.current?.scrollIntoView({
@@ -55,10 +59,8 @@ export function Quiz({ game, tab }: { game: Game; tab: number }) {
           <Guide>
             You got {next.base.filter(Boolean).length} out of 15 right.{" "}
             {next.base.every(Boolean)
-              ? "You got them all. Ready to try a full conversation?"
-              : "Start with " +
-                lessons[target][0] +
-                ". Tap any skill in Progress to try the question again."}
+              ? "Ready for practice?"
+              : "Start with " + lessons[target][0] + "."}
           </Guide>
           <button class="primary" onClick={() => train(target)}>
             Practice {lessons[target][0]}
@@ -120,15 +122,15 @@ export function Quiz({ game, tab }: { game: Game; tab: number }) {
       {k === 1 && (
         <div class="history">
           “{prev.prompt}”<br />
-          {previous.credit ? "You" : "Suggested response"} ·{" "}
+          {previous.credit ? "You" : "Try instead"} ·{" "}
           {previous.credit ? previous.text : prev.replies[0].text}
         </div>
       )}
       {q.scene && <p>{q.scene}</p>}
       <h2 class="bubble">{q.kind === "event" ? q.prompt : `“${q.prompt}”`}</h2>
-      <h3>
-        {q.kind !== "speech" ? "What would you do?" : "How would you respond?"}
-      </h3>
+      {!base && (
+        <h3>{q.kind !== "speech" ? "What would you do?" : "Pick a reply"}</h3>
+      )}
       {options.map((x) => (
         <button
           key={x}
@@ -162,8 +164,8 @@ export function Quiz({ game, tab }: { game: Game; tab: number }) {
               {picked.credit
                 ? "Good choice."
                 : accepted > 1
-                  ? "Two options work well here."
-                  : "Try the highlighted option."}{" "}
+                  ? "Two replies work here."
+                  : "Try the checked option."}{" "}
               {mode !== "review" && "+" + (picked.credit ? 10 : 5) + " XP"}
             </b>
             <p>{picked.note || q.tip || lessons[i][2]}</p>

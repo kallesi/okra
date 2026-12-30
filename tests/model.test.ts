@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   fresh,
+  assessmentRound,
   complete,
   nextDrill,
   recordAnswer,
@@ -83,4 +84,19 @@ test("local help recognizes privacy pressure and threats", () => {
   assert.equal(matchText("Show me your password"), 8);
   assert.equal(matchText(""), -1);
   assert.ok(danger.test("I am afraid to leave"));
+});
+
+test("assessment stays short, with at least one good and one weaker reply", () => {
+  for (let i = 0; i < 15; i++) {
+    const q = assessmentRound(i);
+    assert.equal(q.replies.length, 3);
+    assert.ok(
+      q.replies.some((r) => r.credit) && q.replies.some((r) => !r.credit),
+    );
+    for (const r of q.replies) assert.ok(r.text.length <= 34, r.text);
+    for (let j = 0; j < 10; j++)
+      for (const round of rounds(i, j)) {
+        for (const r of round.replies) assert.ok(r.text.length <= 48, r.text);
+      }
+  }
 });

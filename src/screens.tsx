@@ -41,10 +41,7 @@ export function Learn() {
       return show(
         "Lesson locked",
         <>
-          <p>
-            Finish {lessons[s.done][0]} to move forward. Every skill is also
-            available in the library.
-          </p>
+          <p>Finish {lessons[s.done][0]} first, or explore the Library.</p>
           <button class="primary" onClick={() => intro(s.done)}>
             Go to next lesson
           </button>
@@ -73,7 +70,7 @@ export function Learn() {
           <h1>{levels[level]}</h1>
           {s.base.length < 15 ? (
             <>
-              <p>Get your starting score in 15 quick questions.</p>
+              <p>15 questions · 3 minutes</p>
               <Assessment />
             </>
           ) : (
@@ -173,8 +170,7 @@ export function Practice() {
     <>
       <h1>Practice</h1>
       <Guide>
-        Try <b>{lessons[i][0]}</b>. Choose one reply at a time. Sometimes more
-        than one works.
+        Try <b>{lessons[i][0]}</b>. More than one reply can work.
         <button class="primary" onClick={() => train(i)}>
           Practice now <Icon name="arrow-right" size={16} />
         </button>
@@ -243,7 +239,7 @@ export function ProgressScreen() {
             class="secondary"
             onClick={() => start({ mode: "review", i, j: 1 })}
           >
-            Try the assessment question again
+            Replay question
           </button>
         )}
         <Guide>{lessons[i][2]}</Guide>
@@ -271,19 +267,18 @@ export function ProgressScreen() {
       {s.base.length < 15 && <Assessment />}
       <details>
         <summary>How scoring works</summary>
+        <p>Starting score · 15 questions, one per skill.</p>
         <p>
-          Starting score covers 15 decisions, one per skill. First try counts
-          your first answer to each of 18 separate lesson and practice prompts
-          per skill. Lesson and practice replays earn XP only. Assessment
-          reviews are unscored. Ratings are tentative below four answers. Under
-          50% needs work, 50–79% is developing, and 80% or higher is on track,
-          becoming strong after ten answers. These scores reflect quiz
-          performance only.
+          First try · Your first answer to each of 18 prompts per skill. Replays
+          don’t change your score.
         </p>
         <p>
-          Some questions have more than one good answer. Choose one to earn 10
-          XP. Other answers earn 5 XP for practice. Answer daily to keep your
-          streak.
+          Ratings are estimates. Below 50% needs work, 50–79% is developing, and
+          80% or higher is on track. After ten answers, 80% earns Strong.
+        </p>
+        <p>
+          Earn 10 XP for a good answer or 5 XP for trying. Assessment reviews
+          are unscored.
         </p>
       </details>
       <h2>Skill breakdown</h2>
@@ -324,10 +319,7 @@ export function Live() {
           Clear
         </button>
       </div>
-      <p>
-        What did they say? Type a line or choose a situation. Text stays on this
-        device and isn’t saved by OKRA.
-      </p>
+      <p>Type what they said or pick a situation. Nothing is sent or saved.</p>
       <textarea
         aria-label="What did they say?"
         placeholder="If you really cared, you’d…"
@@ -341,7 +333,7 @@ export function Live() {
         }}
       />
       <button class="primary" onClick={analyze}>
-        Find a response <Icon name="sparkles" size={18} />
+        Find a reply <Icon name="sparkles" size={18} />
       </button>
       <button class="secondary" onClick={support}>
         I feel unsafe
@@ -352,10 +344,7 @@ export function Live() {
             <div class="panel">
               <small>POSSIBLE MATCH</small>
               <h2>{p[0]}</h2>
-              <p>
-                This is a guess based on your wording. Use it only if it feels
-                safe. Only acknowledge what’s true.
-              </p>
+              <p>Use only what feels safe and true.</p>
               <b>Try saying</b>
               <h3 class="mint">“{p[1]}”</h3>
               <b>If they push</b>
@@ -366,10 +355,7 @@ export function Live() {
               </button>
             </div>
           ) : (
-            <p>
-              No clear match. Choose a situation below, or ask for a moment to
-              think.
-            </p>
+            <p>No clear match. Try a situation below.</p>
           ))}
       </div>
       <h3>Choose a situation</h3>

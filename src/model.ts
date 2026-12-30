@@ -49,6 +49,11 @@ export function rounds(i: number, j: number): [Round, Round] {
   if (!j) return [lessons[i][3], lessons[i][4]];
   return drills[i][j - 1];
 }
+// Keep the initial check short. Reviews still show the full set of replies.
+export function assessmentRound(skill: number): Round {
+  const [question] = rounds(skill, 1);
+  return { ...question, replies: question.replies.slice(0, 3) };
+}
 export function results(s: Progress, i: number) {
   return Object.entries(s.results)
     .filter(([k]) => k.startsWith(i + "-"))

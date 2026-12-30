@@ -1125,3 +1125,19 @@ nav .active svg,
     line-height: 1.45;
   }
 }
+@media (max-height: 640px) and (max-width: 680px) {
+  main:has(.question) {
+    margin-top: 6px;
+  }
+  .question .track {
+    margin: 6px 0 12px;
+  }
+  .question .bubble {
+    margin: 10px 0 12px;
+    padding: 12px 15px;
+  }
+  .question .choice {
+    min-height: 46px;
+    padding: 10px 14px;
+  }
+}
