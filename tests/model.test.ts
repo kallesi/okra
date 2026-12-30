@@ -2,7 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   fresh,
-  assessmentRound,
+  nextLesson,
+  studied,
   complete,
   nextDrill,
   recordAnswer,
@@ -12,16 +13,18 @@ import {
   validate,
   type Game,
 } from "../src/model.ts";
-import { matchText, danger } from "../src/help.ts";
+import { teaching } from "../src/teaching.ts";
 
 test("all rounds are playable and practice rotates before repeating", () => {
   let s = fresh(),
     count = 0;
   for (let i = 0; i < 15; i++) {
-    for (let j = 0; j <= 9; j++) {
+    s = complete(s, { mode: "lesson", i, j: 0 });
+    for (const j of [2, 3, 4, 5, 6, 7, 8, 9, 1, 0]) {
       const pair = rounds(i, j);
       for (const q of pair) {
         assert.ok(q.prompt);
+        for (const r of q.replies) assert.ok(r.text.length <= 48, r.text);
         assert.ok(q.tip || q.replies.every((r) => r.note));
         if (i < 5) assert.equal(q.replies.filter((r) => r.credit).length, 2);
         assert.ok(pair[0].scene);
@@ -35,33 +38,40 @@ test("all rounds are playable and practice rotates before repeating", () => {
         );
         count++;
       }
-      if (j === 1) continue;
-      if (j > 1) assert.equal(nextDrill(s, i), j);
-      const game: Game = { mode: j === 0 ? "lesson" : "practice", i, j };
+
+      assert.equal(nextDrill(s, i), j);
+      const game: Game = { mode: "quiz", i, j };
       for (let k = 0; k < 2; k++) s = recordAnswer(s, game, k, true);
       s = complete(s, game);
       // Simulate chronological play even on a fast test runner.
-      s.seen[i + "-" + j] = i * 10 + j + 1;
+      s.seen[i + "-" + j] = count;
     }
-    assert.equal(results(s, i).length, 18);
+    assert.equal(results(s, i).length, 20);
     assert.equal(nextDrill(s, i), 2);
   }
   assert.equal(count, 300);
   assert.equal(s.done, 15);
   assert.deepEqual(validate(JSON.parse(JSON.stringify(s))), s);
 });
-test("assessment, first attempts, replays and reviews are scored separately", () => {
-  const game: Game = { mode: "assessment", i: 0, j: 1 };
-  let s = recordAnswer(fresh(), game, 0, false);
-  assert.deepEqual(s.base, [false]);
+test("reading in any order, rehearsing and scoring first quiz attempts", () => {
+  assert.equal(teaching.length, 15);
+  for (const page of teaching)
+    for (const text of Object.values(page)) assert.ok(text.trim());
+  const game: Game = { mode: "lesson", i: 8, j: 0 };
+  let s = complete({ ...fresh(), done: 2 }, game);
+  assert.deepEqual(studied(s), [0, 1, 8]);
+  assert.equal(nextLesson(s), 2);
+  assert.equal(complete(s, game), s);
+  assert.throws(() => validate({ ...s, studied: [0, 1, 1] }));
+  s = complete(s, { ...game, mode: "practice" });
+  assert.equal(s.xp, 15);
   assert.equal(s.streak, 1);
-  assert.equal(recordAnswer(s, { ...game, mode: "review" }, 0, true), s);
-  const lesson: Game = { ...game, mode: "lesson", j: 0 };
-  s = recordAnswer(s, lesson, 0, false);
-  s = recordAnswer(s, lesson, 0, true);
-  assert.deepEqual(results(s, 0), [false]);
-  assert.equal(s.xp, 20);
-  assert.equal(complete(complete(s, lesson), lesson).done, 1);
+  assert.deepEqual(results(s, 8), []);
+  const quiz: Game = { ...game, mode: "quiz" };
+  s = recordAnswer(s, quiz, 0, false);
+  s = recordAnswer(s, quiz, 0, true);
+  assert.deepEqual(results(s, 8), [false]);
+  assert.equal(s.xp, 30);
 });
 test("version 1 backup compatibility and rejection of invalid progress", async () => {
   const progress = {
@@ -79,24 +89,4 @@ test("version 1 backup compatibility and rejection of invalid progress", async (
   await assert.rejects(readBackup(file(2)));
   assert.throws(() => validate({ ...progress, results: { "0-0-0": "false" } }));
   assert.throws(() => validate({ ...progress, done: 16 }));
-});
-test("local help recognizes privacy pressure and threats", () => {
-  assert.equal(matchText("Show me your password"), 8);
-  assert.equal(matchText(""), -1);
-  assert.ok(danger.test("I am afraid to leave"));
-});
-
-test("assessment stays short, with at least one good and one weaker reply", () => {
-  for (let i = 0; i < 15; i++) {
-    const q = assessmentRound(i);
-    assert.equal(q.replies.length, 3);
-    assert.ok(
-      q.replies.some((r) => r.credit) && q.replies.some((r) => !r.credit),
-    );
-    for (const r of q.replies) assert.ok(r.text.length <= 34, r.text);
-    for (let j = 0; j < 10; j++)
-      for (const round of rounds(i, j)) {
-        for (const r of round.replies) assert.ok(r.text.length <= 48, r.text);
-      }
-  }
 });

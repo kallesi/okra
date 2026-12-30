@@ -1,11 +1,9 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "preact/hooks";
 import {
   type Game,
-  assessmentRound,
   recordAnswer,
   complete,
   rounds,
-  weak,
   results,
   pct,
 } from "./model";
@@ -22,21 +20,17 @@ function shuffle(count: number) {
   return options;
 }
 export function Quiz({ game, tab }: { game: Game; tab: number }) {
-  const { s, save, show, close, go, train, start } = useApp();
-  const { mode, i, j } = game,
-    base = mode === "assessment";
+  const { s, save, go, start } = useApp();
+  const { i, j } = game;
   const [k, setStep] = useState(0),
     [choice, setChoice] = useState<number | null>(null),
     [points, setPoints] = useState(0);
   const [first, setFirst] = useState(0);
   const feedback = useRef<HTMLDivElement>(null);
   const pair = rounds(i, j),
-    q = base ? assessmentRound(i) : pair[k],
+    q = pair[k],
     prev = pair[0];
-  const options = useMemo(
-    () => shuffle(q?.replies.length ?? 0),
-    [base, i, j, k],
-  );
+  const options = useMemo(() => shuffle(q?.replies.length ?? 0), [i, j, k]);
   useLayoutEffect(() => {
     if (choice !== null)
       feedback.current?.scrollIntoView({
@@ -49,28 +43,6 @@ export function Quiz({ game, tab }: { game: Game; tab: number }) {
     if (choice !== null) return;
     const next = recordAnswer(s, game, k, q.replies[x].credit);
     save(next);
-    if (base) {
-      if (next.base.length < 15) return start({ ...game, i: i + 1 });
-      go(4);
-      const target = weak(next);
-      return show(
-        "Starting score · " + pct(next.base),
-        <>
-          <Guide>
-            You got {next.base.filter(Boolean).length} out of 15 right.{" "}
-            {next.base.every(Boolean)
-              ? "Ready for practice?"
-              : "Start with " + lessons[target][0] + "."}
-          </Guide>
-          <button class="primary" onClick={() => train(target)}>
-            Practice {lessons[target][0]}
-          </button>
-          <button class="secondary" onClick={close}>
-            See breakdown
-          </button>
-        </>,
-      );
-    }
     setChoice(x);
     setPoints(points + next.xp - s.xp);
   }
@@ -81,7 +53,7 @@ export function Quiz({ game, tab }: { game: Game; tab: number }) {
       setChoice(null);
       return;
     }
-    if (mode === "review") return go(4);
+
     save(complete(s, game));
     setChoice(null);
     setStep(2);
@@ -90,18 +62,18 @@ export function Quiz({ game, tab }: { game: Game; tab: number }) {
     return (
       <article class="finish">
         {wizard}
-        <h1>{mode === "lesson" ? "Lesson" : "Practice"} complete</h1>
+        <h1>Quiz complete</h1>
         <h2 class="mint">+{points} XP</h2>
         <p>
           {lessons[i][0]} · {pct(results(s, i))} first-try accuracy
         </p>
         <button
           class="primary"
-          onClick={() => (mode === "lesson" ? go(0) : train(i))}
+          onClick={() => start({ mode: "lesson", i, j: 0 })}
         >
-          {mode === "lesson" ? "Back to path" : "Next conversation"}
+          Read lesson
         </button>
-        <button class="secondary" onClick={() => go(4)}>
+        <button class="secondary" onClick={() => go(3)}>
           View progress
         </button>
       </article>
@@ -115,10 +87,10 @@ export function Quiz({ game, tab }: { game: Game; tab: number }) {
         <button class="dismiss" aria-label="Exit" onClick={() => go(tab)}>
           <Icon name="x" />
         </button>
-        <b>{base ? "Starting assessment" : lessons[i][0]}</b>
-        <span>{base ? i + 1 + " / 15" : k + 1 + " / 2"}</span>
+        <b>{lessons[i][0]}</b>
+        <span>{k + 1 + " / 2"}</span>
       </div>
-      <Bar n={base ? (i / 15) * 100 : k * 50} />
+      <Bar n={k * 50} />
       {k === 1 && (
         <div class="history">
           “{prev.prompt}”<br />
@@ -128,9 +100,7 @@ export function Quiz({ game, tab }: { game: Game; tab: number }) {
       )}
       {q.scene && <p>{q.scene}</p>}
       <h2 class="bubble">{q.kind === "event" ? q.prompt : `“${q.prompt}”`}</h2>
-      {!base && (
-        <h3>{q.kind !== "speech" ? "What would you do?" : "Pick a reply"}</h3>
-      )}
+      <h3>{q.kind !== "speech" ? "What would you do?" : "Pick a reply"}</h3>
       {options.map((x) => (
         <button
           key={x}
@@ -166,7 +136,7 @@ export function Quiz({ game, tab }: { game: Game; tab: number }) {
                 : accepted > 1
                   ? "Two replies work here."
                   : "Try the checked option."}{" "}
-              {mode !== "review" && "+" + (picked.credit ? 10 : 5) + " XP"}
+              {"+" + (picked.credit ? 10 : 5) + " XP"}
             </b>
             <p>{picked.note || q.tip || lessons[i][2]}</p>
             <button class="primary" onClick={advance}>

@@ -14,7 +14,7 @@ export type Controls = {
   close: () => void;
   start: (game: Game) => void;
   train: (i: number) => void;
-  begin: (test: boolean) => void;
+  begin: (lesson: boolean) => void;
 };
 export const Context = createContext<Controls | null>(null);
 export const useApp = () => useContext(Context)!;
@@ -58,30 +58,6 @@ export function Guide({ children }: { children: ComponentChildren }) {
         {children}
       </div>
     </div>
-  );
-}
-const symbols = [
-  "pause",
-  "cloud",
-  "scan-eye",
-  "repeat-2",
-  "shield",
-  "scale",
-  "heart",
-  "target",
-  "key-round",
-  "hand",
-  "timer",
-  "speech",
-  "compass",
-  "heart",
-  "layers",
-] as const;
-export function Tile({ i }: { i: number }) {
-  return (
-    <span class={"tile c" + (i % 5)}>
-      <Icon name={symbols[i]} size={28} />
-    </span>
   );
 }
 export function Bar({ n }: { n: number }) {
@@ -190,9 +166,8 @@ function Restore() {
         "Restore progress?",
         <>
           <p>
-            This file contains {restored.done} completed lessons,{" "}
-            {restored.base.length} assessment answers and {restored.xp} XP.
-            Restoring replaces the progress on this device.
+            This backup contains {restored.done} completed lessons and{" "}
+            {restored.xp} XP. Restoring replaces the progress on this device.
           </p>
           <button class="primary" id="confirmRestore" onClick={confirm}>
             Restore progress
@@ -242,15 +217,15 @@ export function Welcome() {
             <small>MEET PIP, YOUR GUIDE</small>
             <h1>Find your footing.</h1>
             <p>
-              Practice tough conversations. Pick a reply and get instant
-              feedback.
+              Learn one skill at a time with Pip. See it in action, then try it
+              in your own words.
             </p>
             <button class="primary" onClick={() => begin(true)}>
-              Start assessment <Icon name="arrow-right" size={18} />
+              Start first lesson <Icon name="arrow-right" size={18} />
             </button>
-            <span>15 questions · About 3 minutes</span>
+            <span>15 illustrated lessons · 2 minutes each</span>
             <button class="secondary" onClick={() => begin(false)}>
-              Explore first
+              Browse lessons
             </button>
             <Restore />
           </div>
@@ -316,8 +291,7 @@ export function Settings() {
       <p>
         {persistent
           ? "Anyone using this browser can see your progress."
-          : "Storage unavailable. Progress may disappear when you leave."}{" "}
-        Live Help clears when you leave its tab.
+          : "Storage unavailable. Progress may disappear when you leave."}
       </p>
       <button class="secondary" onClick={reset}>
         Clear progress

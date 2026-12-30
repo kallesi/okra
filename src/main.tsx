@@ -11,7 +11,8 @@ import {
   Settings,
   useApp,
 } from "./ui";
-import { Learn, Practice, Live, Library, ProgressScreen } from "./screens";
+import { Learn, Practice, Library, ProgressScreen } from "./screens";
+import { Reader, Rehearsal } from "./reader";
 import { Quiz } from "./quiz";
 import { reduced, setupMobile } from "./mobile";
 import "./style.css";
@@ -19,7 +20,6 @@ import "./style.css";
 const tabs = [
   ["Learn", "book-open", Learn],
   ["Practice", "dumbbell", Practice],
-  ["Live Help", "messages-square", Live],
   ["Library", "library-big", Library],
   ["Progress", "chart-no-axes-column-increasing", ProgressScreen],
 ] as const;
@@ -45,7 +45,7 @@ function Header({ tab }: { tab: number }) {
           ))}
         </nav>
         <div id="stats">
-          <button class="counts" onClick={() => go(4)}>
+          <button class="counts" onClick={() => go(3)}>
             <span class="fire">
               <Icon name="flame" /> {today() - s.day > 1 ? 0 : s.streak}
             </span>
@@ -85,11 +85,12 @@ function App() {
   function start(g: Game) {
     close();
     setGame(g);
+    window.scrollTo(0, 0);
   }
   function train(i: number) {
     start({ mode: "practice", i, j: nextDrill(s, i) });
   }
-  function begin(test: boolean) {
+  function begin(lesson: boolean) {
     try {
       localStorage.okraWelcome = "1";
     } catch {
@@ -97,7 +98,7 @@ function App() {
     }
     setWelcome(false);
     go(0);
-    if (test) start({ mode: "assessment", i: s.base.length, j: 1 });
+    if (lesson) start({ mode: "lesson", i: 0, j: 0 });
   }
   function save(progress: Progress) {
     try {
@@ -122,6 +123,12 @@ function App() {
     );
   }, [tab, game, welcome]);
   const Screen = tabs[tab][2];
+  const Activity =
+    game?.mode === "lesson"
+      ? Reader
+      : game?.mode === "practice"
+        ? Rehearsal
+        : Quiz;
   return (
     <Context.Provider
       value={{
@@ -143,7 +150,7 @@ function App() {
           <Header tab={tab} />
           <main ref={main}>
             {game ? (
-              <Quiz
+              <Activity
                 key={[game.mode, game.i, game.j].join("-")}
                 game={game}
                 tab={tab}

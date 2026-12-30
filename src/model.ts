@@ -3,7 +3,9 @@ import { drills } from "./drills.ts";
 
 export type Progress = {
   done: number;
+  // Retain legacy starting scores so existing backup files round-trip.
   base: boolean[];
+  studied?: number[];
   results: Record<string, boolean>;
   xp: number;
   streak: number;
@@ -11,7 +13,7 @@ export type Progress = {
   seen: Record<string, number>;
 };
 export type Game = {
-  mode: "assessment" | "lesson" | "practice" | "review";
+  mode: "lesson" | "practice" | "quiz";
   i: number;
   j: number;
 };
@@ -49,10 +51,12 @@ export function rounds(i: number, j: number): [Round, Round] {
   if (!j) return [lessons[i][3], lessons[i][4]];
   return drills[i][j - 1];
 }
-// Keep the initial check short. Reviews still show the full set of replies.
-export function assessmentRound(skill: number): Round {
-  const [question] = rounds(skill, 1);
-  return { ...question, replies: question.replies.slice(0, 3) };
+export function studied(s: Progress) {
+  return s.studied ?? Array.from({ length: s.done }, (_, i) => i);
+}
+export function nextLesson(s: Progress) {
+  const done = studied(s);
+  return lessons.findIndex((_, i) => !done.includes(i));
 }
 export function results(s: Progress, i: number) {
   return Object.entries(s.results)
@@ -60,21 +64,25 @@ export function results(s: Progress, i: number) {
     .map(([, v]) => v);
 }
 export function nextDrill(s: Progress, i: number) {
-  const choices = Array.from({ length: 8 }, (_, k) => k + 2);
+  const choices = [2, 3, 4, 5, 6, 7, 8, 9, 1, 0];
   return choices.sort(
     (a, b) => (s.seen[i + "-" + a] || 0) - (s.seen[i + "-" + b] || 0),
   )[0];
 }
 export function weak(s: Progress) {
+  const ids = studied(s);
+  if (!ids.length) return 0;
   const value = (i: number) => {
     const v = results(s, i);
-    return (
-      (v.filter(Boolean).length + 1) / (v.length + 2) +
-      (s.base[i] === false ? -0.15 : 0) +
-      v.length * 0.008
-    );
+    return (v.filter(Boolean).length + 1) / (v.length + 2) + v.length * 0.008;
   };
-  return lessons.map((_, i) => i).sort((a, b) => value(a) - value(b))[0];
+  return [...ids].sort((a, b) => value(a) - value(b))[0];
+}
+function award(s: Progress, xp: number) {
+  const day = today();
+  const streak =
+    day === s.day ? s.streak : day === s.day + 1 ? s.streak + 1 : 1;
+  return { ...s, day, streak, xp: s.xp + xp };
 }
 export function recordAnswer(
   s: Progress,
@@ -82,21 +90,21 @@ export function recordAnswer(
   k: number,
   correct: boolean,
 ) {
-  if (game.mode === "review") return s;
-  const day = today(),
-    streak = day === s.day ? s.streak : day === s.day + 1 ? s.streak + 1 : 1;
-  const next = { ...s, day, streak, xp: s.xp + (correct ? 10 : 5) };
-  if (game.mode === "assessment") next.base = [...s.base, correct];
-  else {
-    const key = [game.i, game.j, k].join("-");
-    next.results = { ...s.results, [key]: s.results[key] ?? correct };
-  }
-  return next;
+  if (game.mode !== "quiz") return s;
+  const key = [game.i, game.j, k].join("-");
+  return {
+    ...award(s, correct ? 10 : 5),
+    results: { ...s.results, [key]: s.results[key] ?? correct },
+  };
 }
 export function complete(s: Progress, g: Game): Progress {
+  if (g.mode === "lesson") {
+    const read = studied(s);
+    if (read.includes(g.i)) return s;
+    return { ...award(s, 10), studied: [...read, g.i], done: read.length + 1 };
+  }
   return {
-    ...s,
-    done: g.mode === "lesson" && g.i === s.done ? s.done + 1 : s.done,
+    ...(g.mode === "practice" ? award(s, 5) : s),
     seen: { ...s.seen, [g.i + "-" + g.j]: Date.now() },
   };
 }
@@ -123,13 +131,24 @@ export function validate(value: unknown): Progress {
   )
     throw Error();
   const clean = fresh();
+  if (value.studied !== undefined) {
+    const read = value.studied;
+    if (
+      !Array.isArray(read) ||
+      read.length !== done ||
+      new Set(read).size !== read.length ||
+      read.some((i) => !number(i) || i >= lessons.length)
+    )
+      throw Error();
+    clean.studied = read;
+  }
   for (const [key, v] of Object.entries(results)) {
-    if (!/^(?:[0-9]|1[0-4])-[02-9]-[01]$/.test(key) || typeof v !== "boolean")
+    if (!/^(?:[0-9]|1[0-4])-[0-9]-[01]$/.test(key) || typeof v !== "boolean")
       throw Error();
     clean.results[key] = v;
   }
   for (const [key, v] of Object.entries(seen)) {
-    if (!/^(?:[0-9]|1[0-4])-[02-9]$/.test(key) || !number(v)) throw Error();
+    if (!/^(?:[0-9]|1[0-4])-[0-9]$/.test(key) || !number(v)) throw Error();
     clean.seen[key] = v;
   }
   return { ...clean, done, base, xp, streak, day };
