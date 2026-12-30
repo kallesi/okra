@@ -122,6 +122,7 @@ function App() {
       { duration: 230, easing: "cubic-bezier(.18,.8,.2,1)" },
     );
   }, [tab, game, welcome]);
+  const focused = game?.mode === "lesson" || game?.mode === "practice";
   const Screen = tabs[tab][2];
   const Activity =
     game?.mode === "lesson"
@@ -147,8 +148,8 @@ function App() {
         <Welcome />
       ) : (
         <>
-          <Header tab={tab} />
-          <main ref={main}>
+          {!focused && <Header tab={tab} />}
+          <main ref={main} class={focused ? "focusMode" : undefined}>
             {game ? (
               <Activity
                 key={[game.mode, game.i, game.j].join("-")}

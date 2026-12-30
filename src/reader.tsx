@@ -1,10 +1,9 @@
-import { useState, useLayoutEffect, useRef } from "preact/hooks";
+import { useState } from "preact/hooks";
 import { Art } from "./art";
 import { lessons } from "./lessons";
 import { complete, rounds, studied, nextLesson, type Game } from "./model";
 import { teaching } from "./teaching";
 import { Icon, useApp, Guide, wizard } from "./ui";
-import { reduced } from "./mobile";
 
 type Props = { game: Game; tab: number };
 function Heading({
@@ -37,9 +36,7 @@ export function Reader({ game, tab }: Props) {
   const [step, setStep] = useState(0);
   const [earned, setEarned] = useState(false);
   const next = nextLesson(s);
-  useLayoutEffect(() => {
-    window.scrollTo(0, 0);
-  }, [step]);
+
   function finish() {
     setEarned(!studied(s).includes(i));
     save(complete(s, game));
@@ -58,58 +55,81 @@ export function Reader({ game, tab }: Props) {
       <section class="spread" key={step}>
         {step === 0 && (
           <>
-            <Art i={i} />
-            <small>Lesson {i + 1} · The idea</small>
-            <h1>{page.hook}</h1>
-            <p>{page.idea}</p>
-            <div class="method">
-              <Icon name="sparkles" size={22} />
-              <div>
-                <b>How to do it</b>
-                <p>{page.method}</p>
+            <div class="lessonScene">
+              <div class="picture">
+                <Art i={i} />
               </div>
+              <small>Lesson {i + 1} · The idea</small>
+              <h1>{page.hook}</h1>
+              <p>{page.idea}</p>
             </div>
-            <button class="primary next" onClick={() => setStep(1)}>
-              See an example <Icon name="arrow-right" size={17} />
-            </button>
+            <div class="insight">
+              <div>
+                <div class="method">
+                  <Icon name="sparkles" size={22} />
+                  <div>
+                    <b>How to do it</b>
+                    <p>{page.method}</p>
+                  </div>
+                </div>
+              </div>
+              <button class="primary next" onClick={() => setStep(1)}>
+                See an example <Icon name="arrow-right" size={17} />
+              </button>
+            </div>
           </>
         )}
         {step === 1 && (
           <>
-            <Art i={i} story />
-            <small>In the moment</small>
-            <div class="dialogue">
-              <div>
-                <b>Fox</b>
-                {page.example}
+            <div class="lessonScene">
+              <div class="picture">
+                <Art i={i} story />
               </div>
-              <div>
-                <b>Pip</b>
-                {page.reply}
+              <small>In the moment</small>
+              <div class="dialogue">
+                <div>
+                  <b>Fox</b>
+                  {page.example}
+                </div>
+
+                <div>
+                  <b>Pip</b>
+                  {page.reply}
+                </div>
               </div>
             </div>
-            <h3>Why it works</h3>
-            <p>{page.why}</p>
-            <button class="primary next" onClick={() => setStep(2)}>
-              Try it yourself <Icon name="arrow-right" size={17} />
-            </button>
+            <div class="insight">
+              <div>
+                <h3>Why it works</h3>
+                <p>{page.why}</p>
+              </div>
+              <button class="primary next" onClick={() => setStep(2)}>
+                Try it yourself <Icon name="arrow-right" size={17} />
+              </button>
+            </div>
           </>
         )}
         {step === 2 && (
           <>
-            <div class="spell">
-              <Art i={i} />
-              <div>
+            <div class="lessonScene">
+              <div class="picture">
+                <Art i={i} />
+              </div>
+              <div class="spell">
                 <small>In your own words</small>
                 <h2>{page.cue}</h2>
               </div>
             </div>
-            <h1>Try saying it aloud.</h1>
-            <p>{page.rehearse}</p>
-            <Guide>{page.check}</Guide>
-            <button class="primary next" onClick={finish}>
-              Finish lesson <Icon name="check" size={18} />
-            </button>
+            <div class="insight">
+              <div>
+                <h1>Try saying it aloud.</h1>
+                <p>{page.rehearse}</p>
+                <Guide>{page.check}</Guide>
+              </div>
+              <button class="primary next" onClick={finish}>
+                Finish lesson <Icon name="check" size={18} />
+              </button>
+            </div>
           </>
         )}
         {step === 3 && (
@@ -144,17 +164,9 @@ export function Rehearsal({ game, tab }: Props) {
   const { s, start, save, go, train } = useApp();
   const [step, setStep] = useState(0);
   const [shown, setShown] = useState(false);
-  const reveal = useRef<HTMLDivElement>(null);
+
   const pair = rounds(i, j),
     q = pair[step];
-  useLayoutEffect(() => {
-    if (shown)
-      reveal.current?.scrollIntoView({
-        block: "nearest",
-        behavior: reduced.matches ? "auto" : "smooth",
-      });
-    else window.scrollTo(0, 0);
-  }, [shown, step]);
   function advance() {
     if (step === 1) save(complete(s, game));
     setShown(false);
@@ -162,17 +174,21 @@ export function Rehearsal({ game, tab }: Props) {
   }
   if (step === 2)
     return (
-      <article class="finish">
-        {wizard}
-        <h1>Practice complete</h1>
-        <h2 class="mint">+5 XP</h2>
-        <p>{teaching[i].takeaway}</p>
-        <button class="primary" onClick={() => train(i)}>
-          Try another
-        </button>
-        <button class="secondary" onClick={() => go(0)}>
-          Back to lessons
-        </button>
+      <article class="reader">
+        <div class="spread">
+          <div class="finish">
+            {wizard}
+            <h1>Practice complete</h1>
+            <h2 class="mint">+5 XP</h2>
+            <p>{teaching[i].takeaway}</p>
+            <button class="primary" onClick={() => train(i)}>
+              Try another
+            </button>
+            <button class="secondary" onClick={() => go(0)}>
+              Back to lessons
+            </button>
+          </div>
+        </div>
       </article>
     );
   return (
@@ -181,48 +197,62 @@ export function Rehearsal({ game, tab }: Props) {
         title={lessons[i][0]}
         index={step + 1}
         total={2}
-        back={() => go(tab)}
+        back={() => (shown ? setShown(false) : go(tab))}
       />
-      <section key={step} class="spread">
-        <Art i={i} story />
-        <small>
-          Practice ·{" "}
-          {q.kind === "speech"
-            ? "Say your reply aloud"
-            : "Think through your next step"}
-        </small>
-        {q.scene && <p>{q.scene}</p>}
-        {step === 1 && (
-          <p class="history">Earlier example · {pair[0].replies[0].text}</p>
-        )}
-        <h2 class="bubble">
-          {q.kind === "event" ? q.prompt : `“${q.prompt}”`}
-        </h2>
-        {!shown ? (
-          <>
-            <button class="primary next" onClick={() => setShown(true)}>
-              Show an example <Icon name="eye" size={18} />
-            </button>
-            {!step && (
-              <button
-                class="backLink"
-                onClick={() => start({ mode: "quiz", i, j })}
-              >
-                Take a scored quiz instead
-              </button>
-            )}
-          </>
-        ) : (
-          <div ref={reveal} class="response" aria-live="polite">
-            <small>One approach</small>
-            <h2>{q.replies[0].text}</h2>
-            <p>{q.tip || q.replies[0].note}</p>
-            <button class="primary next" onClick={advance}>
-              {step ? "Finish practice" : "Continue"}{" "}
-              <Icon name="arrow-right" size={16} />
-            </button>
+      <section key={step + Number(shown) / 2} class="spread">
+        <div class="lessonScene">
+          <div class="picture">
+            <Art i={i} story />
           </div>
-        )}
+          {!shown && (
+            <>
+              <small>
+                Practice ·{" "}
+                {q.kind === "speech"
+                  ? "Say your reply aloud"
+                  : "Think through your next step"}
+              </small>
+              {q.scene && <p>{q.scene}</p>}
+              {step === 1 && (
+                <p class="history">
+                  Earlier example · {pair[0].replies[0].text}
+                </p>
+              )}
+            </>
+          )}
+          <h2 class="bubble">
+            {q.kind === "event" ? q.prompt : `“${q.prompt}”`}
+          </h2>
+        </div>
+        <div class="insight">
+          {!shown ? (
+            <>
+              <button class="primary next" onClick={() => setShown(true)}>
+                Show an example <Icon name="eye" size={18} />
+              </button>
+              {!step && (
+                <button
+                  class="backLink"
+                  onClick={() => start({ mode: "quiz", i, j })}
+                >
+                  Take a scored quiz instead
+                </button>
+              )}
+            </>
+          ) : (
+            <>
+              <div class="response" aria-live="polite">
+                <small>One approach</small>
+                <h2>{q.replies[0].text}</h2>
+                <p>{q.tip || q.replies[0].note}</p>
+              </div>
+              <button class="primary next" onClick={advance}>
+                {step ? "Finish practice" : "Continue"}{" "}
+                <Icon name="arrow-right" size={16} />
+              </button>
+            </>
+          )}
+        </div>
       </section>
     </article>
   );
