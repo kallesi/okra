@@ -1,3 +1,4 @@
+import { tactics } from "./tactics.ts";
 export type Teaching = {
   hook: string;
   idea: string;
@@ -236,4 +237,5 @@ export const teaching: Teaching[] = [
       "Are you choosing freely? If you’re afraid to disagree, seek trusted support when it’s safe.",
     takeaway: "You can adapt an agreement without abandoning your say.",
   },
+  ...tactics.map((t) => t.page),
 ];

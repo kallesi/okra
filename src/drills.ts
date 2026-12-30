@@ -1,3 +1,4 @@
+import { tactics } from "./tactics.ts";
 import type { Round } from "./lessons.ts";
 // The first reply models the skill. Some situations allow another equally sound response.
 function turn(
@@ -3642,4 +3643,5 @@ export const drills: [Round, Round][][] = [
       ),
     ],
   ],
+  ...tactics.map((t) => t.practice.slice(1)),
 ];

@@ -1,6 +1,5 @@
-import { useState } from "preact/hooks";
 import { lessons, levels } from "./lessons";
-import { pct, results, weak, studied, nextLesson } from "./model";
+import { pct, results, weak, studied, exerciseCount } from "./model";
 import { Bar, Guide, Icon, useApp, wizard } from "./ui";
 import { Art } from "./art";
 import { teaching } from "./teaching";
@@ -9,7 +8,7 @@ function Gallery({ level }: { level: number }) {
   const { s, start } = useApp();
   const done = studied(s);
   return (
-    <section class="chapter">
+    <section class="chapter" id={"level-" + level}>
       <div class="between section">
         <div>
           <small>Level {level + 1}</small>
@@ -52,34 +51,29 @@ function Gallery({ level }: { level: number }) {
   );
 }
 export function Learn() {
-  const { s, start, train } = useApp();
-  const next = nextLesson(s);
-  const i = next < 0 ? weak(s) : next;
   return (
     <div class="learn">
-      <section class="hero">
+      <section class="hero topics">
         <div>
-          <small class="pill">
-            {next < 0
-              ? "All lessons read"
-              : s.done
-                ? "Continue learning"
-                : "First lesson"}
-          </small>
-          <h1>{lessons[i][0]}</h1>
-          <p>{lessons[i][1]}</p>
-          <button
-            class="primary"
-            onClick={() =>
-              next < 0 ? train(i) : start({ mode: "lesson", i, j: 0 })
-            }
-          >
-            {next < 0 ? "Practice" : "Read lesson"}{" "}
-            <Icon name="arrow-right" size={17} />
-          </button>
+          <small class="pill">Learn in any order</small>
+          <h1>Choose a level</h1>
         </div>
         {wizard}
       </section>
+      <div class="levelPicker">
+        {levels.map((name, level) => (
+          <button
+            key={name}
+            onClick={() =>
+              document.getElementById("level-" + level)?.scrollIntoView()
+            }
+          >
+            <small>Level {level + 1}</small>
+            <strong>{name}</strong>
+            <Icon name="chevron-right" size={16} />
+          </button>
+        ))}
+      </div>
       {levels.map((_, level) => (
         <Gallery key={level} level={level} />
       ))}
@@ -146,7 +140,7 @@ function Skills({ type }: { type: "practice" | "progress" | "library" }) {
               ? "Needs work"
               : rate < 0.8
                 ? "Developing"
-                : n < 10
+                : n < Math.min(10, 2 * exerciseCount(i))
                   ? "On track"
                   : "Strong";
         return (
@@ -158,7 +152,7 @@ function Skills({ type }: { type: "practice" | "progress" | "library" }) {
               <strong>{title}</strong>
               <span>
                 {type === "progress"
-                  ? rank + (n ? " · " + n + "/20" : "")
+                  ? rank + (n ? " · " + n + "/" + 2 * exerciseCount(i) : "")
                   : desc}
               </span>
               {type === "progress" && <Bar n={(rate || 0) * 100} />}
@@ -218,7 +212,7 @@ export function ProgressScreen() {
       <h1>Progress</h1>
       <div class="grid">
         {[
-          ["Lessons", s.done + "/15"],
+          ["Lessons", s.done + "/" + lessons.length],
           ["Exercises", Object.keys(s.seen).length],
           ["Quiz accuracy", pct(Object.values(s.results))],
         ].map(([t, v]) => (

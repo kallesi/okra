@@ -54,17 +54,24 @@ export function rounds(i: number, j: number): [Round, Round] {
 export function studied(s: Progress) {
   return s.studied ?? Array.from({ length: s.done }, (_, i) => i);
 }
-export function nextLesson(s: Progress) {
+export function nextLesson(s: Progress, after = -1) {
   const done = studied(s);
-  return lessons.findIndex((_, i) => !done.includes(i));
+  for (let offset = 1; offset <= lessons.length; offset++) {
+    const i = (after + offset) % lessons.length;
+    if (!done.includes(i)) return i;
+  }
+  return -1;
 }
 export function results(s: Progress, i: number) {
   return Object.entries(s.results)
     .filter(([k]) => k.startsWith(i + "-"))
     .map(([, v]) => v);
 }
+export const exerciseCount = (i: number) => drills[i].length + 1;
 export function nextDrill(s: Progress, i: number) {
-  const choices = [2, 3, 4, 5, 6, 7, 8, 9, 1, 0];
+  const choices = [2, 3, 4, 5, 6, 7, 8, 9, 1, 0].filter(
+    (j) => j < exerciseCount(i),
+  );
   return choices.sort(
     (a, b) => (s.seen[i + "-" + a] || 0) - (s.seen[i + "-" + b] || 0),
   )[0];
@@ -142,13 +149,18 @@ export function validate(value: unknown): Progress {
       throw Error();
     clean.studied = read;
   }
+  function validKey(key: string, score: boolean) {
+    if (!(score ? /^(0|[1-9]\d*)-\d-[01]$/ : /^(0|[1-9]\d*)-\d$/).test(key))
+      return false;
+    const [i, j] = key.split("-").map(Number);
+    return i < lessons.length && j < exerciseCount(i);
+  }
   for (const [key, v] of Object.entries(results)) {
-    if (!/^(?:[0-9]|1[0-4])-[0-9]-[01]$/.test(key) || typeof v !== "boolean")
-      throw Error();
+    if (!validKey(key, true) || typeof v !== "boolean") throw Error();
     clean.results[key] = v;
   }
   for (const [key, v] of Object.entries(seen)) {
-    if (!/^(?:[0-9]|1[0-4])-[0-9]$/.test(key) || !number(v)) throw Error();
+    if (!validKey(key, false) || !number(v)) throw Error();
     clean.seen[key] = v;
   }
   return { ...clean, done, base, xp, streak, day };

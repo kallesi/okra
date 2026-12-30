@@ -35,7 +35,7 @@ export function Reader({ game, tab }: Props) {
   const page = teaching[i];
   const [step, setStep] = useState(0);
   const [earned, setEarned] = useState(false);
-  const next = nextLesson(s);
+  const next = nextLesson(s, i);
 
   function finish() {
     setEarned(!studied(s).includes(i));

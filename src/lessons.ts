@@ -1,3 +1,4 @@
+import { tactics } from "./tactics.ts";
 export type Reply = { text: string; credit: boolean; note?: string };
 export type Round = {
   scene: string;
@@ -7,7 +8,12 @@ export type Round = {
   tip?: string;
 };
 type Lesson = [string, string, string, Round, Round];
-export const levels = ["Stay grounded", "Speak directly", "Lead with care"];
+export const levels = [
+  "Stay grounded",
+  "Speak directly",
+  "Lead with care",
+  "Spot manipulation",
+];
 export const lessons: Lesson[] = [
   [
     "Taking a pause",
@@ -794,4 +800,10 @@ export const lessons: Lesson[] = [
       ],
     },
   ],
+  ...tactics.map(({ title, summary, page, practice }): Lesson => [
+    title,
+    summary,
+    page.method,
+    ...practice[0],
+  ]),
 ];

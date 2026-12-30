@@ -1,3 +1,4 @@
+import { lessons } from "./lessons";
 import { createContext, type ComponentChildren } from "preact";
 import { useContext, useRef, useState, useLayoutEffect } from "preact/hooks";
 import { icons } from "./icons";
@@ -220,12 +221,12 @@ export function Welcome() {
               Learn one skill at a time with Pip. See it in action, then try it
               in your own words.
             </p>
-            <button class="primary" onClick={() => begin(true)}>
-              Start first lesson <Icon name="arrow-right" size={18} />
+            <button class="primary" onClick={() => begin(false)}>
+              Choose any lesson <Icon name="arrow-right" size={18} />
             </button>
-            <span>15 illustrated lessons · 2 minutes each</span>
-            <button class="secondary" onClick={() => begin(false)}>
-              Browse lessons
+            <span>{lessons.length} illustrated lessons · 2 minutes each</span>
+            <button class="secondary" onClick={() => begin(true)}>
+              Start with Lesson 1
             </button>
             <Restore />
           </div>
