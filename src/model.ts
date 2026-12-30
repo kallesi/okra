@@ -47,11 +47,7 @@ export const today = () => {
 };
 export function rounds(i: number, j: number): [Round, Round] {
   if (!j) return [lessons[i][3], lessons[i][4]];
-  const [q, a, b, r, c, d] = drills[i][j - 1];
-  return [
-    ["", q, a, b],
-    ["", r, c, d],
-  ];
+  return drills[i][j - 1];
 }
 export function results(s: Progress, i: number) {
   return Object.entries(s.results)

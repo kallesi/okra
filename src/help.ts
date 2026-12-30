@@ -3,20 +3,20 @@ import { drills } from "./drills.ts";
 export const patterns = [
   [
     "Pressure to decide",
-    "I need ten minutes. I’ll come back at eight.",
-    "I hear the urgency. I’m still taking that time.",
+    "Give me ten minutes to think. I’ll come find you when I’m ready.",
+    "I know you’d like an answer now. I need those ten minutes.",
     "now hurry answer immediately decide tonight urgent right deadline rush quickly",
   ],
   [
     "Personal attacks",
-    "I missed that detail. I’m willing to fix it.",
-    "I’ll discuss the mistake. I won’t debate my worth.",
+    "Can we talk about what happened without calling each other names?",
+    "I’m going to take a break. We can try again when we’ve both cooled down.",
     "always never useless stupid lazy idiot worthless loser dumb failure hopeless insult selfish",
   ],
   [
     "Guilt trip",
-    "I care about you. I’m keeping my plans.",
-    "We can talk about our plans without making this a test of love.",
+    "I care about you. I still need to decide what works for me.",
+    "What are you hoping I’ll do differently?",
     "loved love cared care prove real partner choose choosing selfish if trust would",
   ],
   [
@@ -28,25 +28,25 @@ export const patterns = [
   [
     "Unwanted request",
     "No, that doesn’t work for me.",
-    "I understand you’re disappointed. My answer hasn’t changed.",
+    "I know that’s disappointing. I still can’t do it.",
     "favor request lend borrow money can could decline refuse no",
   ],
   [
     "Keeping score",
-    "I appreciate what you did. I didn’t agree to a trade.",
-    "Let’s ask for what we need directly.",
+    "I appreciate what you did for me. I didn’t realize you wanted something in return.",
+    "What do you need from me right now?",
     "owe owed after everything favor debt done paid sacrifice thanks grateful",
   ],
   [
     "Giving in",
-    "I want a say in this too. Here’s what I’d prefer.",
+    "Can I tell you what I’d like before we decide?",
     "Let’s look for something we can both agree to.",
     "whatever prefer choice decide opinion agree give want wish",
   ],
   [
     "Vague accusations",
-    "What happened that made you feel that way?",
-    "Give me one example so I can understand.",
+    "Was there something I said or did that bothered you?",
+    "Could you give me an example? I want to understand.",
     "accusation distant inconsiderate controlling rude mean disrespectful disrespect specific",
   ],
   [
@@ -57,8 +57,8 @@ export const patterns = [
   ],
   [
     "Blame",
-    "I’ll own what I did. How you respond is up to you.",
-    "Let’s stick to what each of us can change.",
+    "I’m willing to talk about my part in this. Can we take it one thing at a time?",
+    "Can we talk about what we each want to do differently next time?",
     "fault blame caused made yelled angry angry apologize sorry blamed",
   ],
   [
@@ -75,7 +75,7 @@ export const patterns = [
   ],
   [
     "Uneven effort",
-    "I can take the lead on this one. What works for you?",
+    "I can start on this today. Is there a part you’d like to handle?",
     "Let’s agree on who does what before we start.",
     "effort planning help initiative plan handle chores organize",
   ],
@@ -87,8 +87,8 @@ export const patterns = [
   ],
   [
     "Changing agreements",
-    "We agreed on something different. What changed?",
-    "Let’s find a plan we both actually agree to.",
+    "I thought we’d agreed on something else. Did something change?",
+    "Can we go back over the plan and see what still works for both of us?",
     "agreement deal agreed promised changed promise rules fairness fair",
   ],
 ];
@@ -105,7 +105,7 @@ function words(t: string) {
 }
 export function matchText(t: string) {
   const docs = patterns.flatMap((p, i) =>
-    [p[3], lessons[i][3][1], ...drills[i].map((r) => r[0])].map(
+    [p[3], lessons[i][3].prompt, ...drills[i].map((r) => r[0].prompt)].map(
       (line) => [i, words(line)] as const,
     ),
   );

@@ -173,7 +173,8 @@ export function Practice() {
     <>
       <h1>Practice</h1>
       <Guide>
-        Try <b>{lessons[i][0]}</b> next. Two turns. No hints until you pick.
+        Try <b>{lessons[i][0]}</b>. Choose one reply at a time. Sometimes more
+        than one works.
         <button class="primary" onClick={() => train(i)}>
           Practice now <Icon name="arrow-right" size={16} />
         </button>
@@ -193,9 +194,13 @@ function useReference() {
         <p>{desc}</p>
         <small>EXAMPLE</small>
         {[a, b].map((x) => (
-          <div key={x[1]}>
-            <p>“{x[1]}”</p>
-            <p class="mint">“{x[2]}”</p>
+          <div key={x.prompt}>
+            <p>“{x.prompt}”</p>
+            <p class="mint">
+              {x.kind === "speech"
+                ? `“${x.replies[0].text}”`
+                : x.replies[0].text}
+            </p>
           </div>
         ))}
         <button class="primary" onClick={() => train(i)}>
@@ -223,7 +228,7 @@ export function ProgressScreen() {
       lessons[i][0],
       <>
         <p>
-          Initial check ·{" "}
+          First assessment ·{" "}
           {s.base[i] === undefined
             ? "Pending"
             : s.base[i]
@@ -238,7 +243,7 @@ export function ProgressScreen() {
             class="secondary"
             onClick={() => start({ mode: "review", i, j: 1 })}
           >
-            Replay starting check + follow-up
+            Try the assessment question again
           </button>
         )}
         <Guide>{lessons[i][2]}</Guide>
@@ -269,15 +274,16 @@ export function ProgressScreen() {
         <p>
           Starting score covers 15 decisions, one per skill. First try counts
           your first answer to each of 18 separate lesson and practice prompts
-          per skill. Lesson and practice replays earn XP only. Starting check
+          per skill. Lesson and practice replays earn XP only. Assessment
           reviews are unscored. Ratings are tentative below four answers. Under
           50% needs work, 50–79% is developing, and 80% or higher is on track,
           becoming strong after ten answers. These scores reflect quiz
           performance only.
         </p>
         <p>
-          Earn 10 XP for a good pick and 5 for reviewing a miss. Answer daily to
-          keep your streak.
+          Some questions have more than one good answer. Choose one to earn 10
+          XP. Other answers earn 5 XP for practice. Answer daily to keep your
+          streak.
         </p>
       </details>
       <h2>Skill breakdown</h2>
@@ -319,7 +325,7 @@ export function Live() {
         </button>
       </div>
       <p>
-        What did they say? Type a line or pick a pattern. Text stays on this
+        What did they say? Type a line or choose a situation. Text stays on this
         device and isn’t saved by OKRA.
       </p>
       <textarea
@@ -347,8 +353,8 @@ export function Live() {
               <small>POSSIBLE MATCH</small>
               <h2>{p[0]}</h2>
               <p>
-                Local text match only. Use what fits and is safe. Only
-                acknowledge what’s true.
+                This is a guess based on your wording. Use it only if it feels
+                safe. Only acknowledge what’s true.
               </p>
               <b>Try saying</b>
               <h3 class="mint">“{p[1]}”</h3>
@@ -361,12 +367,12 @@ export function Live() {
             </div>
           ) : (
             <p>
-              No clear match. Pick a pattern below, or ask for a moment to
+              No clear match. Choose a situation below, or ask for a moment to
               think.
             </p>
           ))}
       </div>
-      <h3>Pick a pattern</h3>
+      <h3>Choose a situation</h3>
       {patterns.map(([t], i) => (
         <button key={i} class="chip" onClick={() => pick(i)}>
           {t}

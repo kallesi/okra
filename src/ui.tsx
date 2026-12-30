@@ -94,13 +94,21 @@ export function Bar({ n }: { n: number }) {
 export function Sheet({ panel }: { panel: Panel | null }) {
   const ref = useRef<HTMLDialogElement>(null);
   const drag = useRef<number | null>(null);
+  // Keep the content in place while the native sheet slides offscreen.
+  const [leaving, setLeaving] = useState<Panel | null>(null);
+  const visible = panel ?? leaving;
   const { close } = useApp();
   useLayoutEffect(() => {
     const el = ref.current!;
     if (panel) {
+      setLeaving(panel);
       el.showModal();
       el.scrollTop = 0;
-    } else el.close();
+    } else {
+      el.close();
+      const timer = window.setTimeout(() => setLeaving(null), 280);
+      return () => clearTimeout(timer);
+    }
   }, [panel]);
   function release(y?: number) {
     const el = ref.current!;
@@ -143,12 +151,12 @@ export function Sheet({ panel }: { panel: Panel | null }) {
         onPointerCancel={() => release()}
       />
       <div class="between">
-        <h2>{panel?.title}</h2>
-        <button aria-label="Close" onClick={close}>
+        <h2>{visible?.title}</h2>
+        <button class="dismiss" aria-label="Close" onClick={close}>
           <Icon name="x" />
         </button>
       </div>
-      {panel?.body}
+      {visible?.body}
     </dialog>
   );
 }

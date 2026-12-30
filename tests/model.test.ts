@@ -20,8 +20,18 @@ test("all rounds are playable and practice rotates before repeating", () => {
     for (let j = 0; j <= 9; j++) {
       const pair = rounds(i, j);
       for (const q of pair) {
-        assert.ok(q[1] && q[2] && q[3]);
-        assert.notEqual(q[2], q[3]);
+        assert.ok(q.prompt);
+        assert.ok(q.tip || q.replies.every((r) => r.note));
+        if (i < 5) assert.equal(q.replies.filter((r) => r.credit).length, 2);
+        assert.ok(pair[0].scene);
+        assert.equal(q.replies.length, i < 5 ? 4 : 3);
+        assert.ok(q.replies[0].credit);
+        assert.ok(q.replies.some((r) => !r.credit));
+        assert.ok(q.replies.every((r) => r.text.trim()));
+        assert.equal(
+          new Set(q.replies.map((r) => r.text)).size,
+          q.replies.length,
+        );
         count++;
       }
       if (j === 1) continue;

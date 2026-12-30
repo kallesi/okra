@@ -28,6 +28,8 @@ textarea {
   color: inherit;
 }
 button {
+  appearance: none;
+  -webkit-appearance: none;
   border: none;
   background: none;
   cursor: pointer;
@@ -43,6 +45,21 @@ button {
 }
 button:active {
   transform: scale(0.976);
+}
+html[data-pointer] :is(button, summary, dialog, a):focus {
+  outline: none;
+}
+button.dismiss {
+  width: 44px;
+  height: 44px;
+  margin-inline: -4px;
+  border-radius: 50%;
+  flex: none;
+  transition: opacity 0.12s;
+}
+button.dismiss:active {
+  transform: none;
+  opacity: 0.55;
 }
 button:focus-visible,
 summary:focus-visible {
@@ -98,7 +115,11 @@ nav button {
   font-size: 14px;
   color: var(--soft);
 }
-nav button:hover,
+@media (hover: hover) and (pointer: fine) {
+  nav button:hover {
+    color: var(--mint);
+  }
+}
 .active,
 .mint,
 a,
@@ -229,8 +250,10 @@ p {
   background: var(--mint);
   color: #102a24;
 }
-.primary:hover {
-  background: #99ffd5;
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover {
+    background: #99ffd5;
+  }
 }
 .secondary,
 .chip {
@@ -285,12 +308,14 @@ details,
 .row > svg[width="24"] {
   color: var(--mint);
 }
-.row:hover,
-.choice:hover:not(:disabled),
-.secondary:hover,
-.chip:hover {
-  background-color: #262b39;
-  border-color: #67728b;
+@media (hover: hover) and (pointer: fine) {
+  .row:hover,
+  .choice:hover:not(:disabled),
+  .secondary:hover,
+  .chip:hover {
+    background-color: #262b39;
+    border-color: #67728b;
+  }
 }
 .row .primary {
   min-width: 108px;
@@ -729,9 +754,7 @@ html {
 body {
   overflow-x: clip;
 }
-body,
-button,
-summary {
+*:not(textarea, input) {
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
@@ -1064,4 +1087,41 @@ nav .active svg,
 .question .bubble,
 .learn .path {
   animation: rise 0.21s ease-out;
+}
+.question .choice:disabled {
+  opacity: 1;
+  color: inherit;
+  -webkit-text-fill-color: currentColor;
+  cursor: default;
+}
+.question .choice[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.credit {
+  display: flex;
+  color: var(--mint);
+}
+@media (max-width: 680px) {
+  .question .track {
+    margin: 12px 0 18px;
+  }
+  .question p {
+    margin: 10px 0 14px;
+    line-height: 1.45;
+  }
+  .question h3 {
+    margin: 14px 0 10px;
+    font-size: 16px;
+  }
+  .question .bubble {
+    margin: 12px 0 16px;
+    padding: 15px 17px;
+    font-size: 18px;
+  }
+  .question .choice {
+    padding: 13px 15px;
+    margin-bottom: 9px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
 }

@@ -1,6 +1,21 @@
 import type { Progress } from "./model";
 export const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 export function setupMobile() {
+  // Native dialogs move focus automatically, even when opened by touch.
+  document.addEventListener(
+    "pointerdown",
+    () => {
+      document.documentElement.dataset.pointer = "true";
+    },
+    true,
+  );
+  document.addEventListener(
+    "keydown",
+    () => {
+      delete document.documentElement.dataset.pointer;
+    },
+    true,
+  );
   // Safari can ignore viewport scale limits.
   for (const type of ["gesturestart", "gesturechange"])
     document.addEventListener(type, (e) => e.preventDefault(), {
@@ -28,7 +43,9 @@ export function setupMobile() {
     if (!(e.target as Element).closest("textarea,input,a")) e.preventDefault();
   });
   document.addEventListener("pointerdown", (e) => {
-    const button = (e.target as Element).closest("button:not(:disabled)");
+    const button = (e.target as Element).closest(
+      "button:not(:disabled):not(.dismiss)",
+    );
     if (!button || reduced.matches || !button.animate) return;
     button.animate(
       [{ scale: 1 }, { scale: 0.965, offset: 0.34 }, { scale: 1 }],

@@ -12,8 +12,8 @@ import { lessons } from "./lessons";
 import { Bar, Guide, Icon, useApp, wizard } from "./ui";
 import { reduced } from "./mobile";
 
-function shuffle(three: boolean) {
-  const options = three ? [0, 1, 2] : [0, 1];
+function shuffle(count: number) {
+  const options = Array.from({ length: count }, (_, index) => index);
   for (let n = options.length - 1; n > 0; n--) {
     let m = Math.floor(Math.random() * (n + 1));
     [options[n], options[m]] = [options[m], options[n]];
@@ -27,11 +27,12 @@ export function Quiz({ game, tab }: { game: Game; tab: number }) {
   const [k, setStep] = useState(0),
     [choice, setChoice] = useState<number | null>(null),
     [points, setPoints] = useState(0);
+  const [first, setFirst] = useState(0);
   const feedback = useRef<HTMLDivElement>(null);
   const pair = rounds(i, j),
     q = pair[k],
     prev = pair[0];
-  const options = useMemo(() => shuffle(Boolean(q?.[4])), [i, j, k]);
+  const options = useMemo(() => shuffle(q?.replies.length ?? 0), [i, j, k]);
   useLayoutEffect(() => {
     if (choice !== null)
       feedback.current?.scrollIntoView({
@@ -42,7 +43,7 @@ export function Quiz({ game, tab }: { game: Game; tab: number }) {
   }, [choice, k]);
   function answer(x: number) {
     if (choice !== null) return;
-    const next = recordAnswer(s, game, k, x === 0);
+    const next = recordAnswer(s, game, k, q.replies[x].credit);
     save(next);
     if (base) {
       if (next.base.length < 15) return start({ ...game, i: i + 1 });
@@ -52,12 +53,12 @@ export function Quiz({ game, tab }: { game: Game; tab: number }) {
         "Starting score · " + pct(next.base),
         <>
           <Guide>
-            You hit {next.base.filter(Boolean).length} of 15.{" "}
+            You got {next.base.filter(Boolean).length} out of 15 right.{" "}
             {next.base.every(Boolean)
-              ? "Clean sweep. Try a tougher conversation."
+              ? "You got them all. Ready to try a full conversation?"
               : "Start with " +
                 lessons[target][0] +
-                ". Tap any skill in Progress to replay its starting check."}
+                ". Tap any skill in Progress to try the question again."}
           </Guide>
           <button class="primary" onClick={() => train(target)}>
             Practice {lessons[target][0]}
@@ -73,6 +74,7 @@ export function Quiz({ game, tab }: { game: Game; tab: number }) {
   }
   function advance() {
     if (!k) {
+      setFirst(choice ?? 0);
       setStep(1);
       setChoice(null);
       return;
@@ -102,10 +104,13 @@ export function Quiz({ game, tab }: { game: Game; tab: number }) {
         </button>
       </article>
     );
+  const picked = choice === null ? null : q.replies[choice];
+  const previous = prev.replies[first];
+  const accepted = q.replies.filter((r) => r.credit).length;
   return (
     <article key={k} class="question">
       <div class="between">
-        <button aria-label="Exit" onClick={() => go(tab)}>
+        <button class="dismiss" aria-label="Exit" onClick={() => go(tab)}>
           <Icon name="x" />
         </button>
         <b>{base ? "Starting assessment" : lessons[i][0]}</b>
@@ -114,35 +119,54 @@ export function Quiz({ game, tab }: { game: Game; tab: number }) {
       <Bar n={base ? (i / 15) * 100 : k * 50} />
       {k === 1 && (
         <div class="history">
-          “{prev[1]}”<br />
-          You · {prev[2]}
+          “{prev.prompt}”<br />
+          {previous.credit ? "You" : "Suggested response"} ·{" "}
+          {previous.credit ? previous.text : prev.replies[0].text}
         </div>
       )}
-      <p>{q[0]}</p>
-      <h2 class="bubble">“{q[1]}”</h2>
-      <h3>Pick your move</h3>
+      {q.scene && <p>{q.scene}</p>}
+      <h2 class="bubble">{q.kind === "event" ? q.prompt : `“${q.prompt}”`}</h2>
+      <h3>
+        {q.kind !== "speech" ? "What would you do?" : "How would you respond?"}
+      </h3>
       {options.map((x) => (
         <button
           key={x}
           class={
             "choice o" +
             x +
-            (choice === null ? "" : !x ? " good" : x === choice ? " bad" : "")
+            (choice === null
+              ? ""
+              : q.replies[x].credit
+                ? " good"
+                : x === choice
+                  ? " bad"
+                  : "")
           }
+          aria-pressed={choice === null ? undefined : choice === x}
           disabled={choice !== null}
           onClick={() => answer(x)}
         >
-          {q[x + 2]}
+          <span>{q.replies[x].text}</span>
+          {choice !== null && q.replies[x].credit && (
+            <span class="credit" aria-label="Recommended">
+              <Icon name="check" size={17} />
+            </span>
+          )}
         </button>
       ))}
       <div id="feedback" ref={feedback} aria-live="polite">
-        {choice !== null && (
+        {picked && (
           <Guide>
             <b>
-              {choice ? "Try the highlighted move." : "Solid move."}{" "}
-              {mode !== "review" && "+" + (choice ? 5 : 10) + " XP"}
+              {picked.credit
+                ? "Good choice."
+                : accepted > 1
+                  ? "Two options work well here."
+                  : "Try the highlighted option."}{" "}
+              {mode !== "review" && "+" + (picked.credit ? 10 : 5) + " XP"}
             </b>
-            <p>{q[5 + choice] || lessons[i][2]}</p>
+            <p>{picked.note || q.tip || lessons[i][2]}</p>
             <button class="primary" onClick={advance}>
               {k ? "Finish" : "Continue"}
             </button>

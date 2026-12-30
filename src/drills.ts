@@ -1,155 +1,3653 @@
-// Each line is a two-turn exchange. Fields are prompt, preferred response, alternative (twice).
-export const drills = `
-Sign the lease tonight.|I need until noon tomorrow to read it.|Okay, where do I sign?|Did you read it?|Yes. I want to ask about the deposit first.|I didn’t think you were serious.
-Answer my mother right now.|Give me five minutes to cool off.|Fine, hand me the phone.|Ready to call?|Yes, I can talk calmly now.|Only if you apologize first.
-Are we getting a dog or not?|Let's sleep on it and decide Saturday.|Whatever you want.|It's Saturday.|I’ve checked my hours. I can’t do weekdays.|Can we just never discuss it?
-Tell me why you're upset.|I need a walk. Back in twenty.|You know exactly why.|Feeling clearer?|Yes. I felt left out of the decision.|You should have worked it out by now.
-Should I accept the job abroad?|Can we talk after I put the kids down?|You can't move.|They're asleep now.|Let's look at how the move affects us both.|I hoped you'd drop it.
-Pick a wedding venue already.|I'll compare costs by dinner.|Book the first one then.|Which did you pick?|The garden fits our budget. What do you think?|It doesn't matter anymore.
-Let's settle this before bed.|I'm exhausted. Can we talk over breakfast?|I'm done with this forever.|Coffee's ready.|I'm ready to talk about last night.|It's a new day, forget it.
-Send that angry email now.|I’ll reread it in an hour first.|Okay, sending it.|Still angry?|Less so. I’ve cut the insults.|Yes, I added a few more.
-Do you forgive me yet?|I need today to process it. Let's talk tomorrow.|Sure. Are we done?|How do you feel today?|Still hurt. I want to talk through what happened.|You should be able to tell.
-#
-You left dishes out again. You're a slob.|I left the plates out. I'll clear them.|Look who's talking.|You never notice mess.|I missed that mess today.|I guess I'm disgusting.
-You got lost. You're useless with maps.|I took a wrong turn.|You're the worst passenger.|You never check signs.|I did miss that exit.|You can walk then.
-You're always glued to work.|I worked late twice this week.|You're just needy.|You practically live there.|It has been a busy week.|I might as well move out.
-You burned dinner. Typical.|I overcooked the rice.|Fine, I'm a terrible cook.|You can't time anything.|I could use a timer next time.|Cook for yourself then.
-You're so boring now.|I do like quiet nights lately.|At least I'm not shallow.|You never go anywhere.|I've been staying home more.|Nobody likes going out with you.
-You spent forever getting ready.|I took longer than planned.|You take twice as long.|You have no sense of time.|I underestimated it today.|I can't do anything right.
-You waste money on hobbies.|I spent quite a bit on gear this month.|You're cheap.|It's all you care about.|I do care about cycling.|Yeah, nothing else matters.
-You're a terrible listener.|I missed what you said just now.|You never stop talking.|I have to repeat everything.|I do need that last part again.|Say something interesting then.
-You know nothing about repairs.|This leak is beyond me.|I know more than you.|You always need help.|I need a plumber for this one.|I give up on the house.
-#
-A real partner would pay my debts.|We can talk about money without testing our commitment.|How much do I need to pay to prove it?|So you're selfish?|I'm deciding what I can afford.|You're the selfish one.
-If you trusted me you'd sign it.|I trust you and I read what I sign.|I guess I should sign.|Why so suspicious?|I want to understand the terms.|Because you’re acting shady.
-Only a coward takes a break.|I'm taking ten minutes so I can listen.|I'll stay and prove you wrong.|Can't handle the truth?|I can talk after the break.|I can handle more than you.
-You're choosing your job over me.|We're deciding how to cover one shift.|Fine, I'll quit.|Which matters more?|Let's talk about our schedule.|My job, obviously.
-Good parents never need time alone.|Taking a break helps me parent.|I'll just push through.|So the kids exhaust you?|I need an hour to recharge.|You're exhausting too.
-If you cared you'd know what I want.|I care and I'd like you to tell me.|Let me guess again.|Why should I have to ask?|I want to hear what matters to you.|Because you're impossible.
-You're weak if you ask for help.|I'm choosing the right help for this job.|I'll do it alone then.|Scared of failing?|I want the wiring done safely.|I'm not scared of anything.
-You either agree with me or you're against me.|I can support you and disagree on this.|Fine, you're right.|Whose side are you on?|I want a solution we can both use.|Mine, since you're asking.
-If you say no you don't want me.|I want you. I don't want sex tonight.|I'll prove I want you.|So I'm unattractive?|This is about how I feel tonight.|Maybe try harder.
-#
-Lend me your car.|I need the car today.|Maybe later, I guess.|Just for an hour?|I still need it today.|Okay, one hour.
-Stay for another drink.|I'm done drinking tonight.|I probably shouldn't.|Just a small one?|I'm done for tonight, thanks.|You're relentless.
-Can we host again?|I'm not hosting this month.|We'll see.|Just close friends?|Still no hosting this month.|Maybe four people.
-Call your boss for me.|I keep work favors separate.|If you really need it.|Just ask once.|I still keep work favors separate.|I'll send a text.
-Come shopping with me.|I'm staying home today.|Maybe if you're quick.|I hate going alone.|I get that. I'm staying home.|Now I feel terrible.
-Cover my share again?|I can only pay my half.|How short are you?|I'll pay it back.|I'm sticking to my half.|You said that last time.
-Tell me your friend's secret.|That's theirs to share.|Guess first.|I won't tell anyone.|It's still theirs to share.|Okay, promise?
-Skip training tonight.|I'm going to training.|I'll see how I feel.|Just this once?|I'm still going tonight.|I guess one time is fine.
-Let's keep arguing here.|I won't discuss this in public.|Just keep it quiet.|Nobody's listening.|I'll discuss it in private.|Fine, whisper.
-#
-Can my brother move in?|I'm not willing to share our home long term.|Maybe if I barely see him.|What about a year?|A year doesn't work for me.|I suppose I'll survive.
-Can you do my taxes?|No, I can't take that on.|I guess I'll find time.|Can you recommend someone?|I can send you my accountant's details.|I'll just do it myself.
-Will you work at my event for free?|I can't volunteer this weekend.|If there's nobody else.|But we're short.|I understand. I'm unavailable.|Then I have no choice.
-Want to go swimming?|No thanks, I want to rest.|I'll pretend I forgot my gear.|You sure?|Yes. Have a good swim.|Stop making me feel bad.
-Can we borrow from your sister?|I'm not comfortable asking her.|Let me invent a reason.|Why not?|I keep family and loans separate.|Because you can't budget.
-Will you lie for me?|No, I won't lie about this.|Only this time.|It would help me.|I can help you explain what happened.|Fine, tell me the story.
-Come to brunch after your shift.|No, I need sleep.|I'll push through.|Everyone expects you.|Please tell them I can't come.|I'll drink more coffee.
-Can I post that photo of you?|Please don't post it.|I guess if you really like it.|What about cropping it?|Only if I'm out of the picture.|I have no say anyway.
-Do you want to try that in bed?|No, I don't want that.|If it keeps you happy.|Maybe later tonight?|Please respect my no.|Ask me after a drink.
-#
-I didn't know cleaning meant I owed you sex.|You don't. I want to talk about intimacy separately.|It would be fair though.|Are you upset?|I feel disconnected. Can we talk tomorrow?|I won't clean next time.
-Why are you angry I went out after you cooked?|I hoped we'd eat together. I didn't say so.|You should have guessed.|What about tomorrow?|Can we plan dinner for seven?|You'll probably forget again.
-You bought me a gift and now you want one?|I wanted my birthday noticed. I should say that.|It's your turn to spend.|What would feel good?|A card would mean a lot.|Match what I spent.
-You offered to drive. Why the attitude?|I hoped you'd drive back but never asked.|You owe me the return trip.|I'm tired too.|Let's stop and make a plan.|Then suffer like I did.
-Why did you cover my shift if you didn't want to?|I hoped you'd cover Friday. I should have asked.|That's how favors work.|I can't Friday.|Okay. I'll ask someone else.|I'll remember this.
-I didn't ask you to fix my laptop.|True. I was hoping for some appreciation.|You should be grateful.|What do you need?|A thank you would feel good.|You figure it out.
-You said you were happy to host.|I assumed we'd split cleanup. I didn't check.|Only because I expected help.|What needs doing?|Would you take the dishes?|You can do everything now.
-Why didn't you say you wanted company?|I hoped you'd notice I was lonely.|You clearly don't care.|Want me to stay?|I'd like that if you're free.|Now it doesn't count.
-I never agreed to trade weekends.|I assumed we'd swap. Can we discuss it?|That's the deal in my head.|Which day matters?|Could you take Saturday morning?|Both. You owe me.
-#
-Where should we eat?|I'd like Thai tonight.|I don't care, pick for me.|I had Thai at lunch.|How about noodles somewhere else?|Forget my idea as usual.
-Want to spend the holidays away?|I'd like to stay home this year.|Whatever your family wants.|Could we visit for one day?|A day trip works for me.|Book whatever.
-What time should we leave?|I prefer an early start.|You always decide anyway.|How early?|I'd like eight.|Guess.
-Which apartment do you like?|I prefer the one near the park.|Whichever you prefer.|Even with the small kitchen?|Yes, being outdoors matters more to me.|I take it back then.
-Do you want kids someday?|I'm unsure and need time to explore it.|I'll want whatever you want.|When can we revisit this?|Let's check in next month.|Whenever you decide for us.
-Music or quiet?|I'd like quiet for a while.|I don't mind anything.|Can I use headphones?|Yes, that works for me.|Do I have a choice?
-Should we invite the neighbors?|I'd prefer a small group.|Up to you as always.|Just the next-door couple?|Four of us sounds good.|Fine, the whole block.
-How should we split chores?|I'd rather cook than do laundry.|Just give me a list.|I hate laundry too.|Let's alternate that one.|I'll do everything.
-Would you like more affection?|Yes, I'd love a hug when we get home.|Whatever feels normal to you.|Every day?|When we're both up for it.|It has to be daily.
-#
-You're inconsiderate.|What happened that felt inconsiderate?|No I'm not.|You woke me with the lights.|I'll use the hall light next time.|You're too sensitive.
-You embarrassed me.|Which part bothered you?|Nobody else minded.|The joke about my job.|I'll keep that private. I'm sorry.|Learn to laugh.
-You're never present.|When did you notice it most?|Define never.|At our son's game.|I was answering emails. I'll silence them.|I still showed up.
-You're controlling.|What did I decide without you?|You're projecting.|You booked our trip alone.|I should have checked the dates with you.|It was a deal.
-You're unreliable.|Which commitment did I miss?|That's unfair.|You forgot pickup.|You're right. I'll add an alarm.|One time!
-You don't respect my space.|Can you give me an example?|We share everything.|You opened my mail.|I'm sorry. I'll leave it sealed.|There was nothing personal.
-You're dismissive.|What did I say that landed that way?|That's ridiculous.|You said it was no big deal.|I see how that sounded. Tell me more.|It wasn't a big deal.
-You're careless with money.|Which purchase worries you?|It's my paycheck.|The new TV.|Let's look at what it cost together.|You watch it too.
-You're cold around my friends.|What do you notice me doing?|They're boring.|You barely say hello.|I can make a point of greeting them.|They can greet me first.
-#
-Turn on location sharing all day.|I prefer to check in when I arrive.|Only if you track me back.|What if you're late?|I'll text when it's safe to do so.|Track every stop then.
-Show me your journal.|That's private. I can tell you how I feel.|Just the last page, I guess.|Are you writing about us?|I keep my entries private.|Go ahead and read everything.
-Give me your email login.|I'm keeping my login private.|Use it just today.|I need the tickets.|I'll forward the tickets.|I'll leave the account open.
-Let me listen in on therapy.|I need that space to myself.|If you promise silence.|What are you hiding?|I'll share what I choose afterward.|I'll record it for you.
-Send proof of who you're with.|I'm not sending photos as proof.|I'll send a video too.|You have to prove it.|I won't do a proof check.|I'll ask everyone to wave.
-Can I read your group chat?|My friends expect privacy.|Only if you don't scroll.|Just the part about dinner?|I'll tell you the plan.|Here's the whole thread.
-I want your bank PIN.|I'll keep my PIN to myself.|It's my birthday.|How do I get grocery money?|We can agree on a transfer.|Take the card and the code.
-Show me your call history.|I'd rather discuss what's worrying you.|I'll delete things first.|I worry about your ex.|Let's talk about the contact we agreed on.|I'll check your calls too.
-I installed a tracker. Don't touch it or else.|Seek support on a safer device when possible.|Confront them alone immediately.|They threaten to follow you.|Make a safety plan with trusted support.|Announce your entire escape plan.
-#
-You snapped at me earlier.|I did. I'm sorry I raised my voice.|You started it.|What changes next time?|I'll take a breath before answering.|You need to stop provoking me.
-I waited outside for half an hour.|I got the time wrong. I'm sorry.|You could have walked.|How do we avoid it?|I'll confirm pickup by text.|Never depend on me.
-You told my sister something private.|I shouldn't have shared that.|She asked me directly.|Can you fix it?|I'll ask her to keep it private if you want.|I'll tell her you're angry.
-You interrupted me twice.|I cut you off. Please finish.|You take too long.|Are you listening now?|Yes. Let me put the phone down.|Get to the point.
-You broke our mug.|I dropped it. I'm sorry.|It was badly made.|It meant something to me.|I know. Can we see if it's repairable?|It's just a cup.
-You forgot our anniversary.|I forgot and I know that hurt.|Dates aren't my thing.|Did it matter to you?|Yes. I'd like to plan a belated night together.|Don't be dramatic.
-You went over our limit.|I spent more than we agreed.|We both spend money.|What about rent?|I'll return the extra items today.|We'll figure it out eventually.
-You joked about my body.|That was hurtful. I'm sorry.|It was a compliment.|Please stop.|I will. No more body jokes.|Only if you stop yours.
-You promised to do bedtime.|I missed it. I'm sorry.|You were home anyway.|I need a break too.|Can I take tomorrow and Friday?|I'll never go out again.
-#
-Can we argue about rent at this party?|Let's talk privately at home tonight.|Let's ask everyone here.|We're home.|Can we sit down with the numbers now?|I hoped you'd forget.
-Why bring up chores during my exam?|Bad timing. Can we talk afterward at six?|Because you're finally here.|I'm free now.|Let's start with laundry.|You took too long.
-Do we have to talk while I'm driving?|Let's wait until we've parked.|You can't walk away now.|We're parked.|Do you have ten minutes now?|Now you have to listen.
-I just got off a night shift.|Let's talk after you've slept.|This will only take an hour.|I'm awake now.|Is this a good time to discuss the move?|Too late.
-The kids can hear us.|Let's pause until they're asleep.|They should know.|It's quiet now.|Can we talk privately for a few minutes?|Let's wake them for a vote.
-I'm about to join a meeting.|Can we discuss the invitation at lunch?|Answer before you join.|Lunch got moved.|What time works before dinner?|You never make time.
-We're both furious.|Let's cool off and return at seven.|Then let's get it all out now.|It's seven and I'm still shaky.|Let's take another twenty minutes.|We agreed, so talk.
-I'm not ready to talk about intimacy in public.|Let's find a private time this weekend.|Nobody's listening.|Sunday afternoon?|Yes, let's set aside half an hour.|If you insist on delaying.
-Do we have to decide while we're drinking?|Let's decide tomorrow when we're clearheaded.|It's easier after a few.|It's morning.|Ready to review our options?|You already agreed last night.
-#
-Which chore do you need help with?|Please take the bins out tonight.|Let me explain how this all started.|Anything else?|That's it for tonight.|Actually here are ten old complaints.
-What bothered you at lunch?|The joke about my salary hurt.|Lunch was a disaster in every way.|What do you want me to do?|Keep my pay private, please.|Try to understand my entire history.
-What time do you need me?|Six at the station, please.|Well, it depends on a dozen things.|Which entrance?|The south one.|The same place you forgot last time.
-What do you want from this conversation?|I want to agree on a bedtime routine.|Where do I begin?|What's the first step?|Let's pick a lights-out time.|Let's recap the past year first.
-Why are you asking about bills?|I want to confirm rent was paid.|Because of all our past mistakes.|It was paid.|Thanks, that answers my question.|And another thing…
-What's wrong with the music?|I need it quieter to work.|You do this every afternoon.|Is this better?|Yes, thanks.|Let me explain noise pollution.
-Why are you calling?|Can you pick up dinner?|It's been the longest day ever.|What should I get?|Soup, please.|First let me tell you about work.
-What do you need tonight?|Half an hour alone to unwind.|Everything is impossible lately.|Then dinner?|Yes, dinner at seven.|Let me justify why I need rest.
-What are you asking me to change?|Please knock before coming in.|You need to rethink your whole attitude.|Even on weekends?|Yes, every day.|Think about why you asked that.
-#
-We need a break from screens.|Want to walk by the river tonight?|You plan something.|It's raining.|How about a board game instead?|Well, you figure it out.
-We keep missing appointments.|I'll set up a shared calendar if you like.|You should remind me more.|Can it be just for family plans?|Sure, we'll keep work separate.|Everything goes on it.
-We haven't seen friends lately.|Shall I invite Sam for Saturday lunch?|Why don't you do something?|Sam's away.|Want me to check next week?|Then forget friends.
-The kitchen is chaos.|I'll clear the counters. Want to tackle dishes?|Make me a list.|I need ten minutes.|Sure, I'll start now.|No, right now.
-I'd love a weekend away.|I can find two options within budget. Interested?|I booked nonrefundable flights.|Somewhere nearby?|I'll look within an hour's drive.|I already decided.
-We need time without the kids.|Want me to check childcare for Sunday?|Tell me when it's arranged.|I'd prefer Friday.|I'll check both and let you know.|Sunday or nothing.
-I miss cooking together.|Want to make pizza Friday? I'll get ingredients.|Then organize it.|Can we do tacos?|Sure, I'll change the list.|I said pizza.
-We keep putting off repairs.|I'll get two estimates this week. Sound good?|You should handle that.|Can we cap the cost?|Let's agree on a limit before booking.|Leave it all to me.
-I want to try something new.|Want to try a dance class? I'll check times.|I signed us both up.|Dancing isn't my thing.|Would pottery be more fun?|You never try anything.
-#
-I'm not in the mood.|Okay. Thanks for telling me.|After everything I did today?|I just want sleep.|Sleep well. I'll keep it quiet.|Just a quick kiss first?
-Can we slow down?|Yes, let's pause.|But we just started.|I'd like to stop.|Of course. We'll stop.|You seemed into it before.
-I want to kiss you.|I'd like that too. Can we keep it to kissing?|I guess I have to go further.|More than that?|I'm only up for kissing.|Fine, if you insist.
-You seem distracted.|I'm not feeling up for sex tonight.|I'll fake enthusiasm.|Did I do something?|No, I need rest tonight.|I'll do it to reassure you.
-I miss feeling close.|I do too. Would a hug feel good?|Then you owe me a date.|Just talking would be nice.|Let's sit together and talk.|You said you wanted closeness.
-I changed my mind.|Okay, stopping now.|But you said yes.|I feel bad.|You can change your mind anytime.|You can make it up later.
-I'm nervous about trying that.|Let's pause. There's no rush.|You'll like it once we start.|Can we talk about boundaries?|Yes. What feels comfortable?|That ruins the mood.
-Could you hold me?|Yes, I'd like that. Just cuddling tonight.|Only if it leads somewhere.|That sounds good.|Great, let's keep it there.|I'll change your mind.
-Do you want to be intimate?|I'd like to talk about protection first.|I don't want to spoil the moment.|We don't have any.|Let's wait then.|I guess we have to risk it.
-#
-If you cared you'd answer workday texts instantly.|I care. I can reply on breaks.|I'll keep my phone open all day.|What if it's urgent?|Let's agree on a call for emergencies.|Everything can be urgent then.
-You never help unless I ask.|I missed cleanup today. Let's split the tasks.|You never appreciate anything.|Who handles dishes?|I'll do dishes if you take counters.|I'll do it all forever.
-Only selfish people need separate savings.|I want some independence and a shared plan.|I'll transfer everything.|What about bills?|Let's agree on contributions first.|You handle every bill.
-You always choose your family.|I visited twice this week. Let's plan our weekend.|I'll cut them off.|Can we have Saturday?|Yes, let's keep Saturday for us.|You'll have to earn it.
-You ruined dinner by being late.|I was late. I'm sorry. Let's talk calmly.|You're right, I ruin everything.|I need notice.|I'll text when I'm delayed.|You should just expect it.
-If you trusted me I'd handle every decision.|I trust you and want a say in shared choices.|Okay, take over.|Even small ones?|Let's decide which things need both of us.|Ask me about every penny.
-Don't tell anyone about our fights or else.|Look for a safe way to contact trusted support.|Promise permanent secrecy.|They start blocking the exit.|Seek immediate help if safe to do so.|Push past to prove a point.
-You're boring if you leave early.|I'm tired. I'm heading home at ten.|I'll stay to prove you wrong.|What about me?|Do you want a ride or your own way back?|You're leaving with me.
-After all I've done, you owe me this.|I appreciate your help. I still get to decide.|I suppose I owe you.|Then how do we make things fair?|Let's talk about what we each need directly.|Let's count every favor.
-`
-  .trim()
-  .split("\n#\n")
-  .map((group) => group.split("\n").map((row) => row.split("|")));
+import type { Round } from "./lessons.ts";
+// The first reply models the skill. Some situations allow another equally sound response.
+function turn(
+  scene: string,
+  prompt: string,
+  choices: string[],
+  alsoCredit: number,
+  tip: string,
+  kind: Round["kind"],
+): Round {
+  return {
+    scene,
+    prompt,
+    tip,
+    kind,
+    replies: choices.map((text, i) => ({
+      text,
+      credit: i === 0 || i === alsoCredit,
+    })),
+  };
+}
+export const drills: [Round, Round][][] = [
+  [
+    [
+      turn(
+        "You like the apartment, but you haven’t read the lease yet.",
+        "The landlord wants an answer tonight. Can we just sign it?",
+        [
+          "I want to read it first. Give me an hour and we can go through it together.",
+          "You’ve read it, right? I’m happy to take your word for it.",
+          "I’ll ask the landlord how late we can get back to them. I need to read it first.",
+          "I’ll skim the first page. It’s probably a standard lease.",
+        ],
+        2,
+        "You can ask for an hour or check the deadline first. Either way, you’ll have time to read what you’re signing.",
+        "speech",
+      ),
+      turn(
+        "",
+        "You’ve read it now. What do you think about that extra deposit?",
+        [
+          "I’m not sure when we’d get it back. Let’s check before we sign.",
+          "I’m still a bit unsure, but let’s get it over with.",
+          "Can we call the landlord together to ask what it covers?",
+          "The deposit looks odd, but we can sort that out after we move in.",
+        ],
+        2,
+        "The deposit is still unclear. Asking about it before you sign keeps the decision open.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Your partner’s mom just called again. You’re still angry about what she said earlier.",
+        "That’s Mom again. Can you pick up this time?",
+        [
+          "I’m still pretty upset. I’ll call her back in ten minutes.",
+          "Fine, hand me the phone. I’ve got a few things to say to her.",
+          "Can you tell her I’ll call her sometime this week?",
+          "Would you pick up and let her know I’ll call back after dinner? I need to cool down.",
+        ],
+        3,
+        "A short break gives you time to cool down. Saying when you’ll call back keeps your partner from having to guess.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Ready to call Mom back? I can sit with you if you like.",
+        [
+          "Thanks. I think I can talk to her now.",
+          "Actually, can you tell her I’m busy if she calls again?",
+          "I’m still a little angry. Can we go over what I want to say before I call?",
+          "I’d rather wait for her to call me again.",
+        ],
+        2,
+        "You can call now or take a minute to plan what to say. Either way, you’re taking responsibility for the call.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You both want a dog. You haven’t figured out who’d be home during the day.",
+        "The shelter called. Should I tell them we’ll take him?",
+        [
+          "Can we check our work schedules tonight before we say yes?",
+          "I’d hate to miss out. We can figure out the walks later.",
+          "Let’s ask how long they can hold him while we check our schedules.",
+          "Maybe. Can you decide for both of us this time?",
+        ],
+        2,
+        "The real question is who’ll be home. Give yourselves time to check before you commit.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Looks like we’re both out all day on Tuesdays. What do you think?",
+        [
+          "Could we see what a dog walker costs before we decide?",
+          "It’s just one day a week. I’m sure someone will help.",
+          "Maybe we can ask a neighbor once we bring him home.",
+          "I don’t think we can say yes until we know who can take him out on Tuesdays.",
+        ],
+        3,
+        "Find out who could walk him on Tuesdays and what it would cost before you bring him home.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Your partner accepted a dinner invitation for both of you. You’re too wound up to explain why it bothers you.",
+        "You’ve barely said a word since I told you. What’s wrong?",
+        [
+          "I’m upset. Let me take a quick walk and we’ll talk when I get back.",
+          "You know what’s wrong. I’m going out.",
+          "I’m too wound up to explain it well. Can we sit down after dinner?",
+          "It’s nothing. I just need some air.",
+        ],
+        2,
+        "You can take a walk or wait until after dinner. Saying when you’ll talk helps your partner understand that you’re coming back to it.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Can we talk now? Was it something I said?",
+        [
+          "I wish you’d checked with me before saying we’d go.",
+          "If you can’t see it, I don’t know how to explain it.",
+          "I suppose you had a good reason for saying yes without asking.",
+          "It was the invitation. Could we check with each other before making plans for both of us?",
+        ],
+        3,
+        "Naming the invitation gives your partner something specific to do differently next time.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Your partner has a job offer overseas. You’re in the middle of getting the kids to bed.",
+        "I keep going back and forth. Do you think I should take it?",
+        [
+          "I want to give this my full attention. Can we talk once the kids are asleep?",
+          "I can’t deal with a move right now. Just turn it down.",
+          "I trust your judgment. I’ll try to make it work either way.",
+          "Can we set aside an hour tonight? I’ve got questions about what it would mean for us.",
+        ],
+        3,
+        "This decision affects both of you. Give it a time when you can listen without distractions.",
+        "speech",
+      ),
+      turn(
+        "",
+        "They’re finally asleep. What worries you most about moving?",
+        [
+          "I’m worried about finding work there. Can we look into that together?",
+          "I’m sure you’ve already made up your mind.",
+          "I’m worried you’re putting your career ahead of us.",
+          "I’m worried about uprooting the kids. How would we handle school?",
+        ],
+        3,
+        "Your partner asked what worries you. Naming a concern makes it easier to look into it together.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Two wedding venues have dates available. You haven’t compared the full prices yet.",
+        "Which one should I book? They’re both waiting to hear from us.",
+        [
+          "Let me add up the extras. I’ll have the numbers by dinner.",
+          "Just go with the cheaper one. I’m tired of talking about it.",
+          "We should wait until we’re both completely sure, however long that takes.",
+          "Can we ask them to hold the dates until tomorrow while I check the totals?",
+        ],
+        3,
+        "A deadline helps you focus on the missing information, in this case the full price.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Did you get a chance to compare the totals?",
+        [
+          "Yes. The garden comes in under budget. How do you feel about it?",
+          "I went ahead and booked the garden. It was easier that way.",
+          "The garden’s cheaper, but the other one includes food. Want to compare the totals?",
+          "I sent you both quotes. Can you decide? I’ve looked at them enough.",
+        ],
+        2,
+        "Sharing the numbers lets you choose together. Booking first would make the choice for both of you.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "It’s past midnight. You’ve spent an hour arguing about money and can barely stay awake.",
+        "I don’t want to go to bed angry. Can we sort this out now?",
+        [
+          "I want to sort it out too. Can we get some sleep and talk over breakfast?",
+          "Okay, let’s just do it your way so we can get some sleep.",
+          "I’m too tired to be fair to you right now. Let’s set a time for tomorrow.",
+          "Let’s sleep on it. It might not seem like a big deal tomorrow.",
+        ],
+        2,
+        "When you’re exhausted, agreeing just to end the argument can leave you feeling stuck tomorrow.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Morning. Are you up for looking at the bills now?",
+        [
+          "Yes. Let’s start with the one that’s due Friday.",
+          "We’re finally having a nice morning. Why bring it up again?",
+          "Maybe we should wait and see how much is left on payday.",
+          "Yes. I’d like to hear what was worrying you most last night.",
+        ],
+        3,
+        "Coming back to the bills over breakfast shows you meant what you said about talking later.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’ve written a heated reply to a complaint from your landlord.",
+        "Are you going to send that email or what?",
+        [
+          "I’m going to leave it for an hour and read it again before I send it.",
+          "I might as well send it while I’ve got the nerve.",
+          "It’s probably fine. Can you send it for me?",
+          "I’m still angry. Can we reread it together after lunch?",
+        ],
+        3,
+        "Taking a break before you send the email gives you a chance to decide what you want it to achieve.",
+        "speech",
+      ),
+      turn(
+        "",
+        "How does it sound now you’ve had a break?",
+        [
+          "I took out the bit about him being useless. The repair request is clearer now.",
+          "I still want him to know how angry I am, so I left the insults in.",
+          "I’m still angry, so I’ve kept it short and asked for a repair date.",
+          "I added a line about how fed up we are so he takes us seriously.",
+        ],
+        2,
+        "A clear repair request gives the landlord something specific to act on.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Your partner has apologized for sharing something private. You’re still hurt.",
+        "Are we okay now?",
+        [
+          "I’m glad you apologized. I need a little time. Can we talk tomorrow?",
+          "Yeah, we’re fine. I don’t want another argument.",
+          "I’m still hurt. Can we check in after work tomorrow?",
+          "I’m not sure. I’ll bring it up again if I need to.",
+        ],
+        2,
+        "You can appreciate an apology and still need time. A check-in tomorrow gives you both a plan.",
+        "speech",
+      ),
+      turn(
+        "",
+        "How are you feeling about yesterday?",
+        [
+          "It still hurts. Can we agree on what stays between us?",
+          "I said we were fine. Let’s drop it.",
+          "A little better. Maybe we should pretend it didn’t happen.",
+          "I’m still working through it. I need to know you’ll ask before sharing something personal again.",
+        ],
+        3,
+        "You can still feel hurt and talk about what should stay private in the future.",
+        "speech",
+      ),
+    ],
+  ],
+  [
+    [
+      turn(
+        "You left your dinner plates on the counter overnight.",
+        "You left the dishes out again. You’re such a slob.",
+        [
+          "I did leave them out. I’ll wash them now.",
+          "You left a whole sink full last weekend.",
+          "I didn’t realize you wanted them washed straight away.",
+          "I should’ve cleared those before bed. I’ll do them now.",
+        ],
+        3,
+        "You can take care of the plates without accepting a label about your character.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Why do I always have to point it out?",
+        [
+          "You shouldn’t have had to ask this morning.",
+          "Fine. From now on I’ll clean up after both of us.",
+          "I didn’t notice them this morning. I’ll check before I leave next time.",
+          "If it bothers you that much, just remind me before I go to bed.",
+        ],
+        2,
+        "Acknowledge this morning’s oversight. There’s no need to promise you’ll do everyone’s dishes.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You missed an exit on the way to dinner.",
+        "You’re hopeless with directions. We were supposed to turn back there.",
+        [
+          "You’re right about the turn. I missed it.",
+          "Well, it would’ve helped if you’d been watching the signs.",
+          "Yeah, that was our exit. Let’s see where we can turn around.",
+          "It’s hard to read the signs when you’re talking.",
+        ],
+        2,
+        "You did miss the exit. Saying so is enough to get back to finding your way.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Didn’t you see the sign for the airport?",
+        [
+          "I saw it too late to change lanes. I’ll take the next exit.",
+          "I’m guessing you’d rather drive the rest of the way.",
+          "It’s a confusing sign. Anyone would’ve missed it.",
+          "I missed it. Could you check the route while I drive?",
+        ],
+        3,
+        "Getting back on course matters more than deciding whose fault it was.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You worked late twice this week to meet a deadline.",
+        "You’re always working. I hardly see you anymore.",
+        [
+          "I have been working late this week. I miss our evenings too.",
+          "Always? I was home before you on Monday.",
+          "We haven’t had much time together this week. I miss that too.",
+          "I’m working these hours for both of us, you know.",
+        ],
+        2,
+        "Acknowledging the late nights gives you room to talk about the time you both miss.",
+        "speech",
+      ),
+      turn(
+        "",
+        "We haven’t even had dinner together since Tuesday.",
+        [
+          "Yeah, it’s been a few days. Want to eat together tonight?",
+          "You make it sound like I’m never here.",
+          "You could always bring dinner to the office.",
+          "You’re right about dinner. I can make sure I’m home by six tomorrow.",
+        ],
+        3,
+        "A plan for dinner addresses the concern better than arguing over the word “always.”",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You burned the rice while cooking dinner.",
+        "You’ve burned it again. I swear you can’t cook rice.",
+        [
+          "I did leave it on too long this time.",
+          "It’s only a bit brown. You’re making a fuss over nothing.",
+          "The instructions on the packet were wrong.",
+          "The bottom did burn. I’ll start another pot.",
+        ],
+        3,
+        "You can admit the rice burned without making a judgment about your cooking.",
+        "speech",
+      ),
+      turn(
+        "",
+        "I thought you said you’d set a timer.",
+        [
+          "I meant to and forgot. I’ll put one on for the next batch.",
+          "I can cook without a timer, thanks.",
+          "I did say that. I forgot when the phone rang.",
+          "I would’ve remembered if you hadn’t called me over.",
+        ],
+        2,
+        "Owning the forgotten timer makes it easier to fix the next batch.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’ve turned down a few nights out lately because you’ve been tired.",
+        "You used to be fun. Now you just want to stay in.",
+        [
+          "I have been staying in more lately. I’m worn out by Friday.",
+          "Sorry I’m such boring company these days.",
+          "I’m sure plenty of people like a quiet night in.",
+          "You’re right that I’ve been turning down a lot of invitations lately.",
+        ],
+        3,
+        "You’ve wanted more quiet nights recently. Agreeing with that doesn’t mean you’re boring.",
+        "speech",
+      ),
+      turn(
+        "",
+        "You didn’t even want to go to Sam’s party.",
+        [
+          "That’s true. I needed a quiet night that weekend.",
+          "I didn’t realize you were keeping a list.",
+          "I didn’t feel up to a party that night. I’d still like to see Sam.",
+          "You know how loud those parties get. It was hardly worth going.",
+        ],
+        2,
+        "You can say why you skipped the party without criticizing the people who went.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’re running late because you took longer than expected to get ready.",
+        "You take forever. We should’ve left ten minutes ago.",
+        [
+          "I took longer than I thought. I’m ready now.",
+          "You’re usually the one we’re waiting for.",
+          "We’re late. I lost track of time getting ready.",
+          "It wouldn’t matter if the invitation had a proper start time.",
+        ],
+        2,
+        "You did take longer than expected. Bringing up who’s usually late would start another argument.",
+        "speech",
+      ),
+      turn(
+        "",
+        "I told you there wouldn’t be time to change.",
+        [
+          "You were right. I cut it too close.",
+          "I didn’t think ten minutes would be such a big deal.",
+          "I didn’t think you were serious about leaving at six.",
+          "I thought I could change in five minutes. I was wrong.",
+        ],
+        3,
+        "You can admit you misjudged the time without accepting that you’re always late.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Your new bike gear cost more than you planned.",
+        "You’re throwing money away on that bike again.",
+        [
+          "I did spend more than I planned this month.",
+          "At least I actually use the things I buy.",
+          "We could go through your shopping from last month too.",
+          "That gear did cost a lot. I want to take another look at the numbers.",
+        ],
+        3,
+        "You spent more than you planned. You can own that and still enjoy your hobby.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Do you even know how much those shoes cost us?",
+        [
+          "Yes. They were expensive. Let’s look at what’s left in the budget.",
+          "You’ve got expensive hobbies too, you know.",
+          "I do. I went over what I’d set aside and I’m considering returning them.",
+          "They were on sale. I’d have spent more if I’d waited.",
+        ],
+        2,
+        "A sale can be a good deal and still put you over budget. Talk about the amount you spent.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You were reading a message and missed the end of a story.",
+        "You never listen to a word I say.",
+        [
+          "I missed that last bit. I’m putting my phone away.",
+          "I heard most of it. I could repeat it if you want.",
+          "I did get distracted by my phone. What did I miss?",
+          "I’m listening. I just had to reply to something.",
+        ],
+        2,
+        "The distraction was real. Putting down the phone shows you’re ready to listen now.",
+        "speech",
+      ),
+      turn(
+        "",
+        "I hate having to say everything twice.",
+        [
+          "I get it. I’m sorry I missed it. What happened after the meeting?",
+          "You don’t have to repeat it if it’s that much trouble.",
+          "I’m sorry you have to repeat yourself. I’m listening now.",
+          "I can probably fill in the blanks if you’re tired of repeating it.",
+        ],
+        2,
+        "A short apology makes it easier to pick up the story where you lost track.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You tried fixing a leaking sink, but it’s still dripping.",
+        "You’ve made it worse. You have no idea what you’re doing.",
+        [
+          "It is dripping more now. I’m out of my depth with this one.",
+          "It was a mess before I even touched it.",
+          "You told me to give it a try before we called anyone.",
+          "You’re right that it’s worse. I’ll shut off the water and get help.",
+        ],
+        3,
+        "The leak got worse. You can acknowledge that without deciding you’re useless at repairs.",
+        "speech",
+      ),
+      turn(
+        "",
+        "We should’ve called a plumber in the first place.",
+        [
+          "I think we need one now. I’ll make the call.",
+          "I suppose I should just leave every repair to you.",
+          "A plumber would’ve cost a fortune. It was worth a shot.",
+          "I agree we need a plumber now. I’ll see who’s available.",
+        ],
+        3,
+        "You both see the need for a plumber now. That’s enough agreement to act on.",
+        "speech",
+      ),
+    ],
+  ],
+  [
+    [
+      turn(
+        "Your partner wants you to pay off a credit card balance you didn’t agree to cover.",
+        "If we’re really a team, why won’t you pay this off for me?",
+        [
+          "I want to help. Let’s look at what I can afford before I promise anything.",
+          "I don’t want you to think I’m letting you down. I’ll cover it.",
+          "I can help you work out a budget. I can’t take on that balance.",
+          "I’ve paid for plenty of things already. Doesn’t that count?",
+        ],
+        2,
+        "You can care about your partner and decide how much financial help you can offer.",
+        "speech",
+      ),
+      turn(
+        "",
+        "So I’m on my own here?",
+        [
+          "I’m here. We can work out a payment plan together.",
+          "I guess I could put it on my card if that’s what being a team means.",
+          "You know I’ve always been there for you. How can you say that?",
+          "You don’t have to figure it out alone. What’s the minimum payment this month?",
+        ],
+        3,
+        "Helping plan the payments is one way to be supportive without taking on the debt.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Your partner wants your signature on a loan application you haven’t read.",
+        "If you trusted me, you’d just sign it.",
+        [
+          "I trust you. I still want to read what I’m signing.",
+          "Okay. I don’t want you thinking I’m suspicious.",
+          "I trust you, but you’d want proof too if it were the other way around.",
+          "I read loan agreements even when I trust the person. Give me a few minutes.",
+        ],
+        3,
+        "Reading a document is a normal part of signing it. You don’t have to prove trust by skipping that step.",
+        "speech",
+      ),
+      turn(
+        "",
+        "What exactly do you think I’m hiding?",
+        [
+          "I want to know what I’d owe if we missed a payment.",
+          "Well, now I’m wondering why you’re making such a big deal of it.",
+          "I’m checking the interest rate and when payments start. Can we look together?",
+          "I’m just trying to prove I’m being responsible with money.",
+        ],
+        2,
+        "A question about the loan brings you back to what you’re agreeing to.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "The argument is getting loud. You’ve asked for a short break.",
+        "Walking away again? That’s a bit cowardly.",
+        [
+          "I’m getting too angry to listen. I’ll be back in ten minutes.",
+          "I’m not a coward. Fine, let’s finish this now.",
+          "I want to finish this conversation when I can think straight. Give me ten minutes.",
+          "I’ve never walked away from anything important to us.",
+        ],
+        2,
+        "Taking ten minutes to cool down is a choice about timing. You don’t need to defend your courage.",
+        "speech",
+      ),
+      turn(
+        "",
+        "You just don’t want to hear what I have to say.",
+        [
+          "I do. I’ll come back in ten and hear you out.",
+          "I’ve listened to you for longer than most people would.",
+          "Maybe you could write it down so I can read it later.",
+          "I want to understand you. Let’s pick this up when I get back.",
+        ],
+        3,
+        "Keep the promise to listen when you come back. A break works best when it has an end.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’ve been asked to cover one weekend shift. It overlaps with your plans together.",
+        "So work comes first again?",
+        [
+          "I want to see you. Can we talk about what this one shift would mean for Saturday?",
+          "Of course you come first. I’ll tell them I can never work weekends.",
+          "I work hard for us. Doesn’t that show you what comes first?",
+          "I’m talking about one Saturday. Which part of our plans are you worried about?",
+        ],
+        3,
+        "One shift doesn’t decide who comes first in your life. Talk about what it changes this Saturday.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Would you even care if we missed our dinner?",
+        [
+          "I would. I can finish by five and still make our reservation.",
+          "I can’t believe I have to prove I care about dinner.",
+          "I’d miss that time with you too. Let me check if I can swap the shift.",
+          "I’d hate to disappoint you. I’ll cancel the shift before I check the hours.",
+        ],
+        2,
+        "Checking the hours gives you a chance to protect the time you wanted together.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You want an hour to yourself after a long day with the kids.",
+        "I thought you liked spending time with the kids.",
+        [
+          "I do. I could also use an hour to myself tonight.",
+          "I love spending time with them. Forget I asked.",
+          "I like being with them. I also need a break this evening.",
+          "I spent all weekend with them. How much more do I have to do?",
+        ],
+        2,
+        "You can enjoy being a parent and still need an hour to yourself.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Are you saying they’re too much for you?",
+        [
+          "I’m saying I’m tired. Could you take over until seven?",
+          "You’re the one who gets overwhelmed, not me.",
+          "I don’t want you to think I can’t cope. I’ll manage.",
+          "I’m tired tonight. Can we take turns so we both get a break?",
+        ],
+        3,
+        "Ask for a specific break. You don’t have to show how much you can handle.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Your partner is upset about how you spent the weekend, but you don’t know what they wanted.",
+        "If you cared, I wouldn’t have to spell it out.",
+        [
+          "I care. What were you hoping we’d do together?",
+          "Was it dinner? Flowers? Tell me when I get close.",
+          "I do care. I spent all Saturday trying to make you happy.",
+          "I want to understand. Was there something you wanted us to do differently?",
+        ],
+        3,
+        "Caring about someone doesn’t mean you know what they had in mind. Ask what they wanted.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Why do I always have to ask?",
+        [
+          "I’d rather hear what matters to you than keep guessing.",
+          "Next time I’ll make all the plans so you don’t have to ask.",
+          "I know it’s frustrating to have to ask. I still need you to tell me what you want.",
+          "I’ll try to pay closer attention so you won’t need to ask next time.",
+        ],
+        2,
+        "There’s room to acknowledge the frustration and still ask for a clear request.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You want an electrician to check a faulty outlet.",
+        "Scared of a little DIY now?",
+        [
+          "I’m happy to do small repairs. I want an electrician for this one.",
+          "I’m not scared. Give me the tools.",
+          "I’ve fixed half this house. How is that being scared?",
+          "I’d rather have someone qualified look at the wiring. Can we get a quote?",
+        ],
+        3,
+        "The question is who can handle the wiring safely. You don’t need to prove anything with a live outlet.",
+        "speech",
+      ),
+      turn(
+        "",
+        "You think you can’t handle it?",
+        [
+          "I don’t know enough about wiring to do this safely.",
+          "I’ll show you I can do it myself.",
+          "I’m deciding who can do it safely. I’m going to call an electrician.",
+          "If you think I can handle it, I’ll take a quick look inside.",
+        ],
+        2,
+        "Stick to the safety issue. Taking on a risky repair to win an argument isn’t worth it.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Your partner wants you to back them up in an argument with a friend. You disagree about what happened.",
+        "Are you on my side or theirs?",
+        [
+          "I’m here for you. I remember that conversation differently.",
+          "I’m on your side. I’ll tell them you’re right.",
+          "I care about you. Can I tell you what I saw?",
+          "I’d rather stay out of it if I have to pick a side.",
+        ],
+        2,
+        "You can listen to someone you care about and remember the same event differently.",
+        "speech",
+      ),
+      turn(
+        "",
+        "So you think I’m lying?",
+        [
+          "No. I think we heard different things. Can we talk about that?",
+          "If that’s what you heard, I’ll just keep quiet.",
+          "Maybe I got it wrong. Let’s just go with your version.",
+          "I believe that’s how you remember it. I saw it a little differently.",
+        ],
+        3,
+        "Different memories don’t mean either person is lying. Start with what each of you heard.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You don’t want to have sex tonight. Your partner takes it personally.",
+        "You must not be attracted to me anymore.",
+        [
+          "I’m still attracted to you. I don’t want sex tonight.",
+          "I don’t want you to feel rejected. I guess we can.",
+          "I want to be close to you. I’m not up for sex tonight.",
+          "You know I’m attracted to you. Why would you even ask?",
+        ],
+        2,
+        "Attraction and wanting sex tonight are different things. You can express one and decline the other.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Then what’s wrong with me?",
+        [
+          "Nothing’s wrong with you. I’m just not in the mood.",
+          "I’ll have to find a way to prove I still want you.",
+          "I don’t know what else I can do to convince you.",
+          "This is about how I feel tonight. My answer is still no.",
+        ],
+        3,
+        "You can offer reassurance without bargaining over your answer.",
+        "speech",
+      ),
+    ],
+  ],
+  [
+    [
+      turn(
+        "You need your car for an appointment this afternoon.",
+        "Can I take your car for a few hours?",
+        [
+          "I need it this afternoon, so I can’t lend it to you.",
+          "I’ll see if I can move my appointment.",
+          "I’ll need it at some point. When would you bring it back?",
+          "I’ve got an appointment and I need the car. Can you catch a ride?",
+        ],
+        3,
+        "You need the car. Offering to rearrange your day makes the answer sound open for negotiation.",
+        "speech",
+      ),
+      turn(
+        "",
+        "What if I bring it back in an hour?",
+        [
+          "I still need it. You’ll have to find another ride.",
+          "An hour might work if there’s no traffic.",
+          "I can’t lend it out today, even for an hour.",
+          "Only if you’re absolutely sure you’ll be back in time.",
+        ],
+        2,
+        "The shorter loan still doesn’t work. A brief repeat is enough.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’ve decided you’re done drinking for the night.",
+        "Come on, have one more with me.",
+        [
+          "No thanks, I’m done for tonight.",
+          "I probably shouldn’t. What are you having?",
+          "I’m good, thanks. I’m switching to water.",
+          "Maybe after we’ve eaten something.",
+        ],
+        2,
+        "You’ve decided to stop drinking. A short answer keeps the decision clear.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Not even a small one?",
+        [
+          "No thanks. I’ll stick with water.",
+          "Maybe just half a glass.",
+          "I’ve got an early start, so I really shouldn’t.",
+          "I’m good with this, thanks. No more drinks for me.",
+        ],
+        3,
+        "A smaller drink is still a drink. You can stick with water without giving another reason.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’ve hosted three weekends in a row and want a break.",
+        "Can we have everyone over again on Friday?",
+        [
+          "I need a break from hosting this month.",
+          "Maybe, if it’s a small group.",
+          "I’d rather not unless people are really counting on us.",
+          "I’d love to see everyone, but I’m not hosting this month.",
+        ],
+        3,
+        "The issue is hosting, so changing the guest list won’t give you the break you want.",
+        "speech",
+      ),
+      turn(
+        "",
+        "What if it’s just the four of us?",
+        [
+          "I’d still like a break. Let’s meet somewhere else.",
+          "I suppose four wouldn’t be too much work.",
+          "Four sounds nice. I still want to meet somewhere else.",
+          "Would they be willing to bring the food?",
+        ],
+        2,
+        "Meeting somewhere else lets you see friends and keep your home to yourself.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Your partner wants you to call your boss for a personal favor. You’ve already said no.",
+        "Couldn’t you just call and ask?",
+        [
+          "I’m not comfortable asking my boss for a favor.",
+          "I could mention it if it comes up.",
+          "I’m keeping this separate from work. I won’t be asking.",
+          "I can’t promise anything, but I’ll see what I can do.",
+        ],
+        2,
+        "You’re declining the favor itself. Leaving the door open invites another request.",
+        "speech",
+      ),
+      turn(
+        "",
+        "You wouldn’t even have to call. Just send a text.",
+        [
+          "I’m still not comfortable asking.",
+          "Fine, I’ll text, but that’s it.",
+          "I’ll ask a coworker to bring it up instead.",
+          "A text is still asking for a favor. I’m going to pass.",
+        ],
+        3,
+        "Changing a call to a text doesn’t change what you’re being asked to do.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’ve set aside the afternoon to rest at home.",
+        "Will you come shopping with me?",
+        [
+          "I’m going to stay home and rest today.",
+          "How long do you think you’ll be?",
+          "I’m pretty tired. Is there somewhere we can stop for coffee?",
+          "I’ll pass today. I’m taking the afternoon off.",
+        ],
+        3,
+        "You set aside the afternoon to rest. Asking how long the trip takes suggests you’re still deciding.",
+        "speech",
+      ),
+      turn(
+        "",
+        "You know I hate going on my own.",
+        [
+          "I know. I’m still staying home today.",
+          "Okay, but can we make it quick?",
+          "I know you’d like company. I’m going to rest today.",
+          "I suppose I could come along and wait in the car.",
+        ],
+        2,
+        "You can understand why someone wants company and keep your plans.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You agreed to split dinner and only have enough money for your half.",
+        "Can you cover me again tonight?",
+        [
+          "I can only pay my half tonight.",
+          "How much are you short this time?",
+          "I can pay for mine. I can’t cover yours tonight.",
+          "I might be able to stretch it if we skip dessert.",
+        ],
+        2,
+        "You know what you can afford. State it before discussing how much the other person needs.",
+        "speech",
+      ),
+      turn(
+        "",
+        "I’ll pay you back on Friday.",
+        [
+          "I get that. I still only have enough for my half.",
+          "I could use my credit card if you’re sure.",
+          "Would you be able to pay me back before Friday?",
+          "I believe you. I still can’t lend you the money tonight.",
+        ],
+        3,
+        "A promise to repay you later doesn’t put the money in your account tonight.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "A friend told you something in confidence.",
+        "What did Sam tell you? You can tell me.",
+        [
+          "I promised Sam I’d keep it between us.",
+          "I can give you a hint.",
+          "You’d probably guess if I told you what it was about.",
+          "I can’t share that. You’d need to ask Sam.",
+        ],
+        3,
+        "You promised to keep this private. Even a hint could give away more than you meant to.",
+        "speech",
+      ),
+      turn(
+        "",
+        "You know I won’t tell anyone.",
+        [
+          "I know. I still promised to keep it private.",
+          "Okay, but you can’t mention it to Sam.",
+          "I trust you. I’m keeping my promise to Sam.",
+          "Can I tell you without naming anyone?",
+        ],
+        2,
+        "You can trust your partner and still keep a promise to your friend.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’re getting ready for practice. Your partner has asked you to skip it twice.",
+        "Can’t you miss just one night?",
+        [
+          "I’m going to practice tonight.",
+          "I’ll see if the team needs me.",
+          "I’m keeping my plans with the team tonight.",
+          "I’ll ask the coach if it matters if I miss one.",
+        ],
+        2,
+        "You’ve already decided to go. Asking whether the team needs you reopens the decision.",
+        "speech",
+      ),
+      turn(
+        "",
+        "We could order pizza and watch a film.",
+        [
+          "That sounds fun. I’m still going to practice. How about tomorrow?",
+          "Maybe I’ll just go for the warm-up.",
+          "I’d love to do that another night. I’m still heading to practice.",
+          "I could go a bit late if we order now.",
+        ],
+        2,
+        "You can like the invitation and suggest a different night.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’re in a crowded café and want to discuss a personal issue at home.",
+        "Why can’t we finish talking about it here?",
+        [
+          "I’d rather talk about this in private.",
+          "Okay, if we keep our voices down.",
+          "I’d like to keep it private. Could we move to the corner?",
+          "Let’s finish this at home. I don’t want to go into it here.",
+        ],
+        3,
+        "If you want privacy, a quieter table may still leave you uncomfortable. Suggest a place that works.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Nobody’s listening to us.",
+        [
+          "I’d still rather wait until we’re home.",
+          "Fine, but don’t mention any names.",
+          "I’m still uncomfortable talking here. We’ll talk at home.",
+          "We could talk about just the first part while we’re here.",
+        ],
+        2,
+        "You don’t have to convince anyone that others can hear you. You can wait until you’re home.",
+        "speech",
+      ),
+    ],
+  ],
+  [
+    [
+      turn(
+        "Your partner’s brother needs somewhere to live. You don’t want a long-term houseguest.",
+        "Could my brother move in with us for a while?",
+        [
+          "I’m sorry he’s in a bind. I’m not up for having someone move in.",
+          "I guess we could try it and see how it goes.",
+          "How long is he thinking of staying?",
+          "I’m not comfortable having him move in. I can help him look for a place.",
+        ],
+        3,
+        "You already know you don’t want someone moving in. Saying so now avoids giving false hope.",
+        "speech",
+      ),
+      turn(
+        "",
+        "What if it’s just until the end of the year?",
+        [
+          "That’s still too long for me.",
+          "I’d rather not, but I don’t want to disappoint him.",
+          "That still won’t work for me. I’m happy to help him search.",
+          "Maybe we could set a strict move-out date.",
+        ],
+        2,
+        "A shorter stay still needs to work for both of you.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’re already stretched thin and can’t take on another job.",
+        "Can you do my taxes this year?",
+        [
+          "I can’t take that on this year.",
+          "If you leave everything here, I’ll see what I can do.",
+          "I won’t have time to do your taxes this year.",
+          "If you organize the paperwork, I might be able to squeeze it in.",
+        ],
+        2,
+        "When you don’t have time, a clear answer lets the other person find help sooner.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Do you know anyone who could help?",
+        [
+          "I can send you the number of the person I use.",
+          "By the time I explain it, I might as well do it myself.",
+          "I could start the forms and let someone else finish them.",
+          "I know a local accountant. I’ll send you their details.",
+        ],
+        3,
+        "A referral is useful help you can give without taking over the work.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’ve kept Saturday free to catch up on sleep after a week of night shifts.",
+        "Could you help out at my event on Saturday?",
+        [
+          "I can’t help on Saturday. I need to rest.",
+          "I could probably manage a couple of hours.",
+          "I could be a backup if you really can’t find anyone.",
+          "No, I need Saturday to catch up on sleep.",
+        ],
+        3,
+        "A backup shift is still a commitment. Be honest about needing the day off.",
+        "speech",
+      ),
+      turn(
+        "",
+        "We’re two people short already.",
+        [
+          "That sounds stressful. I still can’t make it.",
+          "I’ll come early and leave if I get too tired.",
+          "I wish I could help. I’m still unavailable Saturday.",
+          "Maybe just put me down for the first shift.",
+        ],
+        2,
+        "You can care about the staffing problem without giving up the sleep you need.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’d rather rest than go swimming today.",
+        "Want to come to the pool with us?",
+        [
+          "No thanks, I’m going to stay in today.",
+          "I think I’ve lost my swimsuit.",
+          "I’m sitting this one out. Enjoy the pool.",
+          "Maybe later. What time are you going?",
+        ],
+        2,
+        "Wanting a quiet afternoon is enough reason to pass on a swim.",
+        "speech",
+      ),
+      turn(
+        "",
+        "You sure? We’re leaving in five.",
+        [
+          "Yes, have fun. I’ll see you later.",
+          "Maybe. Give me a minute to decide.",
+          "I hate to miss out. I’ll see if I can find my swimsuit.",
+          "I’m sure. I’m looking forward to a quiet afternoon.",
+        ],
+        3,
+        "A friendly goodbye makes it clear that nobody needs to wait for you.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You don’t want to involve your family in a money problem.",
+        "Could you ask your sister for a loan?",
+        [
+          "I’m not comfortable borrowing from my sister.",
+          "I’ll ask, but I’m sure she’ll say no.",
+          "I’ll find out how much she could spare first.",
+          "I’d rather we kept family out of this. I won’t ask her.",
+        ],
+        3,
+        "Asking your sister to name an amount already brings her into the money problem.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Why not? She can afford it.",
+        [
+          "I don’t want money to come between us. Let’s look at other options.",
+          "I’ll tell her it was your idea.",
+          "I don’t want to mix family and loans, even if she can afford it.",
+          "What if I ask for half of what we need?",
+        ],
+        2,
+        "The point is how borrowing could affect the relationship, whatever the amount.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Your partner missed a family dinner and wants you to invent an excuse.",
+        "Can you tell them I had to work?",
+        [
+          "I won’t say you were working when you weren’t.",
+          "Just this once. What should I tell them?",
+          "I can’t cover for you. I’ll let you explain why you missed it.",
+          "I’d feel better saying you had something come up at work.",
+        ],
+        2,
+        "You can leave the explanation to your partner without making up a story.",
+        "speech",
+      ),
+      turn(
+        "",
+        "I’m embarrassed. It’d really help me out.",
+        [
+          "I can sit with you while you call them, if that helps.",
+          "Fine, but you’ll have to remember what I said.",
+          "I can tell them you were busy without saying exactly why.",
+          "I get why you’re embarrassed. I’m still not going to lie for you.",
+        ],
+        3,
+        "Offering company during the call is a way to help without lying.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You finish work at six in the morning. You need to sleep before your next shift.",
+        "Can you make it to brunch after work?",
+        [
+          "I’m going to skip brunch. I need to sleep.",
+          "I’ll try to stay awake long enough to stop by.",
+          "Could you save me a place in case I’m still awake?",
+          "I need to sleep between shifts, so I won’t be there.",
+        ],
+        3,
+        "A definite answer lets everyone plan and protects the time you need to sleep.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Everyone’s expecting you, though.",
+        [
+          "Please tell them I’ll catch up with them next time.",
+          "Okay, I’ll just get another coffee.",
+          "I’ll let them know I can’t come. I need the rest.",
+          "Maybe I can stop in before I head home.",
+        ],
+        2,
+        "Other people’s expectations don’t change the time you need between shifts.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You don’t want a photo of you online.",
+        "Do you mind if I post this photo of us?",
+        [
+          "Please don’t post that one. I don’t want to be in the picture.",
+          "I guess it’s fine if you really like it.",
+          "I’d like you to keep that photo offline, please.",
+          "Could you post it just for close friends?",
+        ],
+        2,
+        "Limiting the audience would still leave a picture of you online. Be clear about what you want.",
+        "speech",
+      ),
+      turn(
+        "",
+        "What if I crop you out?",
+        [
+          "That works for me as long as I’m completely out of it.",
+          "Just post the original. I don’t want to be difficult.",
+          "I don’t love how I look, but I guess it’s your account.",
+          "If you take me out of it, that’s fine. Can I see it first?",
+        ],
+        3,
+        "If you’re comfortable being cropped out, say exactly what you’re agreeing to.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Your partner suggests trying something in bed that you don’t want to do.",
+        "Would you be up for trying it tonight?",
+        [
+          "No, I don’t want to do that.",
+          "I guess I could try if it’s important to you.",
+          "Could we talk about it after we’ve had a drink?",
+          "I’m not interested in trying that. Let’s leave it there.",
+        ],
+        3,
+        "You can decline a sexual activity without promising to reconsider later.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Do you think you might change your mind later?",
+        [
+          "I’ve made up my mind. Please stop asking.",
+          "Maybe. Ask me again after dinner.",
+          "No. I don’t want to try it later either.",
+          "I don’t think so, but I don’t want to disappoint you.",
+        ],
+        2,
+        "If you’ve already decided, repeating the answer is enough. You don’t owe a different answer later.",
+        "speech",
+      ),
+    ],
+  ],
+  [
+    [
+      turn(
+        "You cleaned the apartment hoping for a romantic evening. Your partner wants to go to sleep.",
+        "Are you upset because I’m too tired for sex?",
+        [
+          "I was hoping we’d have some time together. I’m sorry I put pressure on you.",
+          "I’m disappointed. I thought you’d want to after all the effort I made.",
+          "I guess I should’ve waited to see what kind of mood you were in before cleaning.",
+        ],
+        -1,
+        "It’s okay to feel disappointed. Acknowledge the pressure and leave your partner free to say no.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Can we talk about it tomorrow?",
+        [
+          "Of course. Let’s get some sleep.",
+          "Could you at least tell me what I should’ve done differently?",
+          "Sure. I’d like to talk about how we’ve been feeling lately when we’re both rested.",
+        ],
+        2,
+        "They’ve asked to talk tomorrow. Let them rest without having to reassure you first.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You made dinner for two without asking about tonight’s plans.",
+        "Why are you upset that I’m going out? I told you about it last week.",
+        [
+          "I forgot. I was looking forward to eating together and I didn’t check.",
+          "I figured you’d change your plans when you saw I was cooking.",
+          "I was hoping we’d eat together. I should’ve checked your plans first.",
+        ],
+        2,
+        "You pictured dinner together. Saying that out loud helps more than expecting someone to cancel plans you forgot about.",
+        "speech",
+      ),
+      turn(
+        "",
+        "How about dinner tomorrow instead?",
+        [
+          "I’d like that. Does seven work?",
+          "Only if you’re sure nothing more interesting will come up.",
+          "I’ll cook again and see if you remember this time.",
+        ],
+        -1,
+        "A time you both agree on gives you something to look forward to without making tomorrow a test.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You went all out for your partner’s birthday. Yours passed without a card.",
+        "I thought we’d agreed to skip presents this year.",
+        [
+          "We did. I still wanted to mark the day somehow. I should’ve said so.",
+          "I thought you’d take the hint when you saw what I got you.",
+          "I guess I just thought you’d make an exception for my birthday.",
+        ],
+        -1,
+        "You agreed to skip gifts. You can still explain that you’d like your birthday acknowledged.",
+        "speech",
+      ),
+      turn(
+        "",
+        "What would you have liked?",
+        [
+          "Even a handwritten card would’ve meant a lot.",
+          "About the same as I did for you, I guess.",
+          "I’d really like us to have dinner together to celebrate.",
+        ],
+        2,
+        "A card or an evening together gives your partner a clearer idea of what matters to you than a price tag.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You drove all morning assuming your partner would take over after lunch.",
+        "You offered to drive. Why are you so annoyed?",
+        [
+          "I thought we’d take turns. I should’ve asked before we left.",
+          "I thought it was pretty obvious you’d drive the second half.",
+          "I offered because I thought you’d offer to do the same.",
+        ],
+        -1,
+        "Offering to drive didn’t settle who’d take the next shift. You can ask for a change now.",
+        "speech",
+      ),
+      turn(
+        "",
+        "I’m tired too. I don’t feel safe driving.",
+        [
+          "Let’s pull over and rest before either of us drives again.",
+          "Couldn’t you manage just the next hour?",
+          "Let’s find somewhere to stay if we’re both too tired to drive.",
+        ],
+        2,
+        "You’re both tired. Rest first, then decide when it’s safe to drive.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You covered a coworker’s shift expecting a favor in return.",
+        "Wait, you were counting on me to work Friday?",
+        [
+          "I was hoping we could swap. I should’ve asked first.",
+          "Well, I moved things around for you last weekend.",
+          "I did want to help. I also wanted Friday off and I never told you.",
+        ],
+        2,
+        "Your coworker accepted help without agreeing to a swap. Explain what you’d hoped for and give them a chance to answer.",
+        "speech",
+      ),
+      turn(
+        "",
+        "I can’t do Friday. I’ve got family coming.",
+        [
+          "Thanks for letting me know. I’ll ask someone else.",
+          "Couldn’t you move things around for me this once?",
+          "Could you tell your family you’ve already agreed to cover for me?",
+        ],
+        -1,
+        "They’ve told you they can’t help on Friday. Look for another option before asking them to move family plans.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You spent the afternoon fixing your partner’s laptop and feel taken for granted.",
+        "I didn’t ask you to spend all afternoon on it.",
+        [
+          "You’re right. I offered. I was hoping for a thank you, though.",
+          "I shouldn’t have to ask you to appreciate what I do.",
+          "I guess I’ll wait until you ask before helping next time.",
+        ],
+        -1,
+        "You wanted some recognition for your time. You can say that even though you volunteered to help.",
+        "speech",
+      ),
+      turn(
+        "",
+        "I didn’t realize you felt that way. What would help?",
+        [
+          "It’d mean a lot to hear that it helped.",
+          "I’d rather you worked that out yourself.",
+          "It’d help to know whether what I did made a difference.",
+        ],
+        2,
+        "A thank you or a little feedback might be all you want. Say which would help.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You invited friends over and assumed your partner would help clean up.",
+        "I thought you said you’d take care of everything.",
+        [
+          "I did. I underestimated the cleanup. Could you give me a hand?",
+          "I thought you knew that didn’t include all the dishes.",
+          "I was counting on help I never asked for. Are you free for ten minutes?",
+        ],
+        2,
+        "You offered to host. You can ask for help now without assuming you had an agreement about cleanup.",
+        "speech",
+      ),
+      turn(
+        "",
+        "What needs doing?",
+        [
+          "Would you wash the pans while I clear the table?",
+          "Just have a look around. There’s plenty to do.",
+          "It’d mean more if I didn’t have to give you a list.",
+        ],
+        -1,
+        "Naming one job makes it easy to say yes or offer something else.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You told your partner to go out, hoping they’d notice you wanted company.",
+        "Why didn’t you say you wanted me to stay?",
+        [
+          "I hoped you’d notice I was lonely. I should’ve told you.",
+          "I didn’t want to have to talk you into spending time with me.",
+          "I didn’t want you to stay just because I asked you to.",
+        ],
+        -1,
+        "You were hoping they’d notice how you felt. Telling them you were lonely gives them a chance to respond.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Would you like me to stay a bit longer?",
+        [
+          "I’d like that if you have time.",
+          "It doesn’t really count now that I’ve had to ask.",
+          "I’d love some company. Would you stay for a cup of tea?",
+        ],
+        2,
+        "You still want company. Accepting an offer now can be just as meaningful as an offer you didn’t ask for.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You took the kids out last weekend so your partner could rest. You hoped for a turn this weekend.",
+        "I didn’t know we’d agreed to switch weekends.",
+        [
+          "We hadn’t. I was hoping I could have a morning off too.",
+          "I thought taking turns was a given.",
+          "I thought you’d see what I was doing and offer.",
+        ],
+        -1,
+        "Taking the kids out was your choice. Asking for a free morning gives your partner a choice too.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Which morning would work best?",
+        [
+          "Could you take them out on Saturday morning?",
+          "Whichever one you would’ve picked for yourself.",
+          "Saturday would be great. Is there a time that works for you?",
+        ],
+        2,
+        "A particular time is easier to plan around than a general request for a break.",
+        "speech",
+      ),
+    ],
+  ],
+  [
+    [
+      turn(
+        "You’re craving Thai food. You usually let your partner choose where to eat.",
+        "Where should we go for dinner?",
+        [
+          "I’d love Thai tonight. How about that place by the station?",
+          "I’m easy. You know the good spots.",
+          "I’m in the mood for Thai. What sounds good to you?",
+        ],
+        2,
+        "You know what sounds good. Saying it gives your partner something to respond to.",
+        "speech",
+      ),
+      turn(
+        "",
+        "I had Thai for lunch. What about something else?",
+        [
+          "How about the noodle place across the street?",
+          "Okay, forget it. You pick.",
+          "We can just have whatever you didn’t have for lunch.",
+        ],
+        -1,
+        "You can suggest something similar without giving up on having a say.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’d like to wake up at home on the holiday. A short family visit would be fine.",
+        "Should we stay with my folks again this year?",
+        [
+          "I’d like to sleep at home this year.",
+          "What did your parents have in mind? I’ll go along with that.",
+          "Could we see what the rest of the family is doing first?",
+        ],
+        -1,
+        "It’s easier to plan a visit once both of you know where you want to wake up.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Could we drive over for lunch?",
+        [
+          "Yes, I’d like that. We could head home after dessert.",
+          "If we’re driving all that way, we may as well stay over.",
+          "Yes, as long as we’re home that night.",
+        ],
+        2,
+        "A day trip gives you time with family and a night at home.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You want to get ahead of the weekend traffic.",
+        "What time should we leave tomorrow?",
+        [
+          "I’d like to get an early start so we miss the traffic.",
+          "Whenever you’re ready. I’ll work around you.",
+          "How early do you think we’d need to leave?",
+        ],
+        -1,
+        "Your partner asked what you’d like. Start with the early departure you have in mind.",
+        "speech",
+      ),
+      turn(
+        "",
+        "How early are you thinking?",
+        [
+          "Could we be on the road by eight?",
+          "Early enough that we’re not stuck in traffic all day.",
+          "Eight would be ideal for me. Does that work for you?",
+        ],
+        2,
+        "A specific time gives you both a chance to plan for the morning.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’ve seen two apartments. You’d trade a bigger kitchen for a shorter walk to the park.",
+        "Which place did you like better?",
+        [
+          "I liked the one by the park best.",
+          "I could see us in either. Which did you like?",
+          "The park matters more to me than the extra kitchen space.",
+        ],
+        2,
+        "Your partner needs to know which trade-off you prefer. You can compare priorities after that.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Even with that tiny kitchen?",
+        [
+          "Yeah. I’d use the park every day.",
+          "Maybe you’re right. Let’s forget that one.",
+          "I could probably learn to like the bigger kitchen if that’s your choice.",
+        ],
+        -1,
+        "Explain why the park matters to you. You don’t have to change your mind just because there’s a downside.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’re genuinely unsure whether you want children.",
+        "Do you see us having kids someday?",
+        [
+          "I’m still figuring that out. Can we keep talking about it?",
+          "I think I’d be happy with whatever you decide.",
+          "I’d rather hear your answer first so I know what to say.",
+        ],
+        -1,
+        "Uncertainty is an honest answer. It’s worth sharing before you make a decision that affects both of you.",
+        "speech",
+      ),
+      turn(
+        "",
+        "When can we talk about it again?",
+        [
+          "How about next month, after we’ve both had time to think?",
+          "I’ll bring it up if I ever figure it out.",
+          "Could we come back to this in a few weeks? I need some time to think.",
+        ],
+        2,
+        "A time to talk again leaves room to think without promising you’ll have a final answer by then.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "After a noisy day at work you’d like half an hour of quiet.",
+        "Want me to put some music on?",
+        [
+          "I’d love a little quiet first. My ears are still ringing.",
+          "Sure, put on whatever you like.",
+          "Maybe just keep the volume low if you really want music.",
+        ],
+        -1,
+        "You wanted quiet. Saying so lets your partner find a way to listen without disturbing you.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Would headphones work for you?",
+        [
+          "Yes, thanks. That’d be perfect.",
+          "I guess I can put up with the music if it’s easier.",
+          "Yes, I’d appreciate that. I’ll let you know when I’m up for music.",
+        ],
+        2,
+        "Headphones meet both needs. Let your partner know the idea works for you.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’re happy to have a couple of people over, but you don’t want a party.",
+        "Should we invite the neighbors for dinner?",
+        [
+          "I’d like to keep it small this time.",
+          "It depends who you think we should invite.",
+          "I’m sure everyone would enjoy getting together.",
+        ],
+        -1,
+        "Say how many people you’d enjoy hosting before the invitations go out.",
+        "speech",
+      ),
+      turn(
+        "",
+        "How about just the couple next door?",
+        [
+          "Four of us sounds great.",
+          "Well, we can’t really leave anyone out, can we?",
+          "Yes, just the two of them would be lovely.",
+        ],
+        2,
+        "The smaller group sounds good to you. You can say yes without expanding the guest list.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You like cooking and hate doing laundry. You’re dividing up chores.",
+        "Which jobs would you like to take?",
+        [
+          "I’d rather cook than do laundry, if that works for you.",
+          "Make me a list and I’ll take whatever’s left.",
+          "I’d happily take dinner most nights if you could take the washing.",
+        ],
+        2,
+        "If you’d rather cook, say so before you start dividing up the work.",
+        "speech",
+      ),
+      turn(
+        "",
+        "I hate laundry too. Could we split it?",
+        [
+          "Sure. How about we take turns each week?",
+          "Never mind, I’ll do it. It’s easier that way.",
+          "How about we leave that one and see who gets to it first?",
+        ],
+        -1,
+        "Taking turns shares a job neither of you likes. You don’t have to take it all on just to settle the question.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You miss the hugs you used to share after work.",
+        "Is there anything you’d like us to do more often?",
+        [
+          "I’d love a hug when we get home. I miss that.",
+          "I want you to do whatever comes naturally.",
+          "I don’t think I should have to tell you that sort of thing.",
+        ],
+        -1,
+        "A specific moment, like getting home from work, makes it easier to understand the affection you miss.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Do you mean every day?",
+        [
+          "When we both feel like it. I’d love one now if you’re up for it.",
+          "It won’t feel the same if I have to ask.",
+          "I’d love it most days, but there’s no pressure.",
+        ],
+        2,
+        "You can ask for more hugs while leaving both of you free to opt out on any given day.",
+        "speech",
+      ),
+    ],
+  ],
+  [
+    [
+      turn(
+        "You came home late and tried to be quiet. Your partner seems upset this morning.",
+        "You really weren’t thinking about me last night.",
+        [
+          "What did I do that bothered you?",
+          "I was trying so hard to be quiet. I don’t think that’s fair.",
+          "Were you already having trouble sleeping before I got in?",
+        ],
+        -1,
+        "You meant to be quiet. Asking what happened helps you understand what actually woke your partner.",
+        "speech",
+      ),
+      turn(
+        "",
+        "You turned on the bedroom light and woke me up.",
+        [
+          "I’m sorry. I’ll use the hall light next time.",
+          "I only had it on for a second.",
+          "I didn’t realize the light woke you. I’ll get ready in the bathroom next time.",
+        ],
+        2,
+        "The light woke them up. A small change to where you get ready can solve that.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Your partner seemed fine at lunch with friends. On the way home, they turn quiet.",
+        "You embarrassed me back there.",
+        [
+          "Was there something I said at lunch?",
+          "Everyone seemed to be having a good time.",
+          "Can you tell me what embarrassed you? I didn’t pick up on it.",
+        ],
+        2,
+        "Laughter doesn’t tell you how everyone felt. Find out which moment bothered your partner.",
+        "speech",
+      ),
+      turn(
+        "",
+        "That joke about my job really stung.",
+        [
+          "I’m sorry. I’ll leave your work out of my jokes.",
+          "I thought we’d both laughed about that before.",
+          "I can tell everyone I didn’t really mean it if that helps.",
+        ],
+        -1,
+        "Acknowledge the hurt and say what you’ll change before trying to explain the joke.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’ve been juggling work and family commitments.",
+        "Even when you’re here, it feels like you’re somewhere else.",
+        [
+          "When did you feel that way today?",
+          "I’ve been here all day. What else can I do?",
+          "I’ve had a lot on my mind. Have you noticed how busy work’s been?",
+        ],
+        -1,
+        "Ask for a moment they have in mind. You can talk about your workload once you understand what they missed.",
+        "speech",
+      ),
+      turn(
+        "",
+        "At the game you were on your phone the whole time.",
+        [
+          "I was answering emails. I’ll put my phone away next time.",
+          "I saw both goals, though.",
+          "You’re right. I missed part of the game. Next time I’ll leave my phone in my bag.",
+        ],
+        2,
+        "Showing up mattered. So did giving the game your attention.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You planned a trip as a surprise. Your partner is frustrated.",
+        "You always make these decisions without me.",
+        [
+          "Which part did you want us to decide together?",
+          "I was trying to take something off your plate.",
+          "I thought you hated having to make all the decisions.",
+        ],
+        -1,
+        "The surprise may have been well meant. Ask which part your partner wanted a say in.",
+        "speech",
+      ),
+      turn(
+        "",
+        "You booked the flights before I knew the dates.",
+        [
+          "You’re right. I should’ve checked. Let’s see if we can change them.",
+          "The fare was only available for an hour.",
+          "I didn’t check the dates. Can we look at them together now?",
+        ],
+        2,
+        "Checking the dates together addresses the decision that got made without them.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’ve missed a few commitments lately and aren’t sure which one your partner means.",
+        "I can’t count on you lately.",
+        [
+          "What did I miss this time?",
+          "I’ve done everything you asked this week.",
+          "Can you give me an example? I want to understand.",
+        ],
+        2,
+        "You need to know which commitment they mean before you can do anything about it.",
+        "speech",
+      ),
+      turn(
+        "",
+        "You forgot you were picking me up yesterday.",
+        [
+          "You’re right. I’m sorry I left you waiting. I’ll set a reminder.",
+          "That only happened once.",
+          "I was juggling three things yesterday and completely lost track of time.",
+        ],
+        -1,
+        "You left someone waiting. An apology and a reminder for next time address both the hurt and the mistake.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You share a home and have different ideas about privacy.",
+        "Sometimes it feels like nothing is mine anymore.",
+        [
+          "Can you tell me what happened?",
+          "I thought we were comfortable sharing everything.",
+          "Are you saying we should divide everything up now?",
+        ],
+        -1,
+        "Sharing a home means different things to different people. Ask what felt private to your partner.",
+        "speech",
+      ),
+      turn(
+        "",
+        "You opened a letter addressed to me.",
+        [
+          "I’m sorry. I’ll leave your mail for you to open.",
+          "I thought it was just another bill.",
+          "I didn’t check the name. I’ll make sure it’s mine before I open anything.",
+        ],
+        2,
+        "Even an ordinary bill can be private. Checking the name is a simple way to avoid a repeat.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Your partner seems hurt after telling you about a hard day.",
+        "I feel like you brushed me off.",
+        [
+          "What did I say that made you feel that way?",
+          "I was trying to make you feel better.",
+          "Was there a point where you felt I wasn’t listening?",
+        ],
+        2,
+        "Ask which words hurt. You can find out how they came across before explaining what you meant.",
+        "speech",
+      ),
+      turn(
+        "",
+        "You said it was no big deal.",
+        [
+          "I’m sorry. I can see how that sounded. Want to tell me more?",
+          "I meant it probably won’t matter in a week.",
+          "I think you took that a little differently than I meant it.",
+        ],
+        -1,
+        "Acknowledging the impact gives your partner room to finish the story.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’re going over the monthly bank statement.",
+        "I feel like you don’t think before you spend.",
+        [
+          "Which purchase are you worried about?",
+          "We both spend money on things we enjoy.",
+          "We’ve both had an expensive month, haven’t we?",
+        ],
+        -1,
+        "One purchase is easier to discuss than a judgment about your spending habits.",
+        "speech",
+      ),
+      turn(
+        "",
+        "That TV cost more than we agreed.",
+        [
+          "It did. Let’s see what that means for the rest of the month.",
+          "You’ve been using it as much as I have.",
+          "You’re right about the price. Can we look at whether to return it?",
+        ],
+        2,
+        "You’d agreed on a limit. Looking at the cost together helps you decide what to do next.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’re quiet around new people. Your partner has noticed.",
+        "You seem so cold around my friends.",
+        [
+          "What do I do that comes across that way?",
+          "I don’t think they’ve made much effort with me either.",
+          "Why haven’t they said anything to me if it’s that obvious?",
+        ],
+        -1,
+        "Ask what your partner noticed. You might be able to change one small thing without pretending to be outgoing.",
+        "speech",
+      ),
+      turn(
+        "",
+        "You barely said hello to Jo tonight.",
+        [
+          "I was nervous. I’ll make a point of saying hi next time.",
+          "Jo could’ve come over to me too.",
+          "I didn’t realize how that came across. I’ll make time to talk to Jo next time.",
+        ],
+        2,
+        "A simple greeting gives Jo a warmer welcome, even if you’re nervous.",
+        "speech",
+      ),
+    ],
+  ],
+  [
+    [
+      turn(
+        "Your partner worries about your long drive. You don’t want to share your location all day.",
+        "Could you leave location sharing on all day so I know you’re okay?",
+        [
+          "I’d rather text you when I get there.",
+          "Okay, as long as you leave yours on too.",
+          "I could turn it on for the drive there if you promise not to keep checking.",
+        ],
+        -1,
+        "A check-in when you arrive can address the worry while keeping your location private.",
+        "speech",
+      ),
+      turn(
+        "",
+        "What if you’re running late?",
+        [
+          "I’ll pull over somewhere safe and text you.",
+          "Maybe I’ll just leave the tracker on to save us both the trouble.",
+          "If I’m delayed, I’ll call when I’ve stopped somewhere safe.",
+        ],
+        2,
+        "Make the check-in safe. You can wait until you’re parked before you call or text.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Your partner sees you writing in a notebook you keep private.",
+        "Can I see what you wrote?",
+        [
+          "I’d like to keep my journal private. I’m happy to talk, though.",
+          "I can show you the last page if that’s all you read.",
+          "What part do you want to see?",
+        ],
+        -1,
+        "Offering to talk lets you share what you choose while keeping your journal private.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Is it about us?",
+        [
+          "Some of it is. I’d rather tell you in my own words.",
+          "Here, you might as well read the whole thing.",
+          "I’d rather keep the writing private, but we can talk about us.",
+        ],
+        2,
+        "You decide how much to say about what you wrote. You don’t need to hand over the pages.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Your partner needs concert tickets that were emailed to you.",
+        "Can you give me your email password so I can find the tickets?",
+        [
+          "I’ll send you the tickets. I keep my password private.",
+          "You can use it this time and I’ll change it later.",
+          "I’ll keep my login to myself and send you a copy of the tickets.",
+        ],
+        2,
+        "Your partner needs the tickets. You can send those without sharing access to your inbox.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Can you send them now? I’m nearly at the door.",
+        [
+          "Yes, I’m forwarding them now.",
+          "It’s quicker if I give you the login after all.",
+          "I’ll just leave the inbox open for you this time.",
+        ],
+        -1,
+        "Forwarding the tickets solves the immediate problem without changing your decision about your password.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Your next therapy appointment is a video call from home.",
+        "Could I sit in on your session today?",
+        [
+          "I’d like to do this one on my own.",
+          "You can stay if you promise not to say anything.",
+          "You could listen to the first ten minutes if it’d make you feel better.",
+        ],
+        -1,
+        "It’s reasonable to want a private appointment. Let your partner know that before the call starts.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Are you going to talk about me?",
+        [
+          "I might talk about us. I’ll share what I’m ready to afterward.",
+          "I’ll give you a full rundown when I’m done.",
+          "I’d like to keep the conversation private. We could talk about how things are going afterward.",
+        ],
+        2,
+        "You get to decide afterward what you feel comfortable sharing.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’re out with friends. Your partner asks for a photo to check who’s there.",
+        "Send me a picture so I know who you’re with.",
+        [
+          "I’m happy to tell you who’s here. I’m not sending a photo as proof.",
+          "I’ll send one now, but please don’t ask me again.",
+          "I can send one if you’ll promise this is the last time.",
+        ],
+        -1,
+        "You can tell someone who’s there without agreeing to send proof every time you go out.",
+        "speech",
+      ),
+      turn(
+        "",
+        "If you’re with your friends, what’s the problem?",
+        [
+          "I don’t want us getting into the habit of proving where we are.",
+          "I’ll get everyone in the photo so we can put this to rest.",
+          "I’m happy to talk about trust when I get home. I’m still not sending a photo.",
+        ],
+        2,
+        "Explain why you’d rather talk about trust. Sending another photo won’t settle that bigger question.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Friends have shared personal news in a group chat.",
+        "Can I scroll through the chat to see what’s happening tonight?",
+        [
+          "I’ll check the plans for you. There’s some private stuff in there.",
+          "Okay, just don’t scroll up too far.",
+          "I’ll hide the personal messages before I hand you my phone.",
+        ],
+        -1,
+        "Other people’s messages are in the chat too. You can pass along the plans without exposing those messages.",
+        "speech",
+      ),
+      turn(
+        "",
+        "I only need the address for dinner.",
+        [
+          "I’ll send you the address now.",
+          "Here, I’ll leave it open to the right message.",
+          "I can copy the dinner details into a message for you.",
+        ],
+        2,
+        "Sharing the address answers the actual request.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Your partner is heading to the store. You want to help pay and keep your bank details private.",
+        "Can I take your card? What’s the PIN?",
+        [
+          "I don’t share my PIN. I can send you the money instead.",
+          "I’ll give you the code, but please don’t save it.",
+          "I’ll write it down if you get rid of the note afterward.",
+        ],
+        -1,
+        "A transfer lets you help with the groceries while keeping your PIN private.",
+        "speech",
+      ),
+      turn(
+        "",
+        "How much can you send for groceries?",
+        [
+          "I can send fifty now. Will that cover it?",
+          "Just take the card. We can work it out later.",
+          "What’s the total? I’ll transfer my share directly.",
+        ],
+        2,
+        "A specific amount or a question about the total helps you work out what to send.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Your partner is worried you’re talking to an ex. You don’t want your calls inspected.",
+        "Can I look through your call history?",
+        [
+          "I’d rather talk about what’s worrying you.",
+          "I can show you this week’s calls, if that’ll settle it.",
+          "You can check my recent calls if I get to look at yours too.",
+        ],
+        -1,
+        "You can ask what’s worrying your partner without offering your call history for inspection.",
+        "speech",
+      ),
+      turn(
+        "",
+        "I’m worried you’re talking to your ex again.",
+        [
+          "Let’s talk about what contact we’re both comfortable with.",
+          "If I show you mine, can I check yours?",
+          "I’m happy to talk about my ex. My phone records are private.",
+        ],
+        2,
+        "Talk about contact with your ex directly. Checking each other’s phones can turn into an ongoing demand.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You suspect your phone is being monitored. You’re worried about retaliation.",
+        "I put a tracker on your phone. You’ll regret it if you touch it.",
+        [
+          "Use a safer device to contact someone you trust when you can.",
+          "Use the monitored phone to send a detailed plan for leaving.",
+          "Change the tracking settings immediately, without considering how your partner might react.",
+        ],
+        -1,
+        "If a phone might be monitored, changing settings or sending plans from it could alert the person tracking you. Seek support from a safer device if possible.",
+        "action",
+      ),
+      turn(
+        "",
+        "Your partner starts following you to work.",
+        [
+          "Ask a local support service to help you plan how to stay safe.",
+          "Confront your partner about the tracking while you’re alone together.",
+          "If it’s safe, let someone at work know what’s happening and arrange support for the trip home.",
+        ],
+        2,
+        "Being followed can be dangerous. If you’re in immediate danger, contact local emergency services when safe. You don’t need to confront anyone first.",
+        "event",
+      ),
+    ],
+  ],
+  [
+    [
+      turn(
+        "You raised your voice when your partner interrupted you.",
+        "You snapped at me earlier. That hurt.",
+        [
+          "I did. I’m sorry I raised my voice.",
+          "I’m sorry, but I was in the middle of saying something.",
+          "I’m sorry it came across that way. I was pretty stressed.",
+        ],
+        -1,
+        "You raised your voice. You can apologize for that and talk about the interruption separately.",
+        "speech",
+      ),
+      turn(
+        "",
+        "How can we keep that from happening again?",
+        [
+          "I’ll take a breath and ask to finish what I was saying.",
+          "It won’t happen if you let me finish.",
+          "I’ll ask for a minute to cool down if I feel myself getting angry.",
+        ],
+        2,
+        "Choose a step you can take even if you get interrupted again.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You misread the time you were supposed to pick your partner up.",
+        "I was standing outside for half an hour.",
+        [
+          "I got the time wrong. I’m sorry I left you waiting.",
+          "I thought we said six. You could’ve called me sooner.",
+          "I mixed up the time. I should’ve double-checked before I left.",
+        ],
+        2,
+        "An apology for the wait addresses what happened before you get into the mix-up.",
+        "speech",
+      ),
+      turn(
+        "",
+        "How do we avoid another mix-up?",
+        [
+          "I’ll text you the pickup time so we can double-check it.",
+          "Maybe you should remind me before I leave next time.",
+          "You could send me your location when you get there so I remember.",
+        ],
+        -1,
+        "Confirming the time gives you both a chance to catch a mistake.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You repeated something your partner told you in confidence.",
+        "I can’t believe you told my sister about that.",
+        [
+          "I shouldn’t have told her. I’m sorry.",
+          "She asked me directly. I didn’t know what else to say.",
+          "I was trying to get her advice about how to help you.",
+        ],
+        -1,
+        "You decided to share the information, even if someone asked. Start by acknowledging that.",
+        "speech",
+      ),
+      turn(
+        "",
+        "What if she tells the rest of the family?",
+        [
+          "Would you like me to ask her to keep it between us?",
+          "I’ll tell her how upset you are so she knows it’s serious.",
+          "I’ll check with you before saying anything else to her. What would help?",
+        ],
+        2,
+        "Check what your partner wants before contacting their sister again.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You interrupted your partner twice while checking your phone.",
+        "Can I finish what I was saying?",
+        [
+          "Sorry, I cut you off. Go ahead.",
+          "I was just trying to get one quick thing in.",
+          "I was worried I’d forget my point if I waited.",
+        ],
+        -1,
+        "A short apology gives the conversation straight back to the person you interrupted.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Are you listening now?",
+        [
+          "Yes. I’m putting my phone away.",
+          "I can listen and read at the same time.",
+          "Yes. You were telling me what happened at work. What happened next?",
+        ],
+        2,
+        "Put the distraction aside or show where you left off. Then listen.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You dropped a mug that was a souvenir from your first trip together.",
+        "Is that our mug from Lisbon?",
+        [
+          "It is. I dropped it. I’m sorry.",
+          "It slipped out of my hand. The handle was too small anyway.",
+          "I broke it while I was washing up. I’m really sorry.",
+        ],
+        2,
+        "Acknowledge that you broke something with a memory attached to it.",
+        "speech",
+      ),
+      turn(
+        "",
+        "I loved that mug.",
+        [
+          "I did too. Want me to see if we can get it repaired?",
+          "I’m sure we can find another one just like it.",
+          "It was getting chipped anyway. Maybe it’s time for a new one.",
+        ],
+        -1,
+        "A replacement might not mean the same thing. Give your partner a chance to say what they’d like.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You forgot your anniversary. Your partner had set the evening aside.",
+        "Did you remember what day it was yesterday?",
+        [
+          "I forgot our anniversary. I’m sorry I let you down.",
+          "I’ve never been good with dates. You know that.",
+          "I was planning to do something once things got less hectic.",
+        ],
+        -1,
+        "Acknowledge the forgotten date before explaining why you missed it.",
+        "speech",
+      ),
+      turn(
+        "",
+        "It made me wonder if it matters to you.",
+        [
+          "It does. Could I plan a night for us this weekend?",
+          "You know how much we’ve had going on this week.",
+          "It matters to me. I’m going to put a reminder in my calendar now.",
+        ],
+        2,
+        "Your partner is asking whether the day matters. Say how you feel and suggest a way to show it.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You spent more than you’d both agreed to spend on furniture.",
+        "I thought we had a limit.",
+        [
+          "We did. I went over it without checking with you.",
+          "It was a sale. We saved money in the long run.",
+          "I thought the limit was more of a rough guide.",
+        ],
+        -1,
+        "A discount doesn’t change the limit you both agreed to. Acknowledge going over it.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Will we still have enough for rent?",
+        [
+          "I’ll return the extra chairs today so we can cover rent.",
+          "I’m sure we’ll figure it out by the end of the month.",
+          "Let’s check the balance now. I can take back what we can’t afford.",
+        ],
+        2,
+        "Rent is the immediate concern. Show how you’ll make sure it’s covered.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You made a joke about your partner’s body in front of friends.",
+        "I really didn’t like that comment about my body.",
+        [
+          "I’m sorry. That was hurtful.",
+          "I meant it as a compliment, honestly.",
+          "I shouldn’t have said that. I’m sorry I embarrassed you.",
+        ],
+        2,
+        "Your partner has told you the comment hurt. An apology can stand on its own.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Please don’t do that again.",
+        [
+          "I won’t. I’ll leave your body out of my jokes.",
+          "Okay, as long as you stop making jokes about me too.",
+          "I’ll be more careful about who’s around when we joke like that.",
+        ],
+        -1,
+        "You can agree to stop without making it conditional on your partner changing too.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You got home late on your night to put the kids to bed.",
+        "You said you’d handle bedtime tonight.",
+        [
+          "I did. I’m sorry I left it all to you.",
+          "I thought you’d be putting them to bed anyway.",
+          "I didn’t think you’d mind covering for me this once.",
+        ],
+        -1,
+        "You made a commitment. Acknowledge the extra work your partner had to do when you missed it.",
+        "speech",
+      ),
+      turn(
+        "",
+        "I needed a break tonight too.",
+        [
+          "Could I take bedtime tomorrow and Friday so you get some time off?",
+          "I’ll make sure I never have to work late again.",
+          "I can take over tomorrow evening. Would you like some time to yourself then?",
+        ],
+        2,
+        "Offer a specific evening off that you can realistically cover.",
+        "speech",
+      ),
+    ],
+  ],
+  [
+    [
+      turn(
+        "You’re at a friend’s party when your partner brings up splitting the rent.",
+        "Have you decided whether you can pay more next month?",
+        [
+          "Can we go through the numbers at home tonight? I’d like to keep this private.",
+          "Let’s ask the others how they split their rent.",
+          "We could step into the hallway for a second and settle it now.",
+        ],
+        -1,
+        "At home you’ll have privacy and time to check the numbers. Agree on when to do it.",
+        "speech",
+      ),
+      turn(
+        "",
+        "We’re home. Do you have time now?",
+        [
+          "Yes. Let’s see what we each have left after bills.",
+          "I thought we’d finally got past that.",
+          "Yes. Can we take twenty minutes to see what each of us can manage?",
+        ],
+        2,
+        "You’re home now. Follow through by asking to look at the numbers together.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Your partner is about to leave for an exam. The laundry has been piling up.",
+        "Do we really have to talk about laundry right now?",
+        [
+          "You’re right, this can wait. Can we talk at six?",
+          "It’ll only take a minute. You’re hard to catch these days.",
+          "I promise I won’t take long if you can answer one question.",
+        ],
+        -1,
+        "An exam is about to start. A time afterward lets your partner focus on one thing at a time.",
+        "speech",
+      ),
+      turn(
+        "",
+        "I’m done with the exam. What did you want to work out?",
+        [
+          "Can we decide who’s doing laundry this week?",
+          "I’ve been waiting all day. I’ve already done it myself.",
+          "I’d like to figure out a laundry schedule. Is now still okay?",
+        ],
+        2,
+        "Now that the exam is over, return to the job you wanted to divide up.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Your partner is driving through heavy traffic. You’re starting to argue.",
+        "Can we talk about this when I’m not driving?",
+        [
+          "Of course. Let’s wait until we’ve parked.",
+          "Sure, just let me finish this one point.",
+          "You’re right. Let’s talk when we’re out of the car.",
+        ],
+        2,
+        "A driver needs to concentrate. Leave the whole discussion until the car is parked.",
+        "speech",
+      ),
+      turn(
+        "",
+        "We’re here. Do you still want to talk?",
+        [
+          "Yes. Have we got ten minutes before we go in?",
+          "I’d like to get through everything before we go inside.",
+          "I’ll just run through my side before you get out.",
+        ],
+        -1,
+        "Parking removes the distraction. Check you both have time before starting again.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You want to discuss moving. Your partner just came home from a night shift.",
+        "I can barely keep my eyes open.",
+        [
+          "Go get some sleep. Can we talk about the move this afternoon?",
+          "I’ll be quick. I just need to know if we’re moving.",
+          "I was hoping to get your first reaction before you sleep.",
+        ],
+        -1,
+        "Sleep makes a big decision easier to discuss. Give the conversation a time after the shift.",
+        "speech",
+      ),
+      turn(
+        "",
+        "I’m up. Have you heard back about the apartment?",
+        [
+          "Yes. Do you have a few minutes to go through the offer?",
+          "I didn’t want to wake you, so I went ahead and accepted.",
+          "I have. Should we go over it now or after you’ve eaten?",
+        ],
+        2,
+        "Your partner’s awake. Check they’re ready before you make a decision together.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’re disagreeing about school fees in the kitchen.",
+        "The kids can hear us from the next room.",
+        [
+          "Let’s come back to this after they’re asleep.",
+          "I’ll keep my voice down. We’re nearly done.",
+          "They probably can’t hear the details if we stay in here.",
+        ],
+        -1,
+        "Waiting until the kids are asleep gives you both more privacy.",
+        "speech",
+      ),
+      turn(
+        "",
+        "They’re asleep now. Do you still want to talk?",
+        [
+          "Yes. Can we sit down and look at the fees together?",
+          "I’m glad it’s finally quiet. Maybe we should just forget it.",
+          "Yes, let’s take a few minutes now while it’s quiet.",
+        ],
+        2,
+        "You agreed to come back to this. Checking in helps keep a pause from turning into avoidance.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You need a decision on a wedding invitation by tonight.",
+        "My meeting starts in two minutes. Can this wait?",
+        [
+          "Yes. Can we decide over lunch?",
+          "Can you just give me a quick yes or no first?",
+          "Could you think about it during the meeting and text me?",
+        ],
+        -1,
+        "You have until tonight. Agree on a time that gives you both a chance to think.",
+        "speech",
+      ),
+      turn(
+        "",
+        "My meeting’s running late. I’ll miss lunch.",
+        [
+          "Could we talk at four? We need to reply by tonight.",
+          "I’ll assume we’re both going unless you tell me otherwise.",
+          "What time can we talk before the deadline tonight?",
+        ],
+        2,
+        "A new meeting time changes the plan. Suggest another time before the deadline.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’re both angry and keep talking over each other.",
+        "I’m too worked up to think straight.",
+        [
+          "Me too. Let’s take a break and come back at seven.",
+          "I’d rather get it all out now while we’re being honest.",
+          "Let’s both take a walk and check in again in half an hour.",
+        ],
+        2,
+        "When both of you are angry, a short break with a return time can help you listen.",
+        "speech",
+      ),
+      turn(
+        "",
+        "It’s seven and I’m still shaking.",
+        [
+          "Do you need another twenty minutes? I can wait.",
+          "We said seven. We should stick to it.",
+          "We should at least try to get through the main issue now.",
+        ],
+        -1,
+        "The first break didn’t last long enough. You can agree on more time without dropping the conversation.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’ve brought up your sex life at a busy restaurant.",
+        "I’d rather not talk about this with people sitting so close.",
+        [
+          "Let’s find some time at home this weekend.",
+          "We can talk quietly. Nobody’s paying attention.",
+          "We can move to that table in the corner if you’d prefer.",
+        ],
+        -1,
+        "Your partner asked for privacy. A quieter corner may still feel too public.",
+        "speech",
+      ),
+      turn(
+        "",
+        "How about Sunday afternoon?",
+        [
+          "Yes. We’ll have the place to ourselves then.",
+          "I’d rather finish this while we’ve got a night out.",
+          "Sunday works. Let’s make sure we won’t be interrupted.",
+        ],
+        2,
+        "A specific time at home respects their request and gives the subject space.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’ve both had a few drinks and started talking about a major purchase.",
+        "Should we really be deciding this after a few drinks?",
+        [
+          "Let’s look at it over breakfast tomorrow.",
+          "We’ve already talked it through. Let’s just go ahead.",
+          "It’s only a deposit. We can work out the rest tomorrow.",
+        ],
+        -1,
+        "A purchase can wait until you’re both clearheaded. Even a deposit can be a commitment.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Morning. Still want to buy it?",
+        [
+          "Let’s check the price against our budget first.",
+          "You sounded pretty sure last night. I figured we were settled.",
+          "I’d like to check how we’d pay for it before I decide.",
+        ],
+        2,
+        "Check that you both still want the purchase before spending anything.",
+        "speech",
+      ),
+    ],
+  ],
+  [
+    [
+      turn(
+        "You’re cooking dinner. The trash needs to go out before pickup.",
+        "What can I do to help tonight?",
+        [
+          "Could you take the trash out before we eat?",
+          "I just wish I didn’t have to keep track of everything.",
+          "I’d like us to talk about why the trash is always full when I start dinner.",
+        ],
+        -1,
+        "You need one job done before pickup. Asking for it directly makes it easier to help.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Anything else before I sit down?",
+        [
+          "That’s it for tonight, thanks.",
+          "Well, it’d be nice if you noticed a few other things too.",
+          "No, just the trash. Thanks for asking.",
+        ],
+        2,
+        "You got the help you needed. Save the bigger conversation about chores for another time.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Your partner joked about your pay in front of friends. You want that kept private.",
+        "You went quiet at lunch. What happened?",
+        [
+          "That joke about my salary hurt.",
+          "It was a lot of things. Lunch wasn’t much fun for me.",
+          "I didn’t like having my pay come up in front of everyone.",
+        ],
+        2,
+        "Naming the joke tells your partner which part of lunch hurt.",
+        "speech",
+      ),
+      turn(
+        "",
+        "What would you like me to do differently?",
+        [
+          "Please keep what I earn between us.",
+          "Just think a bit more about how your jokes come across.",
+          "It’s more about knowing what’s appropriate to bring up over lunch.",
+        ],
+        -1,
+        "Keeping your salary private is a clear request they can act on next time.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’ve agreed on a ride home from the train station. Your train arrives at six.",
+        "What time should I pick you up?",
+        [
+          "Six at the station, please.",
+          "The train’s due at six, but last time you were a little late.",
+          "I’m leaving here at five and the train usually takes around an hour.",
+        ],
+        -1,
+        "Give the time and place first. Last week’s delay is a separate conversation.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Which entrance should I use?",
+        [
+          "The south entrance by the café.",
+          "The same place I waited last time, remember?",
+          "I’ll meet you outside the café on the south side.",
+        ],
+        2,
+        "A landmark makes the meeting point clear without bringing up an old mistake.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Bedtime keeps getting later. You want to agree on one change tonight.",
+        "What do you want us to figure out first?",
+        [
+          "I’d like us to agree on a bedtime for the kids.",
+          "I think we need to rethink our entire evening routine.",
+          "We’ve got quite a few things to get through before we tackle bedtime.",
+        ],
+        -1,
+        "A bedtime is one decision you can make tonight. You can sort out the rest of the routine later.",
+        "speech",
+      ),
+      turn(
+        "",
+        "What time were you thinking?",
+        [
+          "How about lights out at eight?",
+          "That depends on how long dinner and homework and baths take.",
+          "I’d start with eight and see how that goes this week.",
+        ],
+        2,
+        "A starting time gives you something to agree on or adjust.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’re checking that rent went through before the bank closes.",
+        "Why are you asking about bills right now?",
+        [
+          "I just want to check that the rent went through.",
+          "I’m thinking about all those late fees we had last year.",
+          "You know how much I worry when the bank’s about to close.",
+        ],
+        -1,
+        "You’re checking one payment. Say which one before getting into past worries.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Yes, I checked this morning. It went through.",
+        [
+          "Thanks, that’s what I needed to know.",
+          "While we’re at it, what happened with the phone bill last month?",
+          "I’d still like to talk about all those fees from last year.",
+        ],
+        -1,
+        "You have the answer you needed. A separate bill can wait.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’re about to join a work call and can hear music through the wall.",
+        "Is the music bothering you?",
+        [
+          "Could you turn it down for the next half hour? I’ve got a call.",
+          "It’s been pretty loud in here all afternoon.",
+          "I’m on a call soon. Could you use headphones until I’m done?",
+        ],
+        2,
+        "A clear request and a time limit help your partner know exactly what would help.",
+        "speech",
+      ),
+      turn(
+        "",
+        "How’s that? Can you hear your call now?",
+        [
+          "That’s perfect, thanks.",
+          "Yeah, but we need to talk about how often this happens.",
+          "Yes, though it would help if you checked my schedule every day.",
+        ],
+        -1,
+        "They’ve turned the music down. A quick thank you closes the loop.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Your partner is leaving work. You need them to pick up dinner on the way home.",
+        "Hey, I’ve only got a minute. What’s up?",
+        [
+          "Could you pick up dinner on your way home?",
+          "It’s been one of those days. I didn’t get to the store or start dinner.",
+          "I’m trying to decide whether there’s enough time to make dinner.",
+        ],
+        -1,
+        "Your partner only has a minute. Ask for the pickup while they still have time to stop.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Sure. What sounds good?",
+        [
+          "Soup from the place on the corner, please.",
+          "I was thinking about cooking, but now I’m not sure what I feel like.",
+          "Could you get two bowls of tomato soup?",
+        ],
+        2,
+        "Naming the meal makes it easy to place the order.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "After a hard day you need thirty minutes alone before dinner.",
+        "What would help right now?",
+        [
+          "I could use half an hour to myself.",
+          "There’s a lot going on. I’m just tired of everything.",
+          "Can I have thirty minutes to unwind before we eat?",
+        ],
+        2,
+        "Your partner asked how to help. A specific amount of time gives you a break and tells them when to expect you.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Do you still want to eat together after that?",
+        [
+          "Yes. Let’s eat at seven.",
+          "I don’t want you to think I’m avoiding you. It’s been such a long week.",
+          "I was hoping to have a little space, but there’s a whole backstory to that.",
+        ],
+        -1,
+        "A simple yes and a time answer the question.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You want your partner to knock before coming into your office.",
+        "What would you like me to do when the door’s closed?",
+        [
+          "Please knock and wait for me to answer.",
+          "I’d like you to take my work a little more seriously.",
+          "I’d just like to feel like the office is my own space.",
+        ],
+        -1,
+        "Knocking and waiting are actions your partner can take right away.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Even on weekends?",
+        [
+          "Yes, whenever the door’s closed.",
+          "Weekends are tricky. Sometimes I catch up on things then too.",
+          "Yes. If the door’s open, you can come straight in.",
+        ],
+        2,
+        "One rule for a closed door works even when your schedule changes.",
+        "speech",
+      ),
+    ],
+  ],
+  [
+    [
+      turn(
+        "You’ve both spent the evening scrolling on your phones.",
+        "We could use a break from screens.",
+        [
+          "Want to go for a walk by the river?",
+          "I’m up for whatever you come up with.",
+          "We should make a list of things we can do without our phones sometime.",
+        ],
+        -1,
+        "Suggest a shared activity you could start tonight. Leave room for another idea.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Looks like it’s pouring outside.",
+        [
+          "How about a game of cards instead?",
+          "Let me know if you think of something else.",
+          "I’ll get the cards. Fancy a game?",
+        ],
+        2,
+        "The weather changed. A simple indoor option keeps the idea of time together alive.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’ve both missed appointments this month.",
+        "How do we keep losing track of these dates?",
+        [
+          "Would a shared calendar help? I can set one up.",
+          "Maybe you could remind me the night before.",
+          "I thought you were going to put reminders on your phone.",
+        ],
+        -1,
+        "Offering to set up the calendar shares the work of remembering appointments.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Could we keep it just for family plans?",
+        [
+          "Sure. We can leave our work calendars out of it.",
+          "It’ll be easier if I put everything on there.",
+          "Of course. Which family dates should I add first?",
+        ],
+        2,
+        "Agreeing what goes on the calendar makes it more useful to both of you.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You both miss seeing friends on weekends.",
+        "When did we last see Sam?",
+        [
+          "It’s been a while. Should I invite Sam for lunch Saturday?",
+          "We should do something about that sometime.",
+          "I miss Sam too. Want me to set up a lunch?",
+        ],
+        2,
+        "Offering to invite someone turns a wish to see friends into a plan.",
+        "speech",
+      ),
+      turn(
+        "",
+        "I think Sam’s away this weekend.",
+        [
+          "Want me to check about next weekend instead?",
+          "Well, let me know when everyone’s free.",
+          "I’ll just pick next Saturday and tell everyone to save the date.",
+        ],
+        -1,
+        "You can keep organizing without deciding the next date for everyone.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "There’s a pile of dishes after dinner and you both want to relax.",
+        "The kitchen’s a mess. Where do we start?",
+        [
+          "I’ll clear the counters. Could you load the dishwasher?",
+          "Tell me what needs doing and I’ll do it.",
+          "I can lend a hand if you figure out where to start.",
+        ],
+        -1,
+        "Starting with one job yourself makes the request to split the work clear.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Can I sit down for ten minutes first?",
+        [
+          "Sure. I’ll get started on the counters.",
+          "I’d rather we got it all done right now.",
+          "Sure. I’ll do the counters and leave the dishes for you.",
+        ],
+        2,
+        "You can get started and still give your partner the break they asked for.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Your partner has been doing all the trip planning lately.",
+        "I’d love to get away for a weekend.",
+        [
+          "I can find a couple of places in our price range. Sound good?",
+          "Send me a few links and I’ll tell you which I like.",
+          "Where should we go? If you find somewhere nice, I’ll drive.",
+        ],
+        -1,
+        "Finding options takes on part of the planning while leaving the decision open.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Could we stay fairly close to home?",
+        [
+          "I’ll look for places within an hour’s drive.",
+          "I had somewhere in mind already. It’s only three hours away.",
+          "I’ll look at nearby places and send you a couple to choose from.",
+        ],
+        2,
+        "Use the distance your partner suggested to narrow down the options.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You haven’t had a night out together in months.",
+        "We could really use an evening without the kids.",
+        [
+          "Want me to see if the sitter’s free on Sunday?",
+          "I’m free whenever you can get a sitter.",
+          "How about dinner Friday? I can sort out childcare if you like.",
+        ],
+        2,
+        "Offering to check on childcare takes care of a real obstacle to going out.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Friday would be easier for me.",
+        [
+          "I’ll ask about Friday first and let you know.",
+          "I’ve already got a plan for Sunday, though.",
+          "I’d rather stick to the first idea since I suggested it.",
+        ],
+        -1,
+        "You can handle the arrangements and still ask which night works best.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You used to cook together every Friday.",
+        "I miss those evenings when we cooked together.",
+        [
+          "Want to make pizza this Friday? I’ll pick up the ingredients.",
+          "That was fun. Tell me what you need me to buy.",
+          "It’d be great if you could pick a recipe and get us started.",
+        ],
+        -1,
+        "A day, a meal and an offer to shop give you a plan you can adjust together.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Could we do tacos instead?",
+        [
+          "Sure. I’ll grab tortillas on the way home.",
+          "I thought you liked pizza. That’s what I was planning.",
+          "Tacos sound good. Would you like me to make the salsa?",
+        ],
+        2,
+        "The point was cooking together. You can change the menu and still help organize it.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "A leaking gutter needs fixing. Neither of you has called anyone yet.",
+        "We keep saying we’ll get it fixed and then we forget.",
+        [
+          "I can get two quotes this week. Would that help?",
+          "Can you find someone and send me their number?",
+          "I might book the first person who answers so it’s finally done.",
+        ],
+        -1,
+        "Getting quotes moves the repair along without committing either of you to a price.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Could we agree on a budget first?",
+        [
+          "Yes. What can we afford this month?",
+          "Let’s see what they charge after the work’s done.",
+          "I’ll ask for estimates and we can decide together before booking.",
+        ],
+        2,
+        "A limit before booking gives you both a say in what you spend.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’re looking for a new activity you can enjoy together.",
+        "I’d love to try something new with you.",
+        [
+          "How about a dance class? I can check the times.",
+          "I’ve already paid for a dance class for us on Friday.",
+          "Why don’t you choose the activity and I’ll let you know if I’m free?",
+        ],
+        -1,
+        "Suggest an activity before you spend money or commit your partner’s time.",
+        "speech",
+      ),
+      turn(
+        "",
+        "I’m not really into dancing.",
+        [
+          "How about pottery? We could try a one-off class.",
+          "You might like dancing if you gave it a chance.",
+          "What about trying a cooking class instead? I can look for one nearby.",
+        ],
+        2,
+        "Let the first idea go. A different invitation gives you both another chance to find something fun.",
+        "speech",
+      ),
+    ],
+  ],
+  [
+    [
+      turn(
+        "You lean in for a kiss. Your partner pulls back.",
+        "I’m not in the mood tonight.",
+        [
+          "Okay, thanks for telling me.",
+          "Did I do something wrong? You seemed interested earlier.",
+          "Okay. I’ll give you some space.",
+        ],
+        2,
+        "Accepting the answer without asking for reassurance lets your partner relax.",
+        "speech",
+      ),
+      turn(
+        "",
+        "I really just want to sleep.",
+        [
+          "Sleep well. I’ll turn the light off.",
+          "Can we talk through why you’re not in the mood first?",
+          "Maybe a cuddle would help you relax first?",
+        ],
+        -1,
+        "They’ve asked to sleep. Any bigger conversation about closeness can wait.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’re kissing and your partner puts a hand up.",
+        "Can we slow down a bit?",
+        [
+          "Of course. Let’s pause.",
+          "Can we keep going if I’m more gentle?",
+          "I thought you liked this last time. What’s different?",
+        ],
+        -1,
+        "Pause first. You can talk about what feels comfortable without continuing to touch.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Actually, I’d like to stop.",
+        [
+          "Okay. We’ll stop here.",
+          "Are you sure? I thought you were enjoying it.",
+          "Of course. We don’t need to go any further.",
+        ],
+        2,
+        "Once someone asks to stop, stop. Earlier interest doesn’t change that.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You want to kiss your partner and leave it at that tonight.",
+        "I’d really like to kiss you.",
+        [
+          "I’d like that too. Can we keep it to kissing tonight?",
+          "Sure, let’s see where it goes.",
+          "I don’t want you to think I’m leading you on. Maybe we shouldn’t kiss at all.",
+        ],
+        -1,
+        "Say what you want while making your limit clear.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Would you be up for anything else?",
+        [
+          "Just kissing for me tonight.",
+          "I don’t really want to, but I don’t want to spoil the evening.",
+          "I’d like to keep it to kissing. Is that okay with you?",
+        ],
+        2,
+        "You already know what you’re comfortable with. You can repeat it without giving a reason.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’re exhausted and don’t feel like having sex tonight.",
+        "You seem a little distracted. Are you okay?",
+        [
+          "I’m worn out. I’m not up for sex tonight.",
+          "I’m fine. Don’t worry about me.",
+          "I’m tired. I’d rather just get some sleep tonight.",
+        ],
+        2,
+        "Saying how tired you are helps your partner understand what you want tonight.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Was it something I did?",
+        [
+          "No, I’m just tired. I need some sleep.",
+          "No, it’s okay. I’ll try to get in the mood.",
+          "I could try if you’re really looking forward to it.",
+        ],
+        -1,
+        "Reassurance doesn’t require you to agree to sex.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’ve both been busy and you miss spending time together.",
+        "I miss feeling close to you.",
+        [
+          "Me too. Would you like a hug?",
+          "Then why haven’t you made time for us lately?",
+          "Maybe we should plan something big so we can fix this once and for all.",
+        ],
+        -1,
+        "A hug is an invitation. Give your partner space to say how they want to connect.",
+        "speech",
+      ),
+      turn(
+        "",
+        "I’d really just like to talk.",
+        [
+          "I’d like that. Let’s sit down together.",
+          "Can’t we cuddle while we talk? I’ve missed that.",
+          "I’d like to hear how you’ve been feeling. Let’s put our phones away.",
+        ],
+        2,
+        "Your partner wants to talk. Listening can be a way to feel close.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You agreed to try something new. Your partner now looks uncomfortable.",
+        "I’ve changed my mind. I don’t want to do this.",
+        [
+          "Okay, we’ll stop.",
+          "What if we try it for just a minute first?",
+          "Of course. We’ll leave it there.",
+        ],
+        2,
+        "Stop when your partner changes their mind, even if you both agreed earlier.",
+        "speech",
+      ),
+      turn(
+        "",
+        "I feel bad for changing my mind.",
+        [
+          "You don’t have to feel bad. You can always change your mind.",
+          "Maybe we can make up for it tomorrow.",
+          "I did get my hopes up, but I’ll get over it.",
+        ],
+        -1,
+        "Reassurance can make it easier for either of you to speak up next time.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’ve suggested something new in bed. Your partner hesitates.",
+        "I’m a bit nervous about that.",
+        [
+          "Let’s put it on hold. We don’t have to try it tonight.",
+          "I think you’ll enjoy it once we get going.",
+          "I can explain it again and see if that changes your mind.",
+        ],
+        -1,
+        "A pause gives your partner time to decide without pressure.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Could we talk about what we’re both okay with?",
+        [
+          "Of course. What would feel comfortable for you?",
+          "I’d rather just see how it feels in the moment.",
+          "Yes. I’d love to hear what you like and what’s off limits.",
+        ],
+        2,
+        "Talking about what feels comfortable lets both of you choose freely.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You want to cuddle and don’t want things to go further.",
+        "Could you hold me for a bit?",
+        [
+          "I’d love to. I just want to cuddle tonight.",
+          "Sure. We can work out the rest as we go.",
+          "I’d be happy to if you’re sure that’s all you want. I might change my mind though.",
+        ],
+        -1,
+        "You want to cuddle. Being clear about where you want to stop helps you both relax.",
+        "speech",
+      ),
+      turn(
+        "",
+        "That sounds good to me.",
+        [
+          "Come here. I’d like that too.",
+          "Are you sure you won’t be disappointed later?",
+          "I’m glad. Let’s get comfortable.",
+        ],
+        2,
+        "You’ve both agreed. You can enjoy being close without asking for extra reassurance.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You only want to have sex if you have protection.",
+        "Do you want to have sex tonight?",
+        [
+          "I’d like to. Do we have condoms?",
+          "I don’t want to spoil the moment by asking a bunch of questions.",
+          "I’d like to if we have protection. Can we check first?",
+        ],
+        2,
+        "Check that you have the protection you want before agreeing to sex.",
+        "speech",
+      ),
+      turn(
+        "",
+        "I think we’ve run out.",
+        [
+          "Then I’d like to wait.",
+          "Maybe just this once we could risk it.",
+          "We’ve already come this far. Maybe we’ll be okay.",
+        ],
+        -1,
+        "Waiting respects the choice you made about protection.",
+        "speech",
+      ),
+    ],
+  ],
+  [
+    [
+      turn(
+        "You can’t check your phone during a shift. Your partner sent several messages this morning.",
+        "If you cared, you’d find a minute to text me back.",
+        [
+          "I care about you. I can check my messages on my break.",
+          "I’ll try to sneak a look every time my phone buzzes.",
+          "I’ll put your messages on a different alert so I can check them sooner.",
+        ],
+        -1,
+        "Your work limits when you can reply. You can care and still be unavailable during a shift.",
+        "speech",
+      ),
+      turn(
+        "",
+        "What if it’s an emergency?",
+        [
+          "You can call the front desk if it’s urgent. I’ll send you the number.",
+          "Send a few messages in a row so I know it’s important.",
+          "For an emergency, call the office. I can’t count on seeing texts during a shift.",
+        ],
+        2,
+        "Give a specific way to reach you that works when you can’t check messages.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You forgot your turn to clean up after dinner.",
+        "Why do I always have to ask you to help?",
+        [
+          "I forgot tonight. I’ll get started now. Can we agree on who does what tomorrow?",
+          "I’ve done plenty this week that you haven’t noticed.",
+          "I missed my turn tonight. I’ll do the dishes now and put a reminder on my phone.",
+        ],
+        2,
+        "Own the missed cleanup and offer a way to share the work going forward.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Could you handle the dishes after dinner this week?",
+        [
+          "Yes. Would you take care of the counters?",
+          "I’ll just take care of everything so we don’t have to argue.",
+          "I can do them if you remind me each night.",
+        ],
+        -1,
+        "A clear agreement about who does what is easier to follow than another promise to help more.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’re planning a joint account and want to keep some personal savings too.",
+        "Why keep money separate unless you’re planning to leave?",
+        [
+          "I want us to share expenses and still have some money of our own.",
+          "I’ll move it all across if that’ll put your mind at ease.",
+          "How much would I have to put in the joint account to make you feel secure?",
+        ],
+        -1,
+        "You can want some independence and still contribute fairly to shared expenses.",
+        "speech",
+      ),
+      turn(
+        "",
+        "How will we make sure the bills get paid?",
+        [
+          "Let’s add them up and agree on what each of us puts in every month.",
+          "We can put in whatever’s left at the end of the month.",
+          "We could set up automatic payments for our shares of the bills.",
+        ],
+        2,
+        "Decide together what needs paying and how each person will contribute.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’ve visited your family twice this week. You want to spend Saturday with your partner.",
+        "It feels like your family always comes first.",
+        [
+          "I have been over there a lot this week. Can we plan some time together?",
+          "I’ll stop going over there if it’s going to cause problems.",
+          "I can start asking you before I make any plans with my family.",
+        ],
+        -1,
+        "Acknowledge how much time you’ve spent away and suggest time together without ranking the people you love.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Could we keep Saturday for just us?",
+        [
+          "I’d like that. I’ll let them know we’ve got plans.",
+          "I’ll check with my family before I promise anything.",
+          "Yes. I’d like a day together too. Shall we plan something?",
+        ],
+        2,
+        "Saturday works for you both. Make the plan you actually want.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You were late for a dinner reservation and didn’t call.",
+        "We lost our table because of you.",
+        [
+          "I’m sorry I was late. I should’ve called when I knew I was behind.",
+          "We could’ve lost the table anyway. They were packed.",
+          "The traffic was awful. I really couldn’t have got here any sooner.",
+        ],
+        -1,
+        "Start with your part. You missed the reservation and didn’t call.",
+        "speech",
+      ),
+      turn(
+        "",
+        "I just want to know when you’re going to be late.",
+        [
+          "I’ll text as soon as I know I’m running behind.",
+          "Maybe we should start booking later tables.",
+          "I’ll call ahead next time so you can decide whether to wait.",
+        ],
+        2,
+        "Timely notice lets the other person decide how to use their time.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Your partner wants to make all the decisions about renovating your home.",
+        "If you trust me, why can’t I just handle it?",
+        [
+          "I trust you. I’d like us both to have a say in the big decisions.",
+          "Okay, I’ll stay out of it. I don’t want you thinking I don’t trust you.",
+          "Maybe I should just approve everything first so there’s no confusion.",
+        ],
+        -1,
+        "You can trust someone’s judgment and still want a say in a shared project.",
+        "speech",
+      ),
+      turn(
+        "",
+        "Do we have to talk about every little purchase?",
+        [
+          "How about we agree on a spending limit and check in above that?",
+          "Maybe it’s easier if you just send me every receipt first.",
+          "No. Let’s pick which decisions matter to both of us and leave the rest to you.",
+        ],
+        2,
+        "Agreeing which decisions need both of you makes room for independence and shared responsibility.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "You’re frightened after an argument. Your partner warns you to keep it secret.",
+        "If you tell anyone about this, you’ll regret it.",
+        [
+          "Look for a safe way to reach someone you trust.",
+          "Rely on keeping it secret as your only plan for staying safe.",
+          "Tell your partner exactly who you plan to contact before asking for help.",
+        ],
+        -1,
+        "You don’t have to keep a threat secret. When safe, use a private way to contact a trusted person or support service.",
+        "action",
+      ),
+      turn(
+        "",
+        "Your partner blocks the door and won’t let you leave.",
+        [
+          "Contact local emergency services if you can do so safely.",
+          "Stay and try to convince them that blocking the door is unfair.",
+          "Wait for an apology before thinking about outside help.",
+        ],
+        -1,
+        "Being prevented from leaving can be dangerous. Prioritize immediate safety over settling the argument.",
+        "event",
+      ),
+    ],
+    [
+      turn(
+        "You’ve told your partner you’re tired and want to leave a party at ten.",
+        "You’re no fun anymore. You always leave early.",
+        [
+          "I’m tired and I’m heading home at ten. You’re welcome to stay.",
+          "I can stay another hour if it’ll make you happy.",
+          "I’ve had a good time. I’m leaving at ten so I can get some sleep.",
+        ],
+        2,
+        "You don’t have to defend how much fun you are. Say when you’re leaving.",
+        "speech",
+      ),
+      turn(
+        "",
+        "How am I supposed to get home?",
+        [
+          "Want a ride with me at ten, or do you want to arrange a ride for later?",
+          "I’ll wait in the car until you’re ready.",
+          "I guess I can come back later to pick you up, even if I’m exhausted.",
+        ],
+        -1,
+        "Offering a ride at ten gives your partner a choice without making a promise to drive while exhausted.",
+        "speech",
+      ),
+    ],
+    [
+      turn(
+        "Your partner helped pay for a car repair last month. Now they want you to cancel a trip to help them move.",
+        "After everything I’ve done for you, I think you owe me this.",
+        [
+          "I appreciate the help with the car. I’m keeping my trip, but I could help pack on Thursday.",
+          "I guess I should cancel. You did help with the car.",
+          "I’d like to keep my plans, but I can’t really say no after what you did.",
+        ],
+        -1,
+        "Appreciation for past help doesn’t automatically commit you to canceling your trip.",
+        "speech",
+      ),
+      turn(
+        "",
+        "How do we make sure we’re both pulling our weight?",
+        [
+          "Let’s talk about what we each need before we agree to a favor.",
+          "We could keep a list so we know whose turn it is.",
+          "Let’s agree on what each of us can do for the move without bringing the car into it.",
+        ],
+        2,
+        "Talk about what each of you can freely offer. A running tally can turn favors into obligations neither person agreed to.",
+        "speech",
+      ),
+    ],
+  ],
+];
