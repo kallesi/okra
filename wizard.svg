@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 230">
+<defs>
+<linearGradient id="hat" x2=".8" y2="1"><stop stop-color="#dfbcff"/><stop offset=".43" stop-color="#9462f5"/><stop offset="1" stop-color="#4726a2"/></linearGradient>
+<linearGradient id="robe" x2=".2" y2="1"><stop stop-color="#946afe"/><stop offset="1" stop-color="#412487"/></linearGradient>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff5a2"/><stop offset="1" stop-color="#ff9d38"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#7effe2"/><stop offset="1" stop-color="#37ffdc" stop-opacity="0"/></radialGradient>
+<path id="star" d="M0-12Q2-2 9 0Q2 2 0 12Q-2 2-9 0Q-2-2 0-12" fill="#ffef93"/>
+</defs>
+<ellipse cx="106" cy="215" rx="63" ry="7" fill="#171034" opacity=".55"/>
+<g stroke="#201342" stroke-width="4" stroke-linejoin="round">
+<path fill="#34204e" d="M68 184q-27 21 5 19l17-18m32-2q18 33 32 10l-17-21"/>
+<path fill="url(#robe)" d="M80 111Q66 165 38 183q53 30 126-3-19-9-33-71Z"/>
+<path fill="#b187ff" stroke="none" d="M80 148q-7 25-26 39l19 2zm43 4 7 32 16-4z"/>
+<path fill="url(#hat)" d="M75 124q-22 0-42 28 9 14 26 15l24-25m43-22q16-2 44 14l-8 26-31-13"/>
+<path fill="#a16b41" d="M163 199l11-102 8 1-12 103z"/>
+<path fill="url(#gold)" d="M164 95l26 2-7 12-14-2z"/>
+<circle cx="181" cy="78" r="37" fill="url(#glow)" stroke="none"/>
+<path fill="#47eec1" stroke="#baffee" stroke-width="3" d="M182 55l13 17-11 24-11-1-6-25z"/>
+<path fill="#fff" stroke="none" d="M182 55l-5 18-10-3zM177 73l7 23-11-1z"/>
+<path fill="#402356" d="M169 131c22-3 15 24-3 20-14-3-9-19 3-20M42 144c-10-16-26-2-16 11 8 12 27 3 16-11"/>
+<path fill="#6a45d6" d="M55 92q-7 48 46 54 50-9 43-59Z"/>
+<path fill="#17112f" d="M61 91q-12 38 39 40 39-2 35-45Z"/>
+<path fill="#3ecba5" d="M60 121q40 20 80-4-1 24-40 31-31-2-40-27Z"/>
+<path fill="#95ffe0" stroke="none" d="M65 125q32 16 70-3-24 23-70 3"/>
+<circle cx="102" cy="144" r="10" fill="url(#gold)"/><circle cx="102" cy="144" r="5" fill="#50edb0" stroke-width="1.5"/>
+<path fill="url(#hat)" d="M17 101Q15 90 55 74Q73 9 147 11Q167 13 151 23Q128 36 142 65Q204 76 157 91Q26 118 17 101Z"/>
+<path fill="url(#gold)" d="M55 75l7-17q39-15 76-10l4 17q-45-4-87 10Z"/>
+<path fill="#d9b8ff" stroke="none" d="M23 99q39-30 131-28-81 4-131 28M68 53q21-39 77-39-45 8-77 39"/>
+</g>
+<g fill="#89ffdb"><ellipse cx="82" cy="111" rx="5" ry="9"/><ellipse cx="114" cy="108" rx="5" ry="9"/></g>
+<use href="#star" x="108" y="34"/><use href="#star" x="41" y="46"/><use href="#star" x="201" y="113"/><use href="#star" x="19" y="184"/><use href="#star" x="191" y="29"/>
+</svg>
