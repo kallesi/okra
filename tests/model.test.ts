@@ -19,7 +19,7 @@ import { teaching } from "../src/teaching.ts";
 test("all rounds are playable and practice rotates before repeating", () => {
   let s = fresh(),
     count = 0;
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i < 30; i++) {
     s = complete(s, { mode: "lesson", i, j: 0 });
     for (const j of [2, 3, 4, 5, 6, 7, 8, 9, 1, 0].filter(
       (j) => j < exerciseCount(i),
@@ -52,12 +52,12 @@ test("all rounds are playable and practice rotates before repeating", () => {
     assert.equal(results(s, i).length, 2 * exerciseCount(i));
     assert.equal(nextDrill(s, i), 2);
   }
-  assert.equal(count, 330);
-  assert.equal(s.done, 20);
+  assert.equal(count, 390);
+  assert.equal(s.done, 30);
   assert.deepEqual(validate(JSON.parse(JSON.stringify(s))), s);
 });
 test("reading in any order, rehearsing and scoring first quiz attempts", () => {
-  assert.equal(teaching.length, 20);
+  assert.equal(teaching.length, 30);
   for (const page of teaching)
     for (const text of Object.values(page)) assert.ok(text.trim());
   const game: Game = { mode: "lesson", i: 8, j: 0 };
@@ -91,7 +91,7 @@ test("version 1 backup compatibility and rejection of invalid progress", async (
   assert.deepEqual(await readBackup(file(1)), progress);
   await assert.rejects(readBackup(file(2)));
   assert.throws(() => validate({ ...progress, results: { "0-0-0": "false" } }));
-  assert.throws(() => validate({ ...progress, done: 21 }));
+  assert.throws(() => validate({ ...progress, done: 31 }));
 });
 
 test("start with any manipulation lesson and keep progress", () => {
@@ -99,5 +99,5 @@ test("start with any manipulation lesson and keep progress", () => {
   assert.deepEqual(studied(validate(s)), [17]);
   assert.equal(nextLesson(s, 17), 18);
   assert.throws(() => validate({ ...s, seen: { "17-3": 1 } }));
-  assert.throws(() => validate({ ...s, results: { "20-1-0": true } }));
+  assert.throws(() => validate({ ...s, results: { "30-1-0": true } }));
 });

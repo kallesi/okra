@@ -386,4 +386,719 @@ export const tactics: Tactic[] = [
       ],
     ],
   },
+  {
+    title: "Triangulation",
+    summary: "Step out of a two-against-one argument.",
+    page: {
+      hook: "Who gets a vote?",
+      idea: "“Everyone agrees with me” can make you defend yourself to an invisible jury. Friends can offer advice. The pressure starts when their opinion is used to shut yours down.",
+      method:
+        "Ask what the person in front of you wants. Keep other people out of the role of referee.",
+      example: "Even your brother thinks you should sell the bike.",
+      reply: "What worries you about keeping it?",
+      why: "You can talk about cost or space without arguing about what your brother said.",
+      cue: "What’s your concern about ___?",
+      rehearse: "Your partner says the whole family thinks you work too much.",
+      check: "Can you ask what your partner misses without polling the family?",
+      takeaway: "Bring the conversation back to the two of you.",
+    },
+    practice: [
+      [
+        say(
+          "My friends all say we should move.",
+          "What do you like about moving?",
+          "Which friends said that?",
+          "My friends say we should stay.",
+          "Ask for a reason you can discuss.",
+          "You’re weighing up a longer commute.",
+        ),
+        say(
+          "They think we need more space.",
+          "Where do you feel cramped?",
+          "Have them pay the rent.",
+          "I guess they have a point. Let’s move.",
+          "Look for a concrete need.",
+        ),
+      ],
+      [
+        say(
+          "Your sister says you’re stingy too.",
+          "Which expense are you worried about?",
+          "I’ll call her right now.",
+          "Fine. I’ll cover everything.",
+          "Ask about the money rather than the label.",
+          "You’re splitting holiday costs.",
+        ),
+        say(
+          "She thinks you should pay for dinner.",
+          "What split seems fair to you?",
+          "She can set the budget then.",
+          "I’ll ask Dad what he thinks.",
+          "Negotiate with the person sharing the bill.",
+        ),
+      ],
+      [
+        say(
+          "Tell Sam I’m right about the party.",
+          "Please talk to Sam directly.",
+          "I’ll make Sam see sense.",
+          "I’ll tell Sam you’re wrong.",
+          "Decline the messenger role.",
+          "You’re being pulled into a family fight.",
+        ),
+        say(
+          "Whose side are you on?",
+          "I care about you both. I’ll sit this out.",
+          "Whoever asks first.",
+          "Yours, if you keep me out of it.",
+          "You can care without taking sides.",
+        ),
+      ],
+    ],
+  },
+  {
+    title: "Loaded questions",
+    summary: "Catch the assumption hidden in a question.",
+    page: {
+      hook: "Does either answer trap you?",
+      idea: "A question like “Why are you hiding things?” assumes you’re hiding something. Answer too quickly and you can end up accepting a claim you dispute.",
+      method:
+        "Correct the assumption in one sentence. Ask which specific event led to the question.",
+      example: "When will you stop putting work ahead of me?",
+      reply: "I care about our time. Is this about working late yesterday?",
+      why: "The two of you can discuss last night without deciding where everyone ranks.",
+      cue: "I see it differently. Is this about ___?",
+      rehearse:
+        "You took an hour to reply. Someone asks why you enjoy ignoring them.",
+      check:
+        "Can you explain the delay without accepting a motive you didn’t have?",
+      takeaway: "Check what the question assumes.",
+    },
+    practice: [
+      [
+        say(
+          "Why did you sneak out?",
+          "I left for a run. What worried you?",
+          "I won’t sneak out again.",
+          "Why are you spying on me?",
+          "Describe the ordinary event plainly.",
+          "You went running before sunrise.",
+        ),
+        say(
+          "Why keep it secret?",
+          "I thought you were asleep.",
+          "I’m just secretive, I guess.",
+          "Why do you need to know everything?",
+          "A short fact can clear up the misunderstanding.",
+        ),
+      ],
+      [
+        say(
+          "How long have you been wasting money?",
+          "Which purchase do you mean?",
+          "Just this month.",
+          "Less often than you.",
+          "Ask for a specific expense.",
+          "Your partner saw a large payment.",
+        ),
+        say(
+          "That huge charge on Monday.",
+          "That was our annual insurance.",
+          "Fine, I waste money.",
+          "You never read the bills.",
+          "Answer the specific concern once it’s clear.",
+        ),
+      ],
+      [
+        say(
+          "Why are you embarrassed by me?",
+          "I’m not. Is this about the photo?",
+          "I’ll post it to prove I’m not.",
+          "Why are you so needy?",
+          "Separate your privacy choice from their fear.",
+          "You declined to post a couple photo.",
+        ),
+        say(
+          "Why else would you hide us?",
+          "I keep my personal life offline.",
+          "Fine. I’ll post it now.",
+          "You’re imagining things.",
+          "State your reason without accepting the accusation.",
+        ),
+      ],
+    ],
+  },
+  {
+    title: "False urgency",
+    summary: "Check the clock before you commit.",
+    page: {
+      hook: "Who set the deadline?",
+      idea: "A rushed decision can keep you from reading the terms or asking for advice. Some deadlines are real. Check what actually changes if you wait.",
+      method:
+        "Ask for the deadline in writing. If the risk is big and you can’t verify it, let the offer go.",
+      example: "Transfer the deposit now or we lose the place.",
+      reply: "I’ll check with the rental office first.",
+      why: "An independent check gives you more than a countdown to base the decision on.",
+      cue: "Before I agree, I’ll check ___ with ___.",
+      rehearse:
+        "You’re told to sign a loan before the bank closes in ten minutes.",
+      check: "What would you need to know even if you had all day?",
+      takeaway: "A deadline leaves you the option to pass.",
+    },
+    practice: [
+      [
+        say(
+          "The deal ends in five minutes!",
+          "Where does it list the deadline?",
+          "Buy two before it ends.",
+          "I’ll read the terms afterward.",
+          "Check the source of the urgency.",
+          "A holiday package looks unusually cheap.",
+        ),
+        say(
+          "There’s no time to check.",
+          "I’m okay missing this deal.",
+          "Use my card then.",
+          "I’ll book and hope for a refund.",
+          "A discount can still cost more than passing.",
+        ),
+      ],
+      [
+        say(
+          "Say yes now. They need a head count.",
+          "When do they need a final number?",
+          "Sure, I’ll get out of work somehow.",
+          "Tell them yes and I’ll decide later.",
+          "Ask for the actual cutoff.",
+          "A wedding overlaps a possible work trip.",
+        ),
+        say(
+          "By Friday, apparently.",
+          "I’ll check work and reply Thursday.",
+          "Then why are you always rushing me?",
+          "I’ll just ignore it.",
+          "Use the available time and follow through.",
+        ),
+      ],
+      [
+        say(
+          "Just sign before the agent leaves.",
+          "I need the full contract first.",
+          "Show me where to sign.",
+          "Can you read me the highlights?",
+          "Read what you would be bound by.",
+          "Your name would go on a lease.",
+        ),
+        say(
+          "Someone else might get it.",
+          "Then we may have to keep looking.",
+          "I’ll sign if you promise it’s fine.",
+          "I’ll skip the last few pages.",
+          "Keep your standard even if the risk of missing out is real.",
+        ),
+      ],
+    ],
+  },
+  {
+    title: "Baiting",
+    summary: "Recognize a push for a reaction.",
+    page: {
+      hook: "That jab hit a nerve.",
+      idea: "A personal jab can draw you into an outburst. Suddenly the argument is about your reaction. You don’t need to know whether the jab was deliberate to take a pause.",
+      method:
+        "Notice the urge to hit back. Slow your voice. Return to the decision or leave the discussion if it keeps happening.",
+      example: "Go on, lose it like your dad.",
+      reply: "Leave my dad out of it. I’m taking a break.",
+      why: "You set a limit before the conversation becomes a contest over who can hurt whom.",
+      cue: "Leave ___ out of it. I’ll come back at ___.",
+      rehearse:
+        "During a talk about chores, someone mocks your last job interview.",
+      check: "Did you resist the urge to land a better insult?",
+      takeaway: "You get to choose your next sentence.",
+    },
+    practice: [
+      [
+        say(
+          "Too scared to disagree with me?",
+          "I disagree. Let’s look at the price.",
+          "I’ll show you scared.",
+          "Fine, buy it.",
+          "Address the purchase, not the dare.",
+          "You think a new car costs too much.",
+        ),
+        say(
+          "You’ve always been cheap.",
+          "I’m willing to discuss the numbers.",
+          "At least I have savings.",
+          "I’ll buy it just to prove you wrong.",
+          "Bring it back to the budget.",
+        ),
+      ],
+      [
+        say(
+          "Go on, yell. I know you want to.",
+          "I need a minute outside.",
+          "YOU want me to yell!",
+          "You haven’t seen angry yet.",
+          "Take a pause before your voice rises.",
+          "You feel your jaw tighten.",
+        ),
+        say(
+          "Running away again?",
+          "I’ll come back at eight.",
+          "Say that one more time.",
+          "Fine, I’ll stay and fight.",
+          "A return time keeps the break clear.",
+        ),
+      ],
+      [
+        say(
+          "Even your ex knew you’d mess up.",
+          "I missed the turn. Let’s reroute.",
+          "At least my ex could drive.",
+          "Read the map yourself then.",
+          "Own the mistake without taking the bait.",
+          "You’re navigating on a road trip.",
+        ),
+        say(
+          "Can’t take a joke?",
+          "Skip the digs. The next exit works.",
+          "I’ll make a joke about you next.",
+          "Sorry I’m so sensitive.",
+          "Name the limit and the next step.",
+        ),
+      ],
+    ],
+  },
+  {
+    title: "Minimizing",
+    summary: "Hold onto the impact of what happened.",
+    page: {
+      hook: "“It was only a joke.”",
+      idea: "Someone may mean no harm and still hurt you. Repeatedly dismissing the impact can wear you down until you stop asking for a change.",
+      method:
+        "Name the behavior and its effect. Ask for one change you could both recognize next time.",
+      example: "It was one little story. Nobody cared.",
+      reply: "I felt exposed. Please ask before sharing my medical news.",
+      why: "Your privacy request stands even if nobody else thought the story was a big deal.",
+      cue: "When you ___, I felt ___. Please ___.",
+      rehearse:
+        "A private nickname gets laughs at dinner. You’re told to lighten up.",
+      check: "What would you like them to do differently next time?",
+      takeaway: "You don’t need a vote on how it felt.",
+    },
+    practice: [
+      [
+        say(
+          "It was just ten minutes.",
+          "I missed my train. Please text next time.",
+          "You ruined my entire week.",
+          "I guess it didn’t matter.",
+          "Connect the delay to its effect.",
+          "Your ride arrived late.",
+        ),
+        say(
+          "You can catch another one.",
+          "Yes. I still need a heads-up.",
+          "Forget it, I’m overreacting.",
+          "Next time I’ll make you wait.",
+          "A solution today can coexist with a future request.",
+        ),
+      ],
+      [
+        say(
+          "Everyone laughed at the picture.",
+          "I felt embarrassed. Please take it down.",
+          "How many people liked it?",
+          "I’ll post yours next.",
+          "Ask for a specific repair.",
+          "A photo of you asleep was posted.",
+        ),
+        say(
+          "It’s barely been up an hour.",
+          "Please remove it now.",
+          "Okay, leave it till tomorrow.",
+          "I’ll embarrass you too.",
+          "Keep the request clear.",
+        ),
+      ],
+      [
+        say(
+          "It’s only a few dollars.",
+          "We need that for the bus home.",
+          "You’re terrible with money.",
+          "I’m silly for bringing it up.",
+          "Explain why a small amount matters.",
+          "You’re down to your last cash.",
+        ),
+        say(
+          "We’ll figure it out later.",
+          "Let’s set the fare aside now.",
+          "I’ll just walk home alone.",
+          "Fine, spend it all.",
+          "Protect the immediate need.",
+        ),
+      ],
+    ],
+  },
+  {
+    title: "Love bombing",
+    summary: "Keep your pace when affection comes fast.",
+    page: {
+      hook: "Can you slow things down?",
+      idea: "Big gestures can be lovely. Pay attention when intense attention comes with pressure to commit quickly or anger when you ask for space.",
+      method:
+        "Keep your usual routines. Set a pace that suits you. Notice whether your partner respects it over time.",
+      example: "I’ve never felt this way. Let’s move in next week.",
+      reply: "I like what we have. I’m keeping my place for now.",
+      why: "You can enjoy the connection while leaving a big decision for later. Their response to your limit matters.",
+      cue: "I’m enjoying ___. I’m not ready for ___ yet.",
+      rehearse:
+        "After three dates, you’re asked to spend every night together.",
+      check:
+        "Would you still choose this pace if you weren’t afraid of losing their attention?",
+      takeaway: "You can like someone and take your time.",
+    },
+    practice: [
+      [
+        say(
+          "I bought us tickets for a whole month away!",
+          "That’s generous. I can’t take a month.",
+          "I’ll quit my job to go.",
+          "I owe you a month now.",
+          "A surprise still needs your agreement.",
+          "You’ve been dating two weeks.",
+        ),
+        say(
+          "But it’s already paid for.",
+          "I wish you’d checked with me first.",
+          "Then I have no choice.",
+          "I’ll go into debt to make it work.",
+          "A purchase made without you doesn’t decide for you.",
+        ),
+      ],
+      [
+        say(
+          "Let’s spend every evening together.",
+          "I’d love Friday. Thursday is my class.",
+          "I’ll drop the class for you.",
+          "I’ll try to never need time alone.",
+          "Keep a routine that matters to you.",
+          "A new relationship is getting intense.",
+        ),
+        say(
+          "I thought we were inseparable.",
+          "I like you. I also love my class.",
+          "Then I’ll prove it by skipping.",
+          "Maybe I should stop going.",
+          "Make room for both parts of your life.",
+        ),
+      ],
+      [
+        say(
+          "I want you to have a key right now.",
+          "I’d like to wait a while.",
+          "I’ll give you mine too, to be fair.",
+          "If I say no, will you leave?",
+          "You can wait before exchanging access.",
+          "You’re still getting to know each other.",
+        ),
+        say(
+          "Don’t you feel what I feel?",
+          "I feel close. I still want to wait.",
+          "I’ll take it to show I care.",
+          "You decide when I’m ready.",
+          "Closeness doesn’t set a deadline.",
+        ),
+      ],
+    ],
+  },
+  {
+    title: "Future faking",
+    summary: "Weigh big promises against follow-through.",
+    page: {
+      hook: "What happened last time?",
+      idea: "A bright promise keeps you agreeing to costs today. When the same promise keeps slipping, look at the pattern before risking more. Plans can fall through honestly too.",
+      method:
+        "Ask for one small, observable step. Wait for it before making a bigger commitment of your own.",
+      example: "Cover rent again and next month I’ll pay you back double.",
+      reply: "Let’s settle last month’s share before I lend more.",
+      why: "You can base a lending decision on what’s been repaid, even if the new promise sounds sincere.",
+      cue: "Before I commit to ___, I need to see ___.",
+      rehearse:
+        "You’ve been promised help with every move. You’re packing alone again.",
+      check: "What small action would tell you the plan is underway?",
+      takeaway: "Let follow-through guide your next commitment.",
+    },
+    practice: [
+      [
+        say(
+          "I’ll handle all the planning next year.",
+          "Can you book this week’s appointment?",
+          "Then I’ll do everything until January.",
+          "I’ll believe anything at this point.",
+          "Ask for a step that can happen today.",
+          "You’ve managed every appointment for months.",
+        ),
+        say(
+          "Soon, I promise.",
+          "When can you make the call?",
+          "I’ll call and say you did it.",
+          "Let’s forget about it again.",
+          "Agree on a concrete time.",
+        ),
+      ],
+      [
+        say(
+          "We’ll open a shop together someday.",
+          "Let’s build a budget before I invest.",
+          "I’ll transfer my savings today.",
+          "I’ll resign tomorrow to get ready.",
+          "Check feasibility before risking money.",
+          "You’ve heard this plan several times.",
+        ),
+        say(
+          "I’ll do the numbers after you pay.",
+          "I’m waiting for the budget.",
+          "I’ll send half to show faith.",
+          "I’ll borrow the deposit instead.",
+          "Keep the order of steps clear.",
+        ),
+      ],
+      [
+        say(
+          "Once you move here, I’ll find us a place.",
+          "I need housing sorted before I move.",
+          "I’ll give notice today.",
+          "I’ll sleep in my car if I have to.",
+          "Protect your housing while the plan is uncertain.",
+          "Two earlier housing plans fell through.",
+        ),
+        say(
+          "Trust me this time.",
+          "Let’s look at listings together first.",
+          "I’ll skip the paperwork.",
+          "I’ll cancel my lease to prove it.",
+          "A small joint step can test the plan.",
+        ),
+      ],
+    ],
+  },
+  {
+    title: "Isolation",
+    summary: "Protect ties with people you trust.",
+    page: {
+      hook: "Is your world getting smaller?",
+      idea: "One disagreement about a friend is ordinary. Look for a pattern of canceled visits, punished calls or demands to cut off everyone who could help you.",
+      method:
+        "Keep a safe connection. If contact could trigger retaliation, use a safer device or speak privately with a trusted person when you can.",
+      example: "Why do you need anyone else when you’ve got me?",
+      reply: "I love our time together. I need friends too.",
+      why: "If it feels safe to speak up, you can name both needs. If you feel afraid, focus on reaching support privately.",
+      cue: "Could we talk privately when ___?",
+      rehearse:
+        "You’ve missed four visits with a friend. You have a quiet moment together at work.",
+      check:
+        "Who could listen without confronting your partner or sharing what you say?",
+      takeaway: "Keep a safe way to reach someone you trust.",
+    },
+    practice: [
+      [
+        say(
+          "Cancel your weekly game. We need time.",
+          "I’m keeping the game. How about Friday?",
+          "I’ll quit the team.",
+          "I’ll stop seeing them for a month.",
+          "Offer time together while protecting a routine.",
+          "You feel safe saying no.",
+        ),
+        say(
+          "Why do they come first?",
+          "There’s room for both.",
+          "I’ll ask them to stop inviting me.",
+          "I’ll rank everyone for you.",
+          "Avoid turning relationships into a contest.",
+        ),
+      ],
+      [
+        say(
+          "You’ve gone quiet. Are you okay?",
+          "Can we talk somewhere private?",
+          "Ask my partner what’s wrong.",
+          "Post about it in our group chat.",
+          "Choose a private setting for sensitive details.",
+          "A friend asks while others are nearby.",
+        ),
+        say(
+          "Should I call your partner?",
+          "Please don’t. Just listen for now.",
+          "Yes, confront them right away.",
+          "Tell everyone first.",
+          "Decide together what kind of help feels safe.",
+        ),
+      ],
+      [
+        say(
+          "Can I text you to check in?",
+          "My phone’s monitored. Let’s talk here.",
+          "Text all the details tonight.",
+          "Send it to our shared inbox.",
+          "Pick a channel you know is safer.",
+          "You’re alone with a trusted colleague.",
+        ),
+        say(
+          "When can we catch up again?",
+          "Could we walk at lunch tomorrow?",
+          "Call our home phone after midnight.",
+          "Leave a note on our front door.",
+          "Choose a routine opportunity for private contact.",
+        ),
+      ],
+    ],
+  },
+  {
+    title: "Financial control",
+    summary: "Recognize restrictions on basic needs.",
+    page: {
+      hook: "Who can use the money?",
+      idea: "A shared budget lets both people have a say. Warning signs include withheld essentials, forced debt and one person blocking the other from seeing their own pay.",
+      method:
+        "If it’s safe, ask for direct access to information. If asking could put you at risk, seek confidential help from a bank or local support service.",
+      example: "I’ll explain the loan later. Just put your name here.",
+      reply: "I need to read it and speak to the lender first.",
+      why: "A signature can leave you responsible for a debt. A private conversation gives you space to ask what you’d owe.",
+      cue: "Can I speak to someone privately about ___?",
+      rehearse:
+        "You’re at the bank and can’t access your own wages. A staff member offers help.",
+      check:
+        "If messages are monitored, tell staff which contact methods are safe.",
+      takeaway: "You deserve a say in debts and access to essentials.",
+    },
+    practice: [
+      [
+        say(
+          "Give me your bank PIN for the bills.",
+          "Let’s set up bill payments together.",
+          "I’ll send my PIN now.",
+          "I’ll write it on the card.",
+          "Bills can be paid without sharing a private PIN.",
+          "You want to split bills safely.",
+        ),
+        say(
+          "It’s easier if I have your login.",
+          "I’ll ask the bank about shared options.",
+          "I’ll use one password for us both.",
+          "I’ll forward every security code.",
+          "Use bank-approved access options.",
+        ),
+      ],
+      [
+        say(
+          "What brings you in today?",
+          "I’m being pushed to borrow money.",
+          "Just give me the form to sign.",
+          "Ask my partner to decide for me.",
+          "Explain the pressure to someone who can help.",
+          "You’re speaking privately with a lender.",
+        ),
+        say(
+          "May we send a letter home?",
+          "That’s unsafe. What else can we use?",
+          "Sure, even though my mail is opened.",
+          "Send it to our shared email instead.",
+          "Ask about confidential communication.",
+        ),
+      ],
+      [
+        say(
+          "How can I help today?",
+          "I can’t access money for my medication.",
+          "I’ll skip my medication for now.",
+          "I’ll wait until it gets worse.",
+          "Name the essential need first.",
+          "You’re speaking privately with a support worker.",
+        ),
+        say(
+          "Would a call home help?",
+          "Let’s discuss safer options first.",
+          "Yes, demand payment from my partner.",
+          "Leave a detailed voicemail at home.",
+          "Discuss retaliation risks before involving others.",
+        ),
+      ],
+    ],
+  },
+  {
+    title: "Digital monitoring",
+    summary: "Notice when sharing becomes surveillance.",
+    page: {
+      hook: "Can you turn sharing off?",
+      idea: "Location sharing can be useful when both people choose it. Pressure to prove your whereabouts, hand over passwords or explain every stop can signal control.",
+      method:
+        "If it’s safe, agree on limits. If changing settings might alert someone and put you at risk, get help on a safer device before making changes.",
+      example: "Leave tracking on all day so I know you’re honest.",
+      reply:
+        "I’m happy to text when I arrive. I want the rest of my day private.",
+      why: "When it’s safe to negotiate, a check-in can meet a practical need without giving continuous access.",
+      cue: "I’m comfortable sharing ___ until ___.",
+      rehearse:
+        "You shared your route for a late drive. Now you’re expected to share every trip.",
+      check:
+        "Can you decline safely? If you’re afraid of the reaction, seek private support first.",
+      takeaway: "Choose what to share, with whom and for how long.",
+    },
+    practice: [
+      [
+        say(
+          "Keep your location on after the hike.",
+          "I agreed to share until we got back.",
+          "Okay, I’ll leave it on forever.",
+          "Only if I can track you too.",
+          "Keep the original time limit.",
+          "You’re back home and feel safe declining.",
+        ),
+        say(
+          "How will I know you’re safe?",
+          "I can check in on longer trips.",
+          "I’ll send a photo every hour.",
+          "I’ll explain every stop I make.",
+          "Offer only the check-ins you want.",
+        ),
+      ],
+      [
+        say(
+          "Show me your chats if you have nothing to hide.",
+          "What’s worrying you? My chats are private.",
+          "I’ll show just one friend’s messages.",
+          "Let’s trade unlocked phones.",
+          "Ask about the worry while protecting privacy.",
+          "You feel safe setting a phone boundary.",
+        ),
+        say(
+          "Just let me read the last one.",
+          "I won’t share someone else’s messages.",
+          "Only if you promise not to scroll.",
+          "I’ll send a screenshot instead.",
+          "Other people’s privacy matters too.",
+        ),
+      ],
+      [
+        say(
+          "Can I send advice to your phone?",
+          "I think it’s monitored. Let’s talk here.",
+          "Text it to the shared tablet.",
+          "Send it to the family account.",
+          "Use a channel outside the suspected monitoring.",
+          "You’re visiting a support service in person.",
+        ),
+        say(
+          "What are you most concerned about?",
+          "Would a settings change alert them?",
+          "I’ll change everything during a fight.",
+          "I’ll confront them alone tonight.",
+          "Plan around possible alerts before changing access.",
+        ),
+      ],
+    ],
+  },
 ];

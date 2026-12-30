@@ -13,6 +13,8 @@ export const levels = [
   "Speak directly",
   "Lead with care",
   "Spot manipulation",
+  "Conversation traps",
+  "Control tactics",
 ];
 export const lessons: Lesson[] = [
   [

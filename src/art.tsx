@@ -22,6 +22,16 @@ const colors = [
   "154975 279ba6 f3da89 297883 1f496e 18234f",
   "523278 c76494 ffcb87 9a5989 633879 251947",
   "142d6f 3f6ad6 bdc6ff 484f9b 252d69 12163e",
+  "323270 9562db ffb49d 7242ae 42307c 1b1949",
+  "14447a 25a8bf f9ec96 4075aa 233776 161a43",
+  "6e204e ef535d ffe071 c14b71 812c62 35173e",
+  "163873 2f77c7 97efe9 3e64ac 293871 151f45",
+  "156068 4dc398 fff6b0 26817b 175069 102647",
+  "792966 e86796 ffcd93 b64f7d 743564 33173b",
+  "382478 8265e8 f6adcd 5353bb 34357a 1c1e49",
+  "134574 2778b0 e9deae 455c9d 283972 151c43",
+  "632673 d56673 ffe06a a64778 603170 301547",
+  "172671 4358d9 61f9ea 2744a2 232667 12103d",
 ].map((p) => p.split(" ").map((c) => "#" + c));
 const titles = [
   "An hourglass in the mountains",
@@ -44,6 +54,16 @@ const titles = [
   "Two arrows turning back",
   "A flag beside a target",
   "A bell with a slash",
+  "Three gems forming a triangle",
+  "A question inside a speech bubble",
+  "An alarm clock",
+  "A fishing hook and float",
+  "Two drops of different sizes",
+  "A heart wrapped in ribbon",
+  "A castle on a cloud",
+  "A bird leaving an open cage",
+  "A purse of gold coins",
+  "An eye on a phone",
 ];
 const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 function Star({ x, y, r = 1 }: { x: number; y: number; r?: number }) {
@@ -530,6 +550,164 @@ function Relic({ i, id }: { i: number; id: string }) {
             transform="rotate(45)"
             fill={red}
           />
+        </>
+      );
+    case 20:
+      return (
+        <>
+          <path d="M0-67L-79 54H79Z" fill="none" stroke-width="14" />
+          <path
+            d="M0-67L-79 54H79Z"
+            fill="none"
+            stroke={gold}
+            stroke-width="6"
+          />
+          {[
+            [0, -63],
+            [-76, 54],
+            [76, 54],
+          ].map(([x, y], n) => (
+            <g key={n} transform={`translate(${x} ${y})`}>
+              <circle r="30" fill={[red, glass, gold][n]} />
+              <Star x={-5} y={-6} />
+            </g>
+          ))}
+        </>
+      );
+    case 21:
+      return (
+        <>
+          <path
+            d="M-39 49Q-90 31-90-12A90 69 0 1 1 12 57L-50 85Z"
+            fill={glass}
+          />
+          <path
+            d="M-24-29C-24-66 39-55 20-21Q0-8 0 2"
+            fill="none"
+            stroke-width="14"
+          />
+          <circle cy="25" r="7" fill={dark} />
+        </>
+      );
+    case 22:
+      return (
+        <>
+          <path
+            d="M-60-30Q-109-46-67-78Q-43-95-26-52M60-30Q109-46 67-78Q43-95 26-52M-38 49L-55 77H-38L-22 60M38 49L55 77H38L22 60"
+            fill={red}
+          />
+          <circle r="68" fill={gold} />
+          <circle r="56" fill={cream} />
+          {ticks}
+          <path d="M0-36V0L29 17" stroke-width="8" fill="none" />
+          <circle r="7" fill={red} />
+        </>
+      );
+    case 23:
+      return (
+        <>
+          <path
+            d="M-46-90V-20Q-46 22 17-28V41C17 93-64 93-64 35"
+            stroke-width="9"
+            fill="none"
+          />
+          <path d="M-72 47L-66 11-42 43Z" fill={gold} />
+          <circle cx="-46" cy="-33" r="35" fill={cream} />
+          <path d="M-81-33A35 35 0 0 1-11-33Z" fill={red} />
+          <circle cx="17" cy="-32" r="11" fill={gold} />
+          <Star x={54} y={14} />
+        </>
+      );
+    case 24:
+      return (
+        <>
+          {[1, 0.53].map((a, n) => (
+            <g
+              key={a}
+              transform={`translate(${n ? 62 : -32} ${n ? 33 : 0}) scale(${a})`}
+            >
+              <path
+                d="M0-83C-15-52-63-13-57 26C-46 96 46 96 57 26C63-13 15-52 0-83Z"
+                fill={n ? gold : glass}
+              />
+              <Star x={-20} y={10} r={1.6} />
+            </g>
+          ))}
+        </>
+      );
+    case 25:
+      return (
+        <>
+          <path d="M0 80C-180-34-41-116 0-51C41-116 180-34 0 80Z" fill={red} />
+          <path
+            d="M-8-45H8V-14H81L72 6H8V73L0 80-8 73V6H-72L-81-14H-8Z"
+            fill={gold}
+          />
+          <path d="M0-6C-66-75-72 39 0 1C72 39 66-75 0-6Z" fill={gold} />
+          <circle cy="-4" r="12" fill={cream} />
+        </>
+      );
+    case 26:
+      return (
+        <>
+          {[-55, 55, 0].map((x) => (
+            <g key={x} transform={`translate(${x} ${x ? 0 : -34})`}>
+              <path d="M-23 59V-11H23V59" fill={cream} />
+              <path d="M-33-10L0-56 33-10Z" fill={red} />
+              <rect x="-5" width="10" height="22" rx="5" fill={dark} />
+            </g>
+          ))}
+          <path
+            d="M-76 75C-131 73-102 21-69 39Q-52 3-18 29Q20-13 52 33C105 4 131 75 78 75Z"
+            fill={glass}
+          />
+        </>
+      );
+    case 27:
+      return (
+        <>
+          <path
+            d="M-83 62V-10A53 53 0 0 1 23-10M-30-63V62M-58-53V62M-83-10H23"
+            fill="none"
+            stroke-width="8"
+            stroke={gold}
+          />
+          <rect x="-95" y="58" width="131" height="19" rx="8" fill={gold} />
+          <path
+            d="M-1 26Q22 26 38-15Q77-52 88-15L105-9 85-3Q68 46-1 26"
+            fill={cream}
+          />
+          <path d="M49 10Q-6 10 5-44Q51-28 49 10" fill={glass} />
+          <circle cx="71" cy="-15" r="3" fill={dark} />
+        </>
+      );
+    case 28:
+      return (
+        <>
+          <path
+            d="M-32-37L-53-77Q-27-67 0-84L42-72 28-37C109 21 75 83 0 75C-75 83-109 21-32-37Z"
+            fill="#b075db"
+          />
+          <rect x="-42" y="-44" width="82" height="14" rx="7" fill={gold} />
+          {[0, 60].map((x) => (
+            <g key={x} transform={`translate(${x} ${x ? 48 : 13})`}>
+              <circle r="33" fill={gold} />
+              <circle r="23" fill="none" stroke="#b86931" />
+              <Star x={0} y={0} r={1.4} />
+            </g>
+          ))}
+        </>
+      );
+    case 29:
+      return (
+        <>
+          <rect x="-49" y="-87" width="98" height="174" rx="16" fill={dark} />
+          <rect x="-42" y="-78" width="84" height="138" rx="10" fill={glass} />
+          <circle cy="73" r="6" fill={cream} />
+          <path d="M-88-8Q0-98 88-8Q0 82-88-8Z" fill={cream} />
+          <circle cy="-8" r="38" fill={gold} />
+          <circle cy="-8" r="22" fill={dark} />
+          <Star x={-10} y={-19} />
         </>
       );
     default:

@@ -1666,7 +1666,7 @@ main.focusMode {
 }
 .levelPicker {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 10px;
   margin-top: 14px;
 }
@@ -1690,7 +1690,7 @@ main.focusMode {
   grid-row: 1;
   color: var(--soft);
 }
-.levelPicker button:last-child {
+.levelPicker button:nth-child(n + 4) {
   background: #282440;
   border-color: #514881;
 }
